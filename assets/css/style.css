@@ -1,3 +1,7 @@
+/* Arimo: a free Google font drawn to match Helvetica/Arial, used in the
+   banner on computers that don't have Helvetica (Windows, Android). */
+@import url("https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&display=swap");
+
 /* ==========================================================
    Pod With Ryan — portfolio styles
    Accent colour: #e28125
@@ -16,6 +20,7 @@
 
   --font-display: "Archivo Black", "Arial Black", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-hero: "Helvetica Neue", Helvetica, Arimo, Arial, sans-serif;
 
   --container: 1200px;
   --gutter: clamp(20px, 5vw, 64px);
@@ -94,6 +99,8 @@ a { color: inherit; }
   transition: opacity .25s ease, color .25s ease;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+.site-header:not(.is-solid) .wordmark,
+.site-header:not(.is-solid) .header-label { opacity: 0; pointer-events: none; }
 .site-header.is-solid { background: rgba(255,255,255,.97); box-shadow: 0 1px 0 var(--line); }
 .site-header.is-solid .wordmark { color: var(--ink); }
 .site-header.is-solid .header-label { color: var(--ink); opacity: 1; }
@@ -132,86 +139,76 @@ body.menu-open .header-label { opacity: 0; }
 }
 .site-menu a:hover { color: var(--accent); }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero (matches the studioryan.ca home page) ---------- */
 
 .hero {
   position: relative;
   min-height: 100vh;
   min-height: 100svh;
-  display: flex; align-items: center;
+  display: flex; align-items: flex-start;
   color: #fff;
   overflow: hidden;
 }
 .hero-bg {
   position: absolute; inset: 0;
-  background-color: #8d9a8a;
+  background-color: #c9d3c6;
   background-size: cover;
-  background-position: center 30%;
+  background-position: 48% 72%;
 }
 .hero-bg::after {
-  /* soft shade on the left so white text stays readable on any photo */
+  /* a very light shade so the white text stays readable */
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(0,0,0,.38) 0%, rgba(0,0,0,.12) 45%, rgba(0,0,0,0) 70%);
+  background: linear-gradient(90deg, rgba(0,0,0,.14) 0%, rgba(0,0,0,.05) 40%, rgba(0,0,0,0) 65%);
 }
 .hero-content {
   position: relative; z-index: 1;
   width: 100%;
-  max-width: calc(var(--container) + 240px);
-  margin: 0 auto;
-  padding: calc(var(--header-h) + 20px) var(--gutter) 60px;
+  padding: clamp(80px, 6vw, 120px) clamp(24px, 6.5vw, 130px) 60px;
+  font-family: var(--font-hero);
 }
 .hero-name {
   margin: 0;
-  font-family: var(--font-body);
+  font-family: var(--font-hero);
   font-weight: 700;
-  font-size: clamp(26px, 3.2vw, 40px);
-  letter-spacing: .01em;
+  font-size: clamp(22px, 1.85vw, 34px);
+  letter-spacing: 0;
   text-transform: uppercase;
-  line-height: 1.15;
+  line-height: 1.2;
 }
 .hero-title {
-  margin: 28px 0 0;
+  margin: clamp(26px, 2.5vw, 46px) 0 0;
+  font-family: var(--font-hero);
   font-weight: 300;
   font-style: italic;
-  font-size: clamp(22px, 2.9vw, 36px);
+  font-size: clamp(21px, 1.85vw, 34px);
   line-height: 1.25;
-  max-width: 22ch;
 }
 .hero-buttons {
-  margin-top: clamp(48px, 9vh, 96px);
-  display: flex; flex-direction: column; align-items: flex-start; gap: 34px;
+  margin-top: clamp(44px, 4.8vw, 88px);
+  display: flex; flex-direction: column; align-items: flex-start;
+  gap: clamp(24px, 2.4vw, 44px);
 }
 
 /* ---------- Buttons ---------- */
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
-  min-width: 200px;
-  padding: 20px 40px;
-  border-radius: var(--radius);
-  font-weight: 600;
-  font-size: 20px;
+  height: clamp(54px, 4.25vw, 76px);
+  padding: 0 clamp(36px, 2.9vw, 52px);
+  border-radius: 12px;
+  font-family: var(--font-hero);
+  font-weight: 700;
+  font-size: clamp(16px, 1.15vw, 21px);
   line-height: 1;
   text-decoration: none;
-  border: 2px solid #fff;
+  border: 1px solid rgba(255,255,255,.9);
   transition: transform .15s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
 }
 .btn:hover { transform: translateY(-2px); }
-.btn-outline { background: #fff; color: var(--accent); border-color: #fff; min-width: 270px; }
-.btn-outline:hover { background: transparent; color: #fff; }
-.btn-solid { background: var(--accent); color: #fff; border-color: rgba(255,255,255,.85); }
+.btn-outline { background: #fff; color: var(--accent); border-color: #e9e9e9; }
+.btn-outline:hover { background: #fff8f1; }
+.btn-solid { background: var(--accent); color: #fff; border-color: rgba(255,255,255,.9); }
 .btn-solid:hover { background: var(--accent-dark); }
-
-.btn-square {
-  display: inline-block;
-  padding: 22px 44px;
-  background: var(--accent); color: #fff;
-  border: 0; border-radius: 0;
-  font: 500 20px/1 var(--font-body);
-  cursor: pointer;
-  transition: background-color .2s ease;
-}
-.btn-square:hover { background: var(--accent-dark); }
 
 /* ---------- Sections & type ---------- */
 
@@ -412,9 +409,8 @@ body.menu-open .header-label { opacity: 0; }
   :root { --header-h: 68px; }
   body { font-size: 17px; }
   .header-label { display: none; }
-  .hero-bg::after { background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.1) 55%, rgba(0,0,0,.2) 100%); }
-  .btn, .btn-outline { min-width: 220px; font-size: 18px; padding: 18px 32px; }
-  .hero-buttons { gap: 22px; }
+  .hero-bg { background-position: 46% 70%; }
+  .hero-bg::after { background: linear-gradient(180deg, rgba(0,0,0,.22) 0%, rgba(0,0,0,.05) 50%, rgba(0,0,0,.1) 100%); }
   .project-grid { grid-template-columns: minmax(0, 1fr); }
   .card--widescreen, .card--vertical, .card--image { grid-column: 1 / -1; }
   .card--vertical .media--vertical,
