@@ -307,11 +307,11 @@
     });
 
     renderResults(site);
+    renderIntro(site);
+    renderComparison(site);
     renderSocial(site);
   }
 
-  // Result cards right below the banner. Edited in the dashboard under
-  // Site Settings > Results.
   // "18x reach" shows the number big with the word under it.
   function resultStat(stat) {
     var m = stat.match(/^(\S+)\s+(.+)$/);
@@ -321,6 +321,78 @@
     ]);
   }
 
+  // Big intro statement. In the dashboard, [square brackets] mark an orange
+  // highlight and *stars* mark italic words. A blank line starts a new paragraph.
+  function richLine(text) {
+    var frag = document.createDocumentFragment();
+    var parts = text.split(/(\[[^\]]+\])/);
+    parts.forEach(function (part) {
+      if (!part) return;
+      var isMark = /^\[[^\]]+\]$/.test(part);
+      var holder = isMark ? el('mark', { className: 'hl' }) : frag;
+      var inner = isMark ? part.slice(1, -1) : part;
+      inner.split(/(\*[^*]+\*)/).forEach(function (bit) {
+        if (!bit) return;
+        if (/^\*[^*]+\*$/.test(bit)) holder.appendChild(el('em', { text: bit.slice(1, -1) }));
+        else holder.appendChild(document.createTextNode(bit));
+      });
+      if (isMark) frag.appendChild(holder);
+    });
+    return frag;
+  }
+
+  function renderIntro(site) {
+    var box = $('#introStatement');
+    if (!box) return;
+    var text = str(site.intro_statement && site.intro_statement.text);
+    box.innerHTML = '';
+    if (!text) { var sec = $('#intro'); if (sec) sec.hidden = true; return; }
+    text.split(/\n\s*\n/).forEach(function (para) {
+      if (!str(para)) return;
+      var p = el('p');
+      p.appendChild(richLine(str(para)));
+      box.appendChild(p);
+    });
+  }
+
+  // Two cards side by side: typical options (✕) and working with me (✓).
+  function renderComparison(site) {
+    var box = $('#compare');
+    if (!box) return;
+    var c = site.comparison || {};
+    var rows = (c.rows || []).filter(function (r) { return r && (str(r.left) || str(r.right)); });
+    box.innerHTML = '';
+    if (!rows.length) { var sec = $('#why'); if (sec) sec.hidden = true; return; }
+    // Both cards share the same rows, so each pair of lines stays level.
+    var wide = !window.matchMedia || !window.matchMedia('(max-width: 720px)').matches;
+    box.style.gridTemplateRows = wide ? 'repeat(' + (rows.length + 1) + ', auto)' : '';
+    function card(side, heading, mark, label) {
+      var list = el('ul', { className: 'compare-list' });
+      rows.forEach(function (r) {
+        list.appendChild(el('li', null, [
+          el('span', { className: 'compare-mark', 'aria-hidden': 'true', text: mark }),
+          el('span', { className: 'visually-hidden', text: label }),
+          el('span', { text: str(r[side]) })
+        ]));
+      });
+      var cardEl = el('div', { className: 'compare-card compare-card--' + side }, [
+        el('h3', { className: 'compare-heading', text: heading }), list
+      ]);
+      if (wide) cardEl.style.gridRow = '1 / span ' + (rows.length + 1);
+      return cardEl;
+    }
+    box.appendChild(card('left', str(c.left_heading) || 'Typical options', '✕', 'Not this: '));
+    box.appendChild(card('right', str(c.right_heading) || 'Working with me', '✓', 'Yes: '));
+    if (!box.dataset.watch && window.matchMedia) {
+      box.dataset.watch = '1';
+      var mq = window.matchMedia('(max-width: 720px)');
+      var redo = function () { renderComparison(site); };
+      if (mq.addEventListener) mq.addEventListener('change', redo); else if (mq.addListener) mq.addListener(redo);
+    }
+  }
+
+  // Result cards right below the banner. Edited in the dashboard under
+  // Site Settings > Results.
   function renderResults(site) {
     var grid = $('#resultsGrid');
     if (!grid) return;

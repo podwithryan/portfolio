@@ -239,6 +239,39 @@ content:
             label: Bio
             type: text
             description: Leave an empty line between paragraphs.
+      - name: intro_statement
+        label: Intro Statement (big text below the results)
+        type: object
+        fields:
+          - name: text
+            label: Text
+            type: text
+            description: "Leave an empty line between paragraphs. Put [square brackets] around words to highlight them in orange, and *stars* around words to make them italic, for example [done *for* you]."
+      - name: comparison
+        label: Comparison (two cards above the podcasts)
+        type: object
+        fields:
+          - name: left_heading
+            label: Left Card Heading
+            type: string
+          - name: right_heading
+            label: Right Card Heading
+            type: string
+          - name: rows
+            label: Rows
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {right}'
+            description: Each row is one line in each card. Drag rows to reorder.
+            fields:
+              - name: left
+                label: Typical Option (with ✕)
+                type: string
+              - name: right
+                label: Working With Me (with ✓)
+                type: string
       - name: results
         label: Results (cards below the banner)
         type: object

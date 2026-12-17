@@ -439,6 +439,48 @@ a.result-card:hover, a.result-card:focus-visible { transform: translateY(-4px); 
 .result-detail { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--muted); }
 .result-more { margin-top: auto; padding-top: 18px; font-size: 14px; font-weight: 700; color: var(--accent); }
 
+/* ---------- Intro statement: big bold lines with orange highlights ---------- */
+.section.section-intro { padding: clamp(64px, 8vw, 120px) 0 clamp(24px, 3vw, 40px); }
+.intro-statement { max-width: 1040px; }
+.intro-statement p {
+  margin: 0 0 .9em;
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(26px, 3.3vw, 46px); line-height: 1.28; letter-spacing: -.005em;
+  color: var(--ink);
+}
+.intro-statement p:last-child { margin-bottom: 0; }
+.intro-statement .hl {
+  background: var(--accent); color: #fff;
+  padding: 0 .12em; margin: 0 .02em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.intro-statement em { font-style: italic; }
+
+/* ---------- Comparison: typical options vs working with me ---------- */
+.compare {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(16px, 2.5vw, 36px);
+}
+.compare-card {
+  display: grid; grid-template-rows: subgrid;
+  padding: clamp(24px, 3vw, 44px) clamp(22px, 3vw, 44px);
+  border-radius: 24px;
+  font-family: var(--font-hero); font-size: clamp(16px, 1.45vw, 20px); line-height: 1.4;
+}
+.compare-list { display: contents; list-style: none; margin: 0; padding: 0; }
+.compare-list li { display: flex; align-items: flex-start; gap: 16px; padding: 12px 0; }
+.compare-heading { margin: 0 0 14px; font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.1; }
+.compare-card--left { background: var(--soft); color: #8a857d; }
+.compare-card--left .compare-heading { color: #9a948b; }
+.compare-card--left .compare-mark { color: var(--accent); font-size: 1.15em; line-height: 1.2; font-weight: 700; width: 24px; flex: none; text-align: center; }
+.compare-card--right { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 2px var(--accent); }
+.compare-card--right .compare-heading { color: var(--ink); }
+.compare-card--right .compare-mark {
+  flex: none; width: 24px; height: 24px; margin-top: 2px; border-radius: 5px;
+  background: var(--accent); color: #fff;
+  display: grid; place-items: center; font-size: 15px; font-weight: 700; line-height: 1;
+}
+
 /* Featured shows: a row of larger tiles above the rest, with an orange
    underline and the name always showing. Tick "Featured" in the dashboard. */
 .podcast-grid.podcast-grid--featured { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 36px); }
@@ -542,6 +584,9 @@ a.result-card:hover, a.result-card:focus-visible { transform: translateY(-4px); 
   .podcast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .podcast-grid.podcast-grid--featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .results-grid { grid-template-columns: 1fr; }
+  .compare { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 18px; }
+  .compare-card { grid-row: auto; display: block; }
+  .compare-list { display: block; }
   .podcast-gallery { grid-template-columns: 1fr; }
   .footer-inner { grid-template-columns: 1fr; font-size: 18px; }
   .social-icons { gap: 12px 40px; }

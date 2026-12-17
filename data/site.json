@@ -91,5 +91,21 @@
         "link": "/podcasts/here-for-the-truth"
       }
     ]
+  },
+  "intro_statement": {
+    "text": "I turn your conversations into shows people watch, share and come back to.\n\nHire me for one piece, like editing or social, or hand me the whole show with [done *for* you] and [done *with* you] packages."
+  },
+  "comparison": {
+    "left_heading": "Typical options",
+    "right_heading": "Working with me",
+    "rows": [
+      { "left": "Slow, patchy replies", "right": "One point of contact who answers fast" },
+      { "left": "Juggling separate freelancers", "right": "Editing, clips, social and artwork in one place" },
+      { "left": "Templates and trend-chasing", "right": "Built around your show's voice" },
+      { "left": "Generic marketing advice", "right": "Podcast strategy backed by real results" },
+      { "left": "Work passed to the cheapest freelancer", "right": "I do the work myself" },
+      { "left": "Small mistakes slipping through", "right": "Every episode checked by ear and eye" },
+      { "left": "Trial and error on your budget", "right": "10+ years of podcast and video experience" }
+    ]
   }
 }
