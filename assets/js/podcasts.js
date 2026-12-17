@@ -4,7 +4,7 @@
  * from data/podcasts.json. You edit that file in the Pages CMS dashboard
  * under "Podcasts", so you never need to touch this code.
  *
- * Each podcast's page lives at  /podcast?show=PAGE-ADDRESS
+ * Each podcast's page lives at  /podcasts/PAGE-ADDRESS
  */
 (function () {
   'use strict';
@@ -39,7 +39,7 @@
       .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
   function pageAddress(p) { return slugify(p.page_address) || slugify(p.name); }
-  function pageUrl(p) { return '/podcast?show=' + encodeURIComponent(pageAddress(p)); }
+  function pageUrl(p) { return '/podcasts/' + encodeURIComponent(pageAddress(p)); }
 
   function visible(list) {
     return (Array.isArray(list) ? list : []).filter(function (p) { return p && str(p.name) && p.show !== false; });
@@ -73,7 +73,13 @@
   /* ---------- podcast page ---------- */
 
   function renderPage(root, podcasts) {
-    var key = slugify(new URLSearchParams(window.location.search).get('show'));
+    // Clean address: /podcasts/PAGE-ADDRESS. Old ?show= links are moved to it.
+    var oldKey = new URLSearchParams(window.location.search).get('show');
+    if (oldKey) { window.location.replace('/podcasts/' + encodeURIComponent(slugify(oldKey))); return; }
+    var m = window.location.pathname.match(/^\/podcasts\/([^\/]+)\/?$/);
+    var key = '';
+    try { key = m ? slugify(decodeURIComponent(m[1])) : ''; } catch (e) { key = ''; }
+    if (!key) { window.location.replace('/#podcasts'); return; }
     var list = visible(podcasts);
     var p = null;
     for (var i = 0; i < list.length; i++) { if (pageAddress(list[i]) === key) { p = list[i]; break; } }
@@ -97,6 +103,9 @@
     root.setAttribute('data-label', name);
     var meta = $('meta[name="description"]');
     if (meta && str(p.tldr || p.headline)) meta.setAttribute('content', str(p.tldr || p.headline));
+    var canon = document.createElement('link');
+    canon.rel = 'canonical'; canon.href = window.location.origin + pageUrl(p);
+    document.head.appendChild(canon);
 
     root.appendChild(el('h1', { className: 'display', text: str(p.headline) || name }));
     if (str(p.tldr)) {

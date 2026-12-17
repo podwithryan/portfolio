@@ -102,7 +102,7 @@ content:
         pattern:
           regex: '^[a-z0-9-]*$'
           message: Use lowercase letters, numbers and dashes only.
-        description: "The end of this podcast's web address, for example the-raising-capital-show makes podwithryan.ca/podcast?show=the-raising-capital-show. Leave empty to make it from the name. If you change it, old links to the page stop working."
+        description: "The end of this podcast's web address, for example the-raising-capital-show makes podwithryan.ca/podcasts/the-raising-capital-show. Leave empty to make it from the name. If you change it, old links to the page stop working."
       - name: image
         label: Tile Image
         type: image
