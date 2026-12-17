@@ -11,15 +11,18 @@
     "credits": [
       {
         "role": "Client",
-        "name": "Alex Kaschuta"
+        "name": "Alex Kaschuta",
+        "link": ""
       },
       {
         "role": "Host and Producer",
-        "name": "Alex Kaschuta"
+        "name": "Alex Kaschuta",
+        "link": ""
       },
       {
         "role": "Audio Engineer & Video Editor",
-        "name": "Ryan Thompson"
+        "name": "Ryan Thompson",
+        "link": ""
       }
     ],
     "description": "Managing the post-production responsibilities for this podcast, I enhance the raw audio and perform video edits, retaining all content to preserve the full, natural conversation (filler words are seldom removed). I also create clips from time to time.",
@@ -41,19 +44,23 @@
     "credits": [
       {
         "role": "Client",
-        "name": "Sylvis Capital"
+        "name": "Sylvis Capital",
+        "link": ""
       },
       {
         "role": "Host",
-        "name": "Amy Sylvis"
+        "name": "Amy Sylvis",
+        "link": ""
       },
       {
         "role": "Executive Assistant",
-        "name": "Nadine Echon"
+        "name": "Nadine Echon",
+        "link": ""
       },
       {
         "role": "Audio & Video Editor",
-        "name": "Ryan Thompson"
+        "name": "Ryan Thompson",
+        "link": ""
       }
     ],
     "description": "Add a short story about this show: what you did, how you helped and what changed.",
@@ -75,23 +82,28 @@
     "credits": [
       {
         "role": "Client",
-        "name": "Investor Attraction Academy"
+        "name": "Investor Attraction Academy",
+        "link": ""
       },
       {
         "role": "Host and Producer",
-        "name": "Yakov Smart"
+        "name": "Yakov Smart",
+        "link": ""
       },
       {
         "role": "Producer",
-        "name": "Cherry Carzano"
+        "name": "Cherry Carzano",
+        "link": ""
       },
       {
         "role": "Podcast Manager",
-        "name": "Ryan Thompson"
+        "name": "Ryan Thompson",
+        "link": ""
       },
       {
         "role": "Audio Engineer & Audio Editor",
-        "name": "Ryan Thompson"
+        "name": "Ryan Thompson",
+        "link": ""
       }
     ],
     "description": "I led the startup and launch for this new podcast by formulating and executing a launch strategy which included distribution setup across several podcast platforms, account setup, intro & outro production, music sourcing, midroll ad production, and more.",
@@ -113,11 +125,13 @@
     "credits": [
       {
         "role": "Client",
-        "name": "Add the client's name"
+        "name": "Add the client's name",
+        "link": ""
       },
       {
         "role": "Audio & Video Editor",
-        "name": "Ryan Thompson"
+        "name": "Ryan Thompson",
+        "link": ""
       }
     ],
     "description": "Add a short story about this show: what you did, how you helped and what changed.",
@@ -139,11 +153,13 @@
     "credits": [
       {
         "role": "Client",
-        "name": "Add the client's name"
+        "name": "Add the client's name",
+        "link": ""
       },
       {
         "role": "Audio & Video Editor",
-        "name": "Ryan Thompson"
+        "name": "Ryan Thompson",
+        "link": ""
       }
     ],
     "description": "Add a short story about this show: what you did, how you helped and what changed.",
@@ -165,11 +181,13 @@
     "credits": [
       {
         "role": "Client",
-        "name": "Add the client's name"
+        "name": "Add the client's name",
+        "link": ""
       },
       {
         "role": "Audio & Video Editor",
-        "name": "Ryan Thompson"
+        "name": "Ryan Thompson",
+        "link": ""
       }
     ],
     "description": "Add a short story about this show: what you did, how you helped and what changed.",
@@ -191,11 +209,13 @@
     "credits": [
       {
         "role": "Client",
-        "name": "Add the client's name"
+        "name": "Add the client's name",
+        "link": ""
       },
       {
         "role": "Audio & Video Editor",
-        "name": "Ryan Thompson"
+        "name": "Ryan Thompson",
+        "link": ""
       }
     ],
     "description": "Add a short story about this show: what you did, how you helped and what changed.",
@@ -217,11 +237,13 @@
     "credits": [
       {
         "role": "Client",
-        "name": "Add the client's name"
+        "name": "Add the client's name",
+        "link": ""
       },
       {
         "role": "Audio & Video Editor",
-        "name": "Ryan Thompson"
+        "name": "Ryan Thompson",
+        "link": ""
       }
     ],
     "description": "Add a short story about this show: what you did, how you helped and what changed.",
@@ -243,11 +265,13 @@
     "credits": [
       {
         "role": "Client",
-        "name": "Add the client's name"
+        "name": "Add the client's name",
+        "link": ""
       },
       {
         "role": "Audio & Video Editor",
-        "name": "Ryan Thompson"
+        "name": "Ryan Thompson",
+        "link": ""
       }
     ],
     "description": "Add a short story about this show: what you did, how you helped and what changed.",
@@ -264,32 +288,38 @@
     "headline": "665,000 YouTube views on first episode for new client",
     "tldr": "5x increase from previously highest viewed YouTube video; produced sponsored content feat. Toyota",
     "bonus_stats": "S6 E9 - 881K  /  S7 E1 - 701K views on YouTube",
-    "youtube_url": "",
-    "spotify_url": "",
+    "youtube_url": "https://youtu.be/tF4e1ZDIJ_U?si=hCSyFvswGwCdntit",
+    "spotify_url": "https://open.spotify.com/episode/45KGddPL8BFE2YQjZyvdQl?si=pTOF76byS_y2HhLsGXGIUQ",
     "credits": [
       {
         "role": "Client",
-        "name": "Special Olympics"
+        "name": "Special Olympics",
+        "link": "https://www.specialolympics.org/stories/special-olympics-podcast-inclusion-revolution-radio"
       },
       {
         "role": "Host",
-        "name": "Novie Craven"
+        "name": "Novie Craven",
+        "link": ""
       },
       {
         "role": "Producer",
-        "name": "Alexandra Padalino"
+        "name": "Alexandra Padalino",
+        "link": ""
       },
       {
         "role": "Editorial Manager",
-        "name": "Madeline Safrit"
+        "name": "Madeline Safrit",
+        "link": ""
       },
       {
         "role": "Content Manager",
-        "name": "Ryland Towne"
+        "name": "Ryland Towne",
+        "link": ""
       },
       {
         "role": "Audio Engineer & Video Editor",
-        "name": "Ryan Thompson"
+        "name": "Ryan Thompson",
+        "link": ""
       }
     ],
     "description": "Managed the post-production responsibilities for this podcast, enhanced the raw audio, and performed video edits including animated lower thirds, brand assets and music selection. Additionally, selected and created engaging, captioned reels for Special Olympics social media pages. Collaborated with the team to make editorial and creative choices that enhanced the final episode.",

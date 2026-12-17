@@ -139,6 +139,10 @@ content:
           - name: name
             label: Name
             type: string
+          - name: link
+            label: Link (optional)
+            type: string
+            description: "Makes the name a link that opens in a new tab. Start it with https://"
       - name: description
         label: About This Project
         type: text

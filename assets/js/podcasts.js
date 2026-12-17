@@ -156,10 +156,11 @@
     if (credits.length) {
       root.appendChild(el('div', { className: 'podcast-credits' }, credits.map(function (c) {
         var isClient = /^client$/i.test(str(c.role));
-        return el('p', null, [
-          el('strong', { text: str(c.role) + ': ' }),
-          isClient ? el('span', { className: 'credit-client', text: str(c.name) }) : document.createTextNode(str(c.name))
-        ]);
+        var href = safeUrl(c.link);
+        var nameNode = href
+          ? el('a', { className: 'credit-link' + (isClient ? ' credit-client' : ''), href: href, target: '_blank', rel: 'noopener noreferrer', text: str(c.name) })
+          : (isClient ? el('span', { className: 'credit-client', text: str(c.name) }) : document.createTextNode(str(c.name)));
+        return el('p', null, [el('strong', { text: str(c.role) + ': ' }), nameNode]);
       })));
     }
 
