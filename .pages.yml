@@ -95,7 +95,16 @@ content:
         label: Podcast Name
         type: string
         required: true
-        description: Shown in orange when a visitor points at the tile.
+        description: The show's name, used on its page and under the tile on phones.
+      - name: hover_title
+        label: Hover Title (optional)
+        type: string
+        description: "The words on the orange square when someone points at the tile, for example 2 Second Decisions - Audiobook. Leave empty to use the name."
+      - name: featured
+        label: Featured
+        type: boolean
+        default: false
+        description: Featured shows get larger tiles in their own row at the top of the grid. Four works best. Drag shows up or down in this list to change their order on the page.
       - name: page_address
         label: Page Address
         type: string

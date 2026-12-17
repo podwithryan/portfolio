@@ -54,20 +54,38 @@
 
   /* ---------- home page: tile grid ---------- */
 
+  // The order in the dashboard is the order on the page. Shows marked
+  // "Featured" get a larger row of their own above the rest.
+  function tile(p, featured) {
+    var name = str(p.name);
+    var hover = str(p.hover_title) || name;
+    var img = safeUrl(p.image);
+    var a = el('a', { className: 'podcast-tile', href: pageUrl(p), 'aria-label': hover }, [
+      img ? el('img', { src: img, alt: '', loading: 'lazy', decoding: 'async' }) : el('span', { className: 'podcast-tile-empty' }),
+      el('span', { className: 'podcast-tile-hover', 'aria-hidden': 'true' }, [el('span', { text: hover })])
+    ]);
+    return el('li', featured ? { className: 'is-featured' } : null, [
+      a,
+      el('p', { className: 'podcast-tile-caption', text: name, 'aria-hidden': 'true' })
+    ]);
+  }
+
   function renderGrid(grid, podcasts) {
     grid.innerHTML = '';
+    var old = $('#podcastFeatured'); if (old) old.parentNode.removeChild(old);
     var list = visible(podcasts);
     if (!list.length) { var s = $('#podcasts'); if (s) s.hidden = true; return; }
 
-    list.forEach(function (p) {
-      var name = str(p.name);
-      var img = safeUrl(p.image);
-      var tile = el('a', { className: 'podcast-tile', href: pageUrl(p), 'aria-label': name }, [
-        img ? el('img', { src: img, alt: '', loading: 'lazy', decoding: 'async' }) : el('span', { className: 'podcast-tile-empty' }),
-        el('span', { className: 'podcast-tile-hover', 'aria-hidden': 'true' }, [el('span', { text: name })])
-      ]);
-      grid.appendChild(el('li', null, [tile, el('p', { className: 'podcast-tile-caption', text: name, 'aria-hidden': 'true' })]));
-    });
+    var featured = list.filter(function (p) { return p.featured === true; });
+    var rest = list.filter(function (p) { return p.featured !== true; });
+    if (featured.length) {
+      var fg = el('ul', { className: 'podcast-grid podcast-grid--featured', id: 'podcastFeatured' });
+      fg.setAttribute('data-count', String(Math.min(featured.length, 4)));
+      featured.forEach(function (p) { fg.appendChild(tile(p, true)); });
+      grid.parentNode.insertBefore(fg, grid);
+    }
+    rest.forEach(function (p) { grid.appendChild(tile(p, false)); });
+    grid.hidden = !rest.length;
   }
 
   // One line like "👉 TLDR: ...". Skipped when the text is empty.

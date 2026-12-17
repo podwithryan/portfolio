@@ -1,22 +1,39 @@
 [
   {
-    "name": "Subversive",
-    "page_address": "subversive",
-    "image": "/assets/images/podcasts/subversive.svg",
-    "headline": "Reached top 0.5% global ranking according to Listen Notes",
-    "tldr": "After three episodes, Patreon earnings increased by 12% and subscribers by 19%",
-    "bonus_stats": "",
-    "youtube_url": "",
-    "spotify_url": "",
+    "name": "Inclusion Revolution Radio",
+    "hover_title": "",
+    "featured": true,
+    "page_address": "inclusion-revolution-radio",
+    "image": "/assets/images/podcasts/special-olympics.svg",
+    "headline": "665,000 YouTube views on first episode for new client",
+    "tldr": "5x increase from previously highest viewed YouTube video; produced sponsored content feat. Toyota",
+    "bonus_stats": "S6 E9 - 881K  /  S7 E1 - 701K views on YouTube",
+    "youtube_url": "https://youtu.be/tF4e1ZDIJ_U?si=hCSyFvswGwCdntit",
+    "spotify_url": "https://open.spotify.com/episode/45KGddPL8BFE2YQjZyvdQl?si=pTOF76byS_y2HhLsGXGIUQ",
     "credits": [
       {
         "role": "Client",
-        "name": "Alex Kaschuta",
+        "name": "Special Olympics",
+        "link": "https://www.specialolympics.org/stories/special-olympics-podcast-inclusion-revolution-radio"
+      },
+      {
+        "role": "Host",
+        "name": "Novie Craven",
         "link": ""
       },
       {
-        "role": "Host and Producer",
-        "name": "Alex Kaschuta",
+        "role": "Producer",
+        "name": "Alexandra Padalino",
+        "link": ""
+      },
+      {
+        "role": "Editorial Manager",
+        "name": "Madeline Safrit",
+        "link": ""
+      },
+      {
+        "role": "Content Manager",
+        "name": "Ryland Towne",
         "link": ""
       },
       {
@@ -25,7 +42,7 @@
         "link": ""
       }
     ],
-    "description": "Managing the post-production responsibilities for this podcast, I enhance the raw audio and perform video edits, retaining all content to preserve the full, natural conversation (filler words are seldom removed). I also create clips from time to time.",
+    "description": "Managed the post-production responsibilities for this podcast, enhanced the raw audio, and performed video edits including animated lower thirds, brand assets and music selection. Additionally, selected and created engaging, captioned reels for Special Olympics social media pages. Collaborated with the team to make editorial and creative choices that enhanced the final episode.",
     "gallery": [],
     "gallery_caption": "",
     "link_url": "",
@@ -33,10 +50,12 @@
     "show": true
   },
   {
-    "name": "Secrets To Abundant Living",
-    "page_address": "secrets-to-abundant-living",
-    "image": "/assets/images/podcasts/secrets-to-abundant-living.svg",
-    "headline": "Turnkey support from podcast setup, to post-production, design & publishing",
+    "name": "Live From Source",
+    "hover_title": "",
+    "featured": true,
+    "page_address": "live-from-source",
+    "image": "/assets/images/podcasts/live-from-source.svg",
+    "headline": "Live From Source",
     "tldr": "",
     "bonus_stats": "",
     "youtube_url": "",
@@ -44,17 +63,7 @@
     "credits": [
       {
         "role": "Client",
-        "name": "Sylvis Capital",
-        "link": ""
-      },
-      {
-        "role": "Host",
-        "name": "Amy Sylvis",
-        "link": ""
-      },
-      {
-        "role": "Executive Assistant",
-        "name": "Nadine Echon",
+        "name": "Add the client's name",
         "link": ""
       },
       {
@@ -65,13 +74,105 @@
     ],
     "description": "Add a short story about this show: what you did, how you helped and what changed.",
     "gallery": [],
-    "gallery_caption": "YouTube thumbnail designs",
+    "gallery_caption": "",
     "link_url": "",
-    "link_label": "Podcast Website",
+    "link_label": "",
+    "show": true
+  },
+  {
+    "name": "let's go there",
+    "hover_title": "",
+    "featured": true,
+    "page_address": "lets-go-there",
+    "image": "/assets/images/podcasts/lets-go-there.svg",
+    "headline": "let's go there",
+    "tldr": "",
+    "bonus_stats": "",
+    "youtube_url": "",
+    "spotify_url": "",
+    "credits": [
+      {
+        "role": "Client",
+        "name": "Add the client's name",
+        "link": ""
+      },
+      {
+        "role": "Audio & Video Editor",
+        "name": "Ryan Thompson",
+        "link": ""
+      }
+    ],
+    "description": "Add a short story about this show: what you did, how you helped and what changed.",
+    "gallery": [],
+    "gallery_caption": "",
+    "link_url": "",
+    "link_label": "",
+    "show": true
+  },
+  {
+    "name": "Here For The Truth",
+    "hover_title": "",
+    "featured": true,
+    "page_address": "here-for-the-truth",
+    "image": "/assets/images/podcasts/here-for-the-truth.svg",
+    "headline": "Here For The Truth",
+    "tldr": "",
+    "bonus_stats": "",
+    "youtube_url": "",
+    "spotify_url": "",
+    "credits": [
+      {
+        "role": "Client",
+        "name": "Add the client's name",
+        "link": ""
+      },
+      {
+        "role": "Audio & Video Editor",
+        "name": "Ryan Thompson",
+        "link": ""
+      }
+    ],
+    "description": "Add a short story about this show: what you did, how you helped and what changed.",
+    "gallery": [],
+    "gallery_caption": "",
+    "link_url": "",
+    "link_label": "",
+    "show": true
+  },
+  {
+    "name": "Room For Growth",
+    "hover_title": "",
+    "featured": false,
+    "page_address": "room-for-growth",
+    "image": "/assets/images/podcasts/room-for-growth.svg",
+    "headline": "Room For Growth",
+    "tldr": "",
+    "bonus_stats": "",
+    "youtube_url": "",
+    "spotify_url": "",
+    "credits": [
+      {
+        "role": "Client",
+        "name": "Add the client's name",
+        "link": ""
+      },
+      {
+        "role": "Audio & Video Editor",
+        "name": "Ryan Thompson",
+        "link": ""
+      }
+    ],
+    "description": "Add a short story about this show: what you did, how you helped and what changed.",
+    "gallery": [],
+    "gallery_caption": "",
+    "link_url": "",
+    "link_label": "",
     "show": true
   },
   {
     "name": "The Raising Capital Show",
+    "hover_title": "",
+    "featured": false,
     "page_address": "the-raising-capital-show",
     "image": "/assets/images/podcasts/the-raising-capital-show.svg",
     "headline": "Increased monthly downloads by 62% in 2 months",
@@ -114,10 +215,12 @@
     "show": true
   },
   {
-    "name": "Inclusion Revolution Radio",
-    "page_address": "podcast-4",
-    "image": "/assets/images/podcasts/inclusion-revolution-radio.svg",
-    "headline": "Inclusion Revolution Radio",
+    "name": "Secrets To Abundant Living",
+    "hover_title": "",
+    "featured": false,
+    "page_address": "secrets-to-abundant-living",
+    "image": "/assets/images/podcasts/secrets-to-abundant-living.svg",
+    "headline": "Turnkey support from podcast setup, to post-production, design & publishing",
     "tldr": "",
     "bonus_stats": "",
     "youtube_url": "",
@@ -125,7 +228,17 @@
     "credits": [
       {
         "role": "Client",
-        "name": "Add the client's name",
+        "name": "Sylvis Capital",
+        "link": ""
+      },
+      {
+        "role": "Host",
+        "name": "Amy Sylvis",
+        "link": ""
+      },
+      {
+        "role": "Executive Assistant",
+        "name": "Nadine Echon",
         "link": ""
       },
       {
@@ -136,125 +249,15 @@
     ],
     "description": "Add a short story about this show: what you did, how you helped and what changed.",
     "gallery": [],
-    "gallery_caption": "",
+    "gallery_caption": "YouTube thumbnail designs",
     "link_url": "",
-    "link_label": "",
-    "show": true
-  },
-  {
-    "name": "let's go there",
-    "page_address": "lets-go-there",
-    "image": "/assets/images/podcasts/lets-go-there.svg",
-    "headline": "let's go there",
-    "tldr": "",
-    "bonus_stats": "",
-    "youtube_url": "",
-    "spotify_url": "",
-    "credits": [
-      {
-        "role": "Client",
-        "name": "Add the client's name",
-        "link": ""
-      },
-      {
-        "role": "Audio & Video Editor",
-        "name": "Ryan Thompson",
-        "link": ""
-      }
-    ],
-    "description": "Add a short story about this show: what you did, how you helped and what changed.",
-    "gallery": [],
-    "gallery_caption": "",
-    "link_url": "",
-    "link_label": "",
-    "show": true
-  },
-  {
-    "name": "Live From Source",
-    "page_address": "live-from-source",
-    "image": "/assets/images/podcasts/live-from-source.svg",
-    "headline": "Live From Source",
-    "tldr": "",
-    "bonus_stats": "",
-    "youtube_url": "",
-    "spotify_url": "",
-    "credits": [
-      {
-        "role": "Client",
-        "name": "Add the client's name",
-        "link": ""
-      },
-      {
-        "role": "Audio & Video Editor",
-        "name": "Ryan Thompson",
-        "link": ""
-      }
-    ],
-    "description": "Add a short story about this show: what you did, how you helped and what changed.",
-    "gallery": [],
-    "gallery_caption": "",
-    "link_url": "",
-    "link_label": "",
-    "show": true
-  },
-  {
-    "name": "Here For The Truth",
-    "page_address": "here-for-the-truth",
-    "image": "/assets/images/podcasts/here-for-the-truth.svg",
-    "headline": "Here For The Truth",
-    "tldr": "",
-    "bonus_stats": "",
-    "youtube_url": "",
-    "spotify_url": "",
-    "credits": [
-      {
-        "role": "Client",
-        "name": "Add the client's name",
-        "link": ""
-      },
-      {
-        "role": "Audio & Video Editor",
-        "name": "Ryan Thompson",
-        "link": ""
-      }
-    ],
-    "description": "Add a short story about this show: what you did, how you helped and what changed.",
-    "gallery": [],
-    "gallery_caption": "",
-    "link_url": "",
-    "link_label": "",
-    "show": true
-  },
-  {
-    "name": "2 Second Decisions",
-    "page_address": "2-second-decisions",
-    "image": "/assets/images/podcasts/2-second-decisions.svg",
-    "headline": "2 Second Decisions",
-    "tldr": "",
-    "bonus_stats": "",
-    "youtube_url": "",
-    "spotify_url": "",
-    "credits": [
-      {
-        "role": "Client",
-        "name": "Add the client's name",
-        "link": ""
-      },
-      {
-        "role": "Audio & Video Editor",
-        "name": "Ryan Thompson",
-        "link": ""
-      }
-    ],
-    "description": "Add a short story about this show: what you did, how you helped and what changed.",
-    "gallery": [],
-    "gallery_caption": "",
-    "link_url": "",
-    "link_label": "",
+    "link_label": "Podcast Website",
     "show": true
   },
   {
     "name": "Where We Go Next",
+    "hover_title": "",
+    "featured": false,
     "page_address": "where-we-go-next",
     "image": "/assets/images/podcasts/where-we-go-next.svg",
     "headline": "Where We Go Next",
@@ -282,47 +285,29 @@
     "show": true
   },
   {
-    "name": "Inclusion Revolution Radio",
-    "page_address": "inclusion-revolution-radio",
-    "image": "/assets/images/podcasts/special-olympics.svg",
-    "headline": "665,000 YouTube views on first episode for new client",
-    "tldr": "5x increase from previously highest viewed YouTube video; produced sponsored content feat. Toyota",
-    "bonus_stats": "S6 E9 - 881K  /  S7 E1 - 701K views on YouTube",
-    "youtube_url": "https://youtu.be/tF4e1ZDIJ_U?si=hCSyFvswGwCdntit",
-    "spotify_url": "https://open.spotify.com/episode/45KGddPL8BFE2YQjZyvdQl?si=pTOF76byS_y2HhLsGXGIUQ",
+    "name": "2 Second Decisions",
+    "hover_title": "2 Second Decisions - Audiobook",
+    "featured": false,
+    "page_address": "2-second-decisions",
+    "image": "/assets/images/podcasts/2-second-decisions.svg",
+    "headline": "2 Second Decisions",
+    "tldr": "",
+    "bonus_stats": "",
+    "youtube_url": "",
+    "spotify_url": "",
     "credits": [
       {
         "role": "Client",
-        "name": "Special Olympics",
-        "link": "https://www.specialolympics.org/stories/special-olympics-podcast-inclusion-revolution-radio"
-      },
-      {
-        "role": "Host",
-        "name": "Novie Craven",
+        "name": "Add the client's name",
         "link": ""
       },
       {
-        "role": "Producer",
-        "name": "Alexandra Padalino",
-        "link": ""
-      },
-      {
-        "role": "Editorial Manager",
-        "name": "Madeline Safrit",
-        "link": ""
-      },
-      {
-        "role": "Content Manager",
-        "name": "Ryland Towne",
-        "link": ""
-      },
-      {
-        "role": "Audio Engineer & Video Editor",
+        "role": "Audio & Video Editor",
         "name": "Ryan Thompson",
         "link": ""
       }
     ],
-    "description": "Managed the post-production responsibilities for this podcast, enhanced the raw audio, and performed video edits including animated lower thirds, brand assets and music selection. Additionally, selected and created engaging, captioned reels for Special Olympics social media pages. Collaborated with the team to make editorial and creative choices that enhanced the final episode.",
+    "description": "Add a short story about this show: what you did, how you helped and what changed.",
     "gallery": [],
     "gallery_caption": "",
     "link_url": "",
