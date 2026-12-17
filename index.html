@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ryan Thompson | Podcast Producer &amp; Social Media Manager</title>
+  <meta name="description" content="Podcast production, video editing and social media management. Full episodes, vertical clips and thumbnails that help shows grow.">
+  <link rel="canonical" href="https://podwithryan.ca/">
+
+  <!-- Social sharing preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://podwithryan.ca/">
+  <meta property="og:title" content="Ryan Thompson | Podcast Producer &amp; Social Media Manager">
+  <meta property="og:description" content="Podcast production, video editing and social media management.">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#e28125">
+
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+
+  <!-- Free Google Fonts: Archivo Black (headlines) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#portfolio">Skip to portfolio</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="wordmark" href="#top" data-site="wordmark">POD WITH RYAN</a>
+      <span class="header-label" id="headerLabel" aria-live="polite"></span>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="site-menu" id="siteMenu" aria-label="Main menu" hidden>
+    <ul>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero" data-label="">
+      <div class="hero-bg" id="heroBg" role="img" aria-label="Portrait photo"></div>
+      <div class="hero-content">
+        <h1 class="hero-name" data-site="hero.name">Ryan Thompson</h1>
+        <p class="hero-title" data-site="hero.title">Podcast Producer &amp; Social Media Manager</p>
+        <div class="hero-buttons">
+          <a class="btn btn-outline" href="#portfolio" data-site="hero.portfolio_button">Open Portfolio</a>
+          <a class="btn btn-solid" href="#contact" data-site="hero.contact_button">Contact</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PORTFOLIO ============ -->
+    <section class="section" id="portfolio" data-label="Portfolio">
+      <div class="container">
+        <h2 class="display" data-site="portfolio.title">Portfolio</h2>
+        <p class="lead" data-site="portfolio.intro"></p>
+
+        <div class="filter-bar" id="filterBar" role="group" aria-label="Filter projects by category"></div>
+
+        <div class="project-grid" id="projectGrid" aria-live="polite">
+          <p class="grid-message">Loading projects…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section section-about" id="about" data-label="About">
+      <div class="container">
+        <h2 class="display" data-site="about.headline"></h2>
+        <p class="tldr"><span aria-hidden="true">👉</span> <strong>TLDR:</strong> <span data-site="about.tldr"></span></p>
+        <div class="bio" id="bio"></div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section" id="services" data-label="Services">
+      <div class="container">
+        <h2 class="display" data-site="services_title">Services</h2>
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section section-contact" id="contact" data-label="Contact">
+      <div class="container">
+        <h2 class="display center" data-site="contact.title">Contact Me</h2>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p class="contact-name" data-site="hero.name">Ryan Thompson</p>
+            <p data-site="contact.location"></p>
+            <p><a class="contact-email" id="contactEmail" href="#"></a></p>
+            <ul class="contact-links" id="contactLinks"></ul>
+          </div>
+
+          <!-- This form opens the visitor's email app with their message filled in.
+               It needs no account, no server and no monthly fee. -->
+          <form class="contact-form" id="contactForm">
+            <label class="visually-hidden" for="cfName">Name</label>
+            <input id="cfName" name="name" type="text" placeholder="Name" required autocomplete="name">
+            <label class="visually-hidden" for="cfEmail">Email</label>
+            <input id="cfEmail" name="email" type="email" placeholder="Email" required autocomplete="email">
+            <label class="visually-hidden" for="cfMessage">Message</label>
+            <textarea id="cfMessage" name="message" rows="7" placeholder="Message" required></textarea>
+            <button class="btn-square" type="submit" data-site="contact.button">Send Message</button>
+            <p class="form-note">This opens your email app with your message ready to send.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="copyright">© <span id="year"></span> <span data-site="hero.name">Ryan Thompson</span>. <span data-site="footer_text">All rights reserved</span></p>
+      <div class="footer-social">
+        <p class="footer-social-title">Social</p>
+        <ul class="social-icons" id="socialIcons"></ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/video-embed.js"></script>
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

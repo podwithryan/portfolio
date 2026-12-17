@@ -1,0 +1,393 @@
+/*
+ * main.js
+ * Reads your content from data/site.json and data/projects.json and builds
+ * the page. You edit those two files from the Pages CMS dashboard, so you
+ * never need to touch this code.
+ */
+(function () {
+  'use strict';
+
+  var FORMAT = { WIDE: 'widescreen', VERTICAL: 'vertical', IMAGE: 'image' };
+
+  /* ---------- small helpers ---------- */
+
+  function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+  function $all(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v === null || v === undefined || v === false) return;
+        if (k === 'text') node.textContent = v;
+        else if (k === 'className') node.className = v;
+        else node.setAttribute(k, v === true ? '' : v);
+      });
+    }
+    (children || []).forEach(function (c) { if (c) node.appendChild(c); });
+    return node;
+  }
+
+  function str(v) { return (v === null || v === undefined) ? '' : String(v).trim(); }
+
+  // Only allow normal web links, email links and phone links (blocks unsafe ones).
+  function safeUrl(v) {
+    var s = str(v);
+    if (!s) return '';
+    if (/^(https?:|mailto:|tel:)/i.test(s)) return s;
+    if (/^\/[^\/]/.test(s) || s === '/') return s;          // a page on this site
+    if (/^[\w.-]+\.[a-z]{2,}(\/|$)/i.test(s)) return 'https://' + s; // "example.com/page"
+    return '';
+  }
+
+  function getPath(obj, path) {
+    return path.split('.').reduce(function (o, k) { return (o && o[k] !== undefined) ? o[k] : undefined; }, obj);
+  }
+
+  function slug(s) {
+    return str(s).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'other';
+  }
+
+  function loadJSON(url) {
+    return fetch(url, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error(url + ' returned ' + r.status);
+      return r.json();
+    });
+  }
+
+  /* ---------- format / aspect ratio ---------- */
+
+  function normaliseFormat(value) {
+    var v = str(value).toLowerCase();
+    if (!v) return '';
+    if (v.indexOf('9:16') > -1 || v.indexOf('vertical') > -1 || v.indexOf('reel') > -1 || v.indexOf('short') > -1) return FORMAT.VERTICAL;
+    if (v.indexOf('image') > -1 || v.indexOf('graphic') > -1 || v.indexOf('thumb') > -1) return FORMAT.IMAGE;
+    if (v.indexOf('16:9') > -1 || v.indexOf('wide') > -1 || v.indexOf('episode') > -1) return FORMAT.WIDE;
+    return '';
+  }
+
+  function resolveFormat(project, embed) {
+    var f = normaliseFormat(project.format);
+    // A YouTube Shorts link is always shown in the vertical phone player.
+    if (embed && embed.isShort && f !== FORMAT.IMAGE) return FORMAT.VERTICAL;
+    if (f) return f;
+    if (embed) return FORMAT.WIDE;
+    return FORMAT.IMAGE;
+  }
+
+  /* ---------- building one project card ---------- */
+
+  function buildPlayer(embed, format, title) {
+    var frame = el('iframe', {
+      src: embed.embedUrl,
+      title: title ? ('Video: ' + title) : 'Video player',
+      loading: 'lazy',
+      allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen',
+      referrerpolicy: 'strict-origin-when-cross-origin',
+      allowfullscreen: true
+    });
+    return el('div', { className: 'media ' + (format === FORMAT.VERTICAL ? 'media--vertical' : 'media--wide') }, [frame]);
+  }
+
+  function buildImage(src, alt, link) {
+    var img = el('img', { src: src, alt: alt || '', loading: 'lazy', decoding: 'async' });
+    var inner = link
+      ? el('a', { href: link, target: '_blank', rel: 'noopener noreferrer', className: 'media-link', 'aria-label': (alt || 'Project') + ' (opens in a new tab)' }, [img])
+      : img;
+    return el('div', { className: 'media media--image' + (link ? ' is-clickable' : '') }, [inner]);
+  }
+
+  function buildPlaceholder(format, message) {
+    return el('div', { className: 'media media--placeholder ' + (format === FORMAT.VERTICAL ? 'media--vertical' : 'media--wide') }, [
+      el('span', { text: message })
+    ]);
+  }
+
+  function buildCard(project) {
+    var title = str(project.title);
+    var link = safeUrl(project.external_link);
+    var image = safeUrl(project.image);
+    var embed = window.VideoEmbed ? window.VideoEmbed.getEmbed(str(project.video_url)) : null;
+    var format = resolveFormat(project, embed);
+    var category = str(project.category) || 'Other';
+
+    var media;
+    if (format === FORMAT.IMAGE) {
+      var imgSrc = image || (embed && embed.thumbnail) || '';
+      if (imgSrc) media = buildImage(imgSrc, title, link || (embed ? str(project.video_url) : ''));
+      else media = buildPlaceholder(FORMAT.WIDE, 'Add an image in the dashboard');
+    } else if (embed) {
+      media = buildPlayer(embed, format, title);
+    } else if (image) {
+      media = buildImage(image, title, link);
+    } else {
+      media = buildPlaceholder(format, 'Paste a YouTube or Vimeo link in the dashboard');
+    }
+
+    var body = el('div', { className: 'card-body' });
+    body.appendChild(el('p', { className: 'card-cat', text: category }));
+    if (title) body.appendChild(el('h3', { className: 'card-title', text: title }));
+    if (str(project.description)) body.appendChild(el('p', { className: 'card-desc', text: str(project.description) }));
+
+    var credits = [];
+    if (str(project.client)) credits.push(['Client', str(project.client)]);
+    if (str(project.role)) credits.push(['Role', str(project.role)]);
+    if (credits.length) {
+      var list = el('p', { className: 'card-credits' });
+      credits.forEach(function (c, i) {
+        if (i) list.appendChild(el('br'));
+        list.appendChild(el('strong', { text: c[0] + ': ' }));
+        list.appendChild(document.createTextNode(c[1]));
+      });
+      body.appendChild(list);
+    }
+
+    if (link) {
+      body.appendChild(el('a', {
+        className: 'card-link',
+        href: link,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        text: (str(project.link_label) || 'View project') + ' ↗'
+      }));
+    }
+
+    var cls = 'card card--' + format;
+    return el('article', { className: cls, 'data-category': slug(category) }, [media, body]);
+  }
+
+  /* ---------- portfolio + filter ---------- */
+
+  function renderPortfolio(projects) {
+    var grid = $('#projectGrid');
+    var bar = $('#filterBar');
+    grid.innerHTML = '';
+    bar.innerHTML = '';
+
+    var visible = (Array.isArray(projects) ? projects : []).filter(function (p) {
+      return p && p.show !== false;
+    });
+
+    if (!visible.length) {
+      grid.appendChild(el('p', { className: 'grid-message', text: 'No projects yet. Add your first one in the dashboard.' }));
+      return;
+    }
+
+    var categories = [];
+    visible.forEach(function (p) {
+      grid.appendChild(buildCard(p));
+      var c = str(p.category) || 'Other';
+      if (categories.indexOf(c) === -1) categories.push(c);
+    });
+
+    // The filter bar is built from the categories your projects actually use.
+    if (categories.length < 2) { bar.hidden = true; return; }
+    bar.hidden = false;
+
+    function setFilter(key) {
+      $all('.filter-btn', bar).forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === key));
+      });
+      $all('.card', grid).forEach(function (card) {
+        card.hidden = !(key === 'all' || card.getAttribute('data-category') === key);
+      });
+    }
+
+    [{ key: 'all', label: 'All' }].concat(categories.map(function (c) { return { key: slug(c), label: c }; }))
+      .forEach(function (f) {
+        var b = el('button', { type: 'button', className: 'filter-btn', 'data-filter': f.key, 'aria-pressed': 'false', text: f.label });
+        b.addEventListener('click', function () { setFilter(f.key); });
+        bar.appendChild(b);
+      });
+    setFilter('all');
+  }
+
+  /* ---------- site settings ---------- */
+
+  var ICONS = {
+    linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+    instagram: '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>',
+    youtube: '<path d="M22.5 6.4a2.8 2.8 0 0 0-1.9-2C18.9 4 12 4 12 4s-6.9 0-8.6.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 11.8a29 29 0 0 0 .5 5.3A2.8 2.8 0 0 0 3.4 19c1.7.5 8.6.5 8.6.5s6.9 0 8.6-.5a2.8 2.8 0 0 0 1.9-2 29 29 0 0 0 .5-5.2 29 29 0 0 0-.5-5.4z"/><polygon points="9.8 15 15.5 11.8 9.8 8.5 9.8 15"/>',
+    tiktok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.4 4.6 5 5"/>',
+    x: '<path d="M4 4l16 16"/><path d="M20 4L4 20"/>',
+    spotify: '<circle cx="12" cy="12" r="10"/><path d="M7 9.5c3.4-1 7-.7 10 1"/><path d="M7.6 12.8c2.9-.8 5.8-.5 8.4.9"/><path d="M8.2 15.9c2.3-.6 4.5-.4 6.5.7"/>',
+    vimeo: '<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>',
+    upwork: '<path d="M3 6v5a4 4 0 0 0 8 0V6"/><path d="M11 11c1 3 3 5 5.5 5a3.5 3.5 0 1 0 0-7c-2.5 0-3.5 2-4.5 5l-1.5 6"/>',
+    email: '<path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22,6 12,13 2,6"/>',
+    website: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/>'
+  };
+  var PLATFORM_NAMES = { linkedin: 'LinkedIn', instagram: 'Instagram', youtube: 'YouTube', tiktok: 'TikTok', x: 'X (Twitter)', spotify: 'Spotify', vimeo: 'Vimeo', upwork: 'Upwork', email: 'Email', website: 'Website' };
+
+  function icon(name) {
+    var span = el('span', { className: 'icon', 'aria-hidden': 'true' });
+    span.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[name] || ICONS.website) + '</svg>';
+    return span;
+  }
+
+  function applySite(site) {
+    site = site || {};
+
+    // Simple text fields: any element with data-site="path.to.field"
+    $all('[data-site]').forEach(function (node) {
+      var v = str(getPath(site, node.getAttribute('data-site')));
+      if (v) node.textContent = v;
+    });
+
+    // Page title + description (what shows in Google and browser tabs)
+    var seo = site.seo || {};
+    if (str(seo.title)) document.title = str(seo.title);
+    if (str(seo.description)) {
+      var meta = $('meta[name="description"]');
+      if (meta) meta.setAttribute('content', str(seo.description));
+    }
+
+    // Hero photo
+    var hero = site.hero || {};
+    var heroImg = safeUrl(hero.image);
+    if (heroImg) $('#heroBg').style.backgroundImage = 'url("' + heroImg.replace(/"/g, '%22') + '")';
+    if (str(hero.image_description)) $('#heroBg').setAttribute('aria-label', str(hero.image_description));
+
+    // About: bio paragraphs (leave a blank line between paragraphs)
+    var about = site.about || {};
+    var bio = $('#bio');
+    bio.innerHTML = '';
+    str(about.bio).split(/\n\s*\n/).forEach(function (para) {
+      if (str(para)) bio.appendChild(el('p', { text: str(para) }));
+    });
+    if (!str(about.tldr)) { var t = $('.tldr'); if (t) t.hidden = true; }
+
+    // Services
+    var sg = $('#servicesGrid');
+    sg.innerHTML = '';
+    (site.services || []).forEach(function (s, i) {
+      if (!s || !str(s.title)) return;
+      sg.appendChild(el('div', { className: 'service' }, [
+        el('span', { className: 'service-num', text: (i < 9 ? '0' : '') + (i + 1) }),
+        el('h3', { className: 'service-title', text: str(s.title) }),
+        str(s.description) ? el('p', { className: 'service-desc', text: str(s.description) }) : null
+      ]));
+    });
+    if (!sg.children.length) $('#services').hidden = true;
+
+    // Contact
+    var contact = site.contact || {};
+    var email = str(contact.email);
+    var emailLink = $('#contactEmail');
+    if (email) { emailLink.textContent = email; emailLink.href = 'mailto:' + email; }
+    else emailLink.parentNode.hidden = true;
+
+    var cl = $('#contactLinks');
+    cl.innerHTML = '';
+    (contact.links || []).forEach(function (l) {
+      var href = safeUrl(l && l.url);
+      if (!href || !str(l.label)) return;
+      cl.appendChild(el('li', null, [el('a', { href: href, target: '_blank', rel: 'noopener noreferrer', text: str(l.label) })]));
+    });
+
+    var form = $('#contactForm');
+    if (!email) form.hidden = true;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = str($('#cfName').value);
+      var from = str($('#cfEmail').value);
+      var msg = str($('#cfMessage').value);
+      var subject = 'Website enquiry from ' + (name || 'a visitor');
+      var bodyText = msg + '\n\n— ' + name + (from ? ' (' + from + ')' : '');
+      window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
+    });
+
+    // Social icons in the footer
+    var si = $('#socialIcons');
+    si.innerHTML = '';
+    (site.social_links || []).forEach(function (s) {
+      var href = safeUrl(s && s.url);
+      if (!href) return;
+      var p = str(s.platform).toLowerCase() || 'website';
+      var name = PLATFORM_NAMES[p] || 'Website';
+      var a = el('a', { href: href, target: '_blank', rel: 'noopener noreferrer', 'aria-label': name, title: name });
+      a.appendChild(icon(p));
+      si.appendChild(el('li', null, [a]));
+    });
+    // Share button (copies the site link, or opens the phone's share sheet)
+    var shareBtn = el('button', { type: 'button', className: 'share-btn', 'aria-label': 'Share this site', title: 'Share' });
+    shareBtn.appendChild(icon('share'));
+    shareBtn.addEventListener('click', function () {
+      var url = 'https://podwithryan.ca/';
+      if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); return; }
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () {
+          shareBtn.classList.add('copied');
+          shareBtn.setAttribute('title', 'Link copied');
+          setTimeout(function () { shareBtn.classList.remove('copied'); shareBtn.setAttribute('title', 'Share'); }, 2000);
+        });
+      }
+    });
+    si.appendChild(el('li', null, [shareBtn]));
+  }
+
+  /* ---------- header, menu, section label ---------- */
+
+  function setupChrome() {
+    var header = $('#siteHeader');
+    var hero = $('#hero');
+    var toggle = $('#menuToggle');
+    var menu = $('#siteMenu');
+    var label = $('#headerLabel');
+
+    function onScroll() {
+      var limit = hero ? hero.offsetHeight - header.offsetHeight : 0;
+      header.classList.toggle('is-solid', window.scrollY > limit);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+
+    function closeMenu() {
+      menu.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
+      document.body.classList.remove('menu-open');
+    }
+    toggle.addEventListener('click', function () {
+      var open = menu.hidden;
+      menu.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      document.body.classList.toggle('menu-open', open);
+    });
+    $all('a', menu).forEach(function (a) { a.addEventListener('click', closeMenu); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { closeMenu(); toggle.focus(); } });
+
+    // Shows the name of the section you're reading next to the wordmark.
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) label.textContent = entry.target.getAttribute('data-label') || '';
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      $all('[data-label]').forEach(function (s) { io.observe(s); });
+    }
+
+    var y = $('#year');
+    if (y) y.textContent = new Date().getFullYear();
+  }
+
+  /* ---------- start ---------- */
+
+  setupChrome();
+
+  loadJSON('/data/site.json')
+    .then(applySite)
+    .catch(function (err) { console.error('Could not load site settings:', err); });
+
+  loadJSON('/data/projects.json')
+    .then(renderPortfolio)
+    .catch(function (err) {
+      console.error('Could not load projects:', err);
+      var grid = $('#projectGrid');
+      grid.innerHTML = '';
+      grid.appendChild(el('p', { className: 'grid-message', text: 'Projects could not be loaded right now.' }));
+    });
+})();

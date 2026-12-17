@@ -1,0 +1,41 @@
+[
+  {
+    "title": "Subversive w/ Alex Kaschuta — Full Episode",
+    "category": "Full Episodes",
+    "format": "widescreen",
+    "video_url": "https://www.youtube.com/watch?v=XXXXXXXXXXX",
+    "image": "",
+    "external_link": "",
+    "link_label": "",
+    "description": "Full post-production for a long-form interview show: audio clean-up and a complete video edit that keeps the natural flow of the conversation.",
+    "client": "Alex Kaschuta",
+    "role": "Audio Engineer & Video Editor",
+    "show": true
+  },
+  {
+    "title": "The Raising Capital Show — Vertical Clip",
+    "category": "Social Clips",
+    "format": "vertical",
+    "video_url": "https://www.youtube.com/shorts/XXXXXXXXXXX",
+    "image": "",
+    "external_link": "",
+    "link_label": "",
+    "description": "A short, captioned highlight cut from a full episode for YouTube Shorts, Instagram Reels and TikTok.",
+    "client": "Investor Attraction Academy",
+    "role": "Podcast Manager & Editor",
+    "show": true
+  },
+  {
+    "title": "Secrets To Abundant Living — YouTube Thumbnail",
+    "category": "Thumbnails & Graphics",
+    "format": "image",
+    "video_url": "",
+    "image": "/assets/images/sample-thumbnail.svg",
+    "external_link": "https://example.com/",
+    "link_label": "See it on YouTube",
+    "description": "Thumbnail designs for a weekly interview podcast. Click the image to open the episode.",
+    "client": "Sylvis Capital",
+    "role": "Thumbnail Designer",
+    "show": true
+  }
+]

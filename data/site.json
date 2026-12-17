@@ -1,0 +1,58 @@
+{
+  "wordmark": "POD WITH RYAN",
+  "hero": {
+    "name": "Ryan Thompson",
+    "title": "Podcast Producer & Social Media Manager",
+    "image": "/assets/images/hero-placeholder.svg",
+    "image_description": "Ryan Thompson, podcast producer",
+    "portfolio_button": "Open Portfolio",
+    "contact_button": "Contact"
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "intro": "Full episodes, vertical clips and thumbnails for podcasts that want to grow."
+  },
+  "about": {
+    "headline": "Turnkey support from podcast setup to post-production, design and publishing",
+    "tldr": "I edit, package and publish your show so you can focus on the conversation.",
+    "bio": "I'm a podcast producer based in Toronto. I take care of the parts of a show that happen after the mics turn off: cleaning up the audio, editing the video, and turning each episode into clips, thumbnails and posts people actually stop to watch.\n\nI've worked with interview shows, business podcasts and independent creators, from launching a brand-new show to keeping a weekly release schedule running smoothly."
+  },
+  "services_title": "Services",
+  "services": [
+    {
+      "title": "Podcast Editing & Production",
+      "description": "Audio clean-up, mixing and full video edits for every episode, delivered ready to publish."
+    },
+    {
+      "title": "Short-Form Clips",
+      "description": "Vertical Shorts, Reels and TikToks cut from your episodes, with captions and a strong hook."
+    },
+    {
+      "title": "Thumbnails & Graphics",
+      "description": "Eye-catching YouTube thumbnails and social graphics that match your show's brand."
+    },
+    {
+      "title": "Social Media Management",
+      "description": "Scheduling, publishing and growing your show's channels so every episode reaches more listeners."
+    }
+  ],
+  "contact": {
+    "title": "Contact Me",
+    "location": "Toronto, Canada",
+    "email": "podwithryan@gmail.com",
+    "button": "Send Message",
+    "links": [
+      { "label": "Upwork Profile", "url": "https://www.upwork.com/" },
+      { "label": "Spotify Playlists", "url": "https://open.spotify.com/" }
+    ]
+  },
+  "social_links": [
+    { "platform": "linkedin", "url": "https://www.linkedin.com/" },
+    { "platform": "instagram", "url": "https://www.instagram.com/" }
+  ],
+  "footer_text": "All rights reserved",
+  "seo": {
+    "title": "Ryan Thompson | Podcast Producer & Social Media Manager",
+    "description": "Podcast production, video editing and social media management. Full episodes, vertical clips and thumbnails that help shows grow."
+  }
+}
