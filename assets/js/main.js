@@ -375,14 +375,20 @@
           el('span', { text: str(r[side]) })
         ]));
       });
-      var cardEl = el('div', { className: 'compare-card compare-card--' + side }, [
-        el('h3', { className: 'compare-heading', text: heading }), list
-      ]);
+      // The right card can show a logo picture in place of its heading text;
+      // the heading text is then read out to screen readers as the logo's name.
+      var logo = side === 'right' ? safeUrl(c.right_logo) : '';
+      var head = logo
+        ? el('h3', { className: 'compare-heading compare-heading--logo' }, [
+            el('img', { src: logo, alt: heading, width: '1600', height: '440', decoding: 'async' })
+          ])
+        : el('h3', { className: 'compare-heading', text: heading });
+      var cardEl = el('div', { className: 'compare-card compare-card--' + side }, [head, list]);
       if (wide) cardEl.style.gridRow = '1 / span ' + (rows.length + 1);
       return cardEl;
     }
     box.appendChild(card('left', str(c.left_heading) || 'Typical options', '✕', 'Not this: '));
-    box.appendChild(card('right', str(c.right_heading) || 'Working with me', '✓', 'Yes: '));
+    box.appendChild(card('right', str(c.right_heading) || 'PODWITHRYAN', '✓', 'Yes: '));
     if (!box.dataset.watch && window.matchMedia) {
       box.dataset.watch = '1';
       var mq = window.matchMedia('(max-width: 720px)');

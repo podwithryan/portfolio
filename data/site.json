@@ -93,11 +93,12 @@
     ]
   },
   "intro_statement": {
-    "text": "I turn your conversations into shows people watch, share and come back to.\n\nHire me for one piece, like editing or social, or hand me the whole show with [done *for* you] and [done *with* you] packages."
+    "text": "I turn your conversations into shows people watch, share, and come back to.\n\nHire me for one piece, like editing or social, or hand me the whole show with [done *for* you] and [done *with* you] packages."
   },
   "comparison": {
     "left_heading": "Typical options",
-    "right_heading": "Working with me",
+    "right_heading": "PODWITHRYAN",
+    "right_logo": "/assets/images/podwithryan-wordmark.jpg",
     "rows": [
       { "left": "Slow, patchy replies", "right": "One point of contact who answers fast" },
       { "left": "Juggling separate freelancers", "right": "Editing, clips, social and artwork in one place" },
