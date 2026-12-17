@@ -64,10 +64,7 @@
       img ? el('img', { src: img, alt: '', loading: 'lazy', decoding: 'async' }) : el('span', { className: 'podcast-tile-empty' }),
       el('span', { className: 'podcast-tile-hover', 'aria-hidden': 'true' }, [el('span', { text: hover })])
     ]);
-    return el('li', featured ? { className: 'is-featured' } : null, [
-      a,
-      el('p', { className: 'podcast-tile-caption', text: name, 'aria-hidden': 'true' })
-    ]);
+    return el('li', featured ? { className: 'is-featured' } : null, [a]);
   }
 
   function renderGrid(grid, podcasts) {
