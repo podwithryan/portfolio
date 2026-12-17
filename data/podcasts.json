@@ -5,7 +5,9 @@
     "image": "/assets/images/podcasts/subversive.svg",
     "headline": "Reached top 0.5% global ranking according to Listen Notes",
     "tldr": "After three episodes, Patreon earnings increased by 12% and subscribers by 19%",
-    "video_url": "",
+    "bonus_stats": "",
+    "youtube_url": "",
+    "spotify_url": "",
     "credits": [
       {
         "role": "Client",
@@ -33,7 +35,9 @@
     "image": "/assets/images/podcasts/secrets-to-abundant-living.svg",
     "headline": "Turnkey support from podcast setup, to post-production, design & publishing",
     "tldr": "",
-    "video_url": "",
+    "bonus_stats": "",
+    "youtube_url": "",
+    "spotify_url": "",
     "credits": [
       {
         "role": "Client",
@@ -65,7 +69,9 @@
     "image": "/assets/images/podcasts/the-raising-capital-show.svg",
     "headline": "Increased monthly downloads by 62% in 2 months",
     "tldr": "End-to-end support, helping an experienced podcast host seamlessly start a new show",
-    "video_url": "",
+    "bonus_stats": "",
+    "youtube_url": "",
+    "spotify_url": "",
     "credits": [
       {
         "role": "Client",
@@ -97,11 +103,13 @@
   },
   {
     "name": "Inclusion Revolution Radio",
-    "page_address": "inclusion-revolution-radio",
+    "page_address": "podcast-4",
     "image": "/assets/images/podcasts/inclusion-revolution-radio.svg",
     "headline": "Inclusion Revolution Radio",
     "tldr": "",
-    "video_url": "",
+    "bonus_stats": "",
+    "youtube_url": "",
+    "spotify_url": "",
     "credits": [
       {
         "role": "Client",
@@ -125,7 +133,9 @@
     "image": "/assets/images/podcasts/lets-go-there.svg",
     "headline": "let's go there",
     "tldr": "",
-    "video_url": "",
+    "bonus_stats": "",
+    "youtube_url": "",
+    "spotify_url": "",
     "credits": [
       {
         "role": "Client",
@@ -149,7 +159,9 @@
     "image": "/assets/images/podcasts/live-from-source.svg",
     "headline": "Live From Source",
     "tldr": "",
-    "video_url": "",
+    "bonus_stats": "",
+    "youtube_url": "",
+    "spotify_url": "",
     "credits": [
       {
         "role": "Client",
@@ -173,7 +185,9 @@
     "image": "/assets/images/podcasts/here-for-the-truth.svg",
     "headline": "Here For The Truth",
     "tldr": "",
-    "video_url": "",
+    "bonus_stats": "",
+    "youtube_url": "",
+    "spotify_url": "",
     "credits": [
       {
         "role": "Client",
@@ -197,7 +211,9 @@
     "image": "/assets/images/podcasts/2-second-decisions.svg",
     "headline": "2 Second Decisions",
     "tldr": "",
-    "video_url": "",
+    "bonus_stats": "",
+    "youtube_url": "",
+    "spotify_url": "",
     "credits": [
       {
         "role": "Client",
@@ -221,7 +237,9 @@
     "image": "/assets/images/podcasts/where-we-go-next.svg",
     "headline": "Where We Go Next",
     "tldr": "",
-    "video_url": "",
+    "bonus_stats": "",
+    "youtube_url": "",
+    "spotify_url": "",
     "credits": [
       {
         "role": "Client",
@@ -240,23 +258,41 @@
     "show": true
   },
   {
-    "name": "Special Olympics",
-    "page_address": "special-olympics",
+    "name": "Inclusion Revolution Radio",
+    "page_address": "inclusion-revolution-radio",
     "image": "/assets/images/podcasts/special-olympics.svg",
-    "headline": "Special Olympics",
-    "tldr": "",
-    "video_url": "",
+    "headline": "665,000 YouTube views on first episode for new client",
+    "tldr": "5x increase from previously highest viewed YouTube video; produced sponsored content feat. Toyota",
+    "bonus_stats": "S6 E9 - 881K  /  S7 E1 - 701K views on YouTube",
+    "youtube_url": "",
+    "spotify_url": "",
     "credits": [
       {
         "role": "Client",
-        "name": "Add the client's name"
+        "name": "Special Olympics"
       },
       {
-        "role": "Audio & Video Editor",
+        "role": "Host",
+        "name": "Novie Craven"
+      },
+      {
+        "role": "Producer",
+        "name": "Alexandra Padalino"
+      },
+      {
+        "role": "Editorial Manager",
+        "name": "Madeline Safrit"
+      },
+      {
+        "role": "Content Manager",
+        "name": "Ryland Towne"
+      },
+      {
+        "role": "Audio Engineer & Video Editor",
         "name": "Ryan Thompson"
       }
     ],
-    "description": "Add a short story about this show: what you did, how you helped and what changed.",
+    "description": "Managed the post-production responsibilities for this podcast, enhanced the raw audio, and performed video edits including animated lower thirds, brand assets and music selection. Additionally, selected and created engaging, captioned reels for Special Olympics social media pages. Collaborated with the team to make editorial and creative choices that enhanced the final episode.",
     "gallery": [],
     "gallery_caption": "",
     "link_url": "",

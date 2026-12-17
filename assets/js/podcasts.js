@@ -70,6 +70,33 @@
     });
   }
 
+  // One line like "👉 TLDR: ...". Skipped when the text is empty.
+  function statLine(root, emoji, label, text) {
+    if (!str(text)) return;
+    root.appendChild(el('p', { className: 'podcast-stat' }, [
+      el('span', { className: 'podcast-stat-emoji', 'aria-hidden': 'true', text: emoji + ' ' }),
+      el('strong', { text: label + ' ' }),
+      document.createTextNode(str(text))
+    ]));
+  }
+
+  // Turns a normal Spotify share link into its player address.
+  //   https://open.spotify.com/episode/ID?si=...   (also show, track, album, playlist)
+  //   https://open.spotify.com/intl-fr/episode/ID
+  //   spotify:episode:ID
+  function spotifyEmbed(url) {
+    var s = str(url);
+    if (!s) return null;
+    var m = s.match(/^https?:\/\/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(?:embed\/)?(episode|show|track|album|playlist|artist)\/([A-Za-z0-9]{10,40})/i) ||
+            s.match(/^spotify:(episode|show|track|album|playlist|artist):([A-Za-z0-9]{10,40})$/i);
+    if (!m) return null;
+    var type = m[1].toLowerCase();
+    return {
+      src: 'https://open.spotify.com/embed/' + type + '/' + m[2] + '?utm_source=generator',
+      height: (type === 'episode' || type === 'track') ? 152 : 352
+    };
+  }
+
   /* ---------- podcast page ---------- */
 
   function renderPage(root, podcasts) {
@@ -107,21 +134,15 @@
     canon.rel = 'canonical'; canon.href = window.location.origin + pageUrl(p);
     document.head.appendChild(canon);
 
-    root.appendChild(el('h1', { className: 'display', text: str(p.headline) || name }));
-    if (str(p.tldr)) {
-      var tl = el('p', { className: 'tldr' });
-      tl.appendChild(el('span', { 'aria-hidden': 'true', text: '👉 ' }));
-      tl.appendChild(el('strong', { text: 'TLDR: ' }));
-      tl.appendChild(document.createTextNode(str(p.tldr)));
-      root.appendChild(tl);
-    }
+    root.appendChild(el('h1', { className: 'display podcast-headline', text: str(p.headline) || name }));
+    statLine(root, '👉', 'TLDR:', p.tldr);
+    statLine(root, '☄️', 'BONUS STATS:', p.bonus_stats);
 
-    var embed = window.VideoEmbed ? window.VideoEmbed.getEmbed(str(p.video_url)) : null;
-    var cover = safeUrl(p.image);
+    // YouTube (or Vimeo) player. Hidden while the link is empty.
+    var embed = window.VideoEmbed ? window.VideoEmbed.getEmbed(str(p.youtube_url || p.video_url)) : null;
     if (embed) {
-      var vertical = embed.isShort;
       root.appendChild(el('div', { className: 'podcast-media' }, [
-        el('div', { className: 'media ' + (vertical ? 'media--vertical' : 'media--wide') }, [
+        el('div', { className: 'media ' + (embed.isShort ? 'media--vertical' : 'media--wide') }, [
           el('iframe', {
             src: embed.embedUrl, title: 'Video: ' + name, loading: 'lazy',
             allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen',
@@ -129,15 +150,28 @@
           })
         ])
       ]));
-    } else if (cover) {
-      root.appendChild(el('div', { className: 'podcast-media podcast-cover' }, [el('img', { src: cover, alt: name + ' cover art' })]));
     }
 
     var credits = (p.credits || []).filter(function (c) { return c && str(c.role) && str(c.name); });
     if (credits.length) {
       root.appendChild(el('div', { className: 'podcast-credits' }, credits.map(function (c) {
-        return el('p', null, [el('strong', { text: str(c.role) + ': ' }), document.createTextNode(str(c.name))]);
+        var isClient = /^client$/i.test(str(c.role));
+        return el('p', null, [
+          el('strong', { text: str(c.role) + ': ' }),
+          isClient ? el('span', { className: 'credit-client', text: str(c.name) }) : document.createTextNode(str(c.name))
+        ]);
       })));
+    }
+
+    // Spotify player. Hidden while the link is empty.
+    var sp = spotifyEmbed(p.spotify_url);
+    if (sp) {
+      root.appendChild(el('div', { className: 'podcast-spotify' }, [
+        el('iframe', {
+          src: sp.src, title: 'Spotify: ' + name, height: String(sp.height), loading: 'lazy',
+          allow: 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture'
+        })
+      ]));
     }
 
     if (str(p.description)) {

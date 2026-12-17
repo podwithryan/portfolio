@@ -114,15 +114,24 @@ content:
       - name: tldr
         label: TLDR Line (optional)
         type: text
-      - name: video_url
-        label: Video URL (optional)
+        description: "Shows as 👉 TLDR: followed by your text. Leave empty to hide it."
+      - name: bonus_stats
+        label: Bonus Stats Line (optional)
+        type: text
+        description: "Shows as ☄️ BONUS STATS: followed by your text. Leave empty to hide it."
+      - name: youtube_url
+        label: YouTube Link (optional)
         type: string
-        description: "Paste a normal YouTube, Shorts or Vimeo link. It shows as a player near the top of the page. Leave empty to show the tile image instead."
+        description: "In YouTube, press Share and Copy, then paste here (for example https://youtu.be/abc123). Shorts and Vimeo links work too. Leave empty to hide the video player."
+      - name: spotify_url
+        label: Spotify Link (optional)
+        type: string
+        description: "In Spotify, press Share and Copy link to episode, then paste here (for example https://open.spotify.com/episode/...). Leave empty to hide the Spotify player."
       - name: credits
         label: Credits
         type: object
         list: true
-        description: "Centered lines like Client: Sylvis Capital."
+        description: "Centered lines like Client: Sylvis Capital. A line whose role is Client shows its name in orange."
         fields:
           - name: role
             label: Role
