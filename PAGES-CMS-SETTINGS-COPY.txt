@@ -226,7 +226,7 @@ content:
             label: Intro Sentence
             type: text
       - name: about
-        label: About / Bio
+        label: About (section above Contact)
         type: object
         fields:
           - name: headline

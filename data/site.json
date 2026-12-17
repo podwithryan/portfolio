@@ -13,9 +13,9 @@
     "intro": "Full episodes, vertical clips and thumbnails for podcasts that want to grow."
   },
   "about": {
-    "headline": "Turnkey support from podcast setup to post-production, design and publishing",
-    "tldr": "I edit, package and publish your show so you can focus on the conversation.",
-    "bio": "I'm a podcast producer based in Toronto. I take care of the parts of a show that happen after the mics turn off: cleaning up the audio, editing the video, and turning each episode into clips, thumbnails and posts people actually stop to watch.\n\nI've worked with interview shows, business podcasts and independent creators, from launching a brand-new show to keeping a weekly release schedule running smoothly."
+    "headline": "Turnkey support, from setup to publishing",
+    "tldr": "I edit, package, and publish your show so you can focus on the conversation.",
+    "bio": "I'm a podcast producer from Toronto, Canada. I handle everything after the mics turn off: audio cleanup, video editing, and the clips, thumbnails, and posts people actually stop to watch. I've worked with interview shows, business podcasts, and independent creators, launching new shows and keeping weekly releases on schedule."
   },
   "services_title": "Services",
   "services": [
@@ -101,10 +101,10 @@
     "right_logo": "/assets/images/podwithryan-wordmark.png",
     "rows": [
       { "left": "Slow, patchy replies", "right": "One point of contact who answers fast" },
-      { "left": "Juggling separate freelancers", "right": "Editing, clips, social and artwork in one place" },
+      { "left": "Juggling separate freelancers", "right": "Editing, clips, social, and artwork in one place" },
       { "left": "Templates and trend-chasing", "right": "Built around your show's voice" },
       { "left": "Generic marketing advice", "right": "Podcast strategy backed by real results" },
-      { "left": "Work passed to the cheapest freelancer", "right": "I do the work myself" },
+      { "left": "Work done by cheapest freelancer", "right": "I do the work myself" },
       { "left": "Small mistakes slipping through", "right": "Every episode checked by ear and eye" },
       { "left": "Trial and error on your budget", "right": "10+ years of podcast and video experience" }
     ]
