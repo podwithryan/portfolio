@@ -1,0 +1,221 @@
+# Pages CMS dashboard settings (https://pagescms.org)
+# This file tells the free Pages CMS dashboard which forms to show you.
+# You don't need to edit it. To add a new portfolio category, add one line
+# under "Category" below (see README.md, "Adding a new category").
+
+media:
+  input: assets/images        # where uploaded pictures are saved in GitHub
+  output: /assets/images      # the address the website uses for them
+  categories: [image]
+  rename: safe                # turns "My Photo (1).JPG" into a web-safe name
+
+content:
+  # ---------------------------------------------------------------
+  # 1. PORTFOLIO PROJECTS  (data/projects.json)
+  #    Add, edit, drag to reorder, or delete projects.
+  #    The order here is the order on your website.
+  # ---------------------------------------------------------------
+  - name: projects
+    label: Portfolio Projects
+    type: file
+    path: data/projects.json
+    list: true
+    fields:
+      - name: title
+        label: Project Title
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: select
+        description: Used for the filter buttons above your portfolio.
+        default: Full Episodes
+        options:
+          values:
+            - Full Episodes
+            - Social Clips
+            - Thumbnails & Graphics
+      - name: format
+        label: Format / Aspect Ratio
+        type: select
+        description: Choose the shape of the player. YouTube Shorts links always show as vertical.
+        default: widescreen
+        options:
+          values:
+            - { value: widescreen, label: "Widescreen Video (16:9)" }
+            - { value: vertical, label: "Vertical Clip / Reel (9:16)" }
+            - { value: image, label: "Image / Graphic" }
+      - name: video_url
+        label: Video URL
+        type: string
+        description: "Paste a normal YouTube, YouTube Shorts or Vimeo link (for example https://youtu.be/abc123). No embed code needed. Leave empty for image projects."
+      - name: image
+        label: Image
+        type: image
+        description: Drag a picture here from your computer. Used for Image / Graphic projects (and as a backup if there is no video).
+      - name: external_link
+        label: External Link (optional)
+        type: string
+        description: "If filled in, clicking the image or the project button opens this link in a new tab. Start it with https://"
+      - name: link_label
+        label: Button Text (optional)
+        type: string
+        description: Text for the project's link button. Leave empty to show "View project".
+      - name: description
+        label: Short Description
+        type: text
+      - name: client
+        label: Client (optional)
+        type: string
+      - name: role
+        label: Your Role (optional)
+        type: string
+        description: For example "Audio Engineer & Video Editor".
+      - name: show
+        label: Show on website
+        type: boolean
+        default: true
+        description: Switch off to hide a project without deleting it.
+
+  # ---------------------------------------------------------------
+  # 2. SITE SETTINGS  (data/site.json)
+  #    Your name, headline, photo, bio, services and contact links.
+  # ---------------------------------------------------------------
+  - name: site
+    label: Site Settings
+    type: file
+    path: data/site.json
+    fields:
+      - name: wordmark
+        label: Logo Text (top left)
+        type: string
+      - name: hero
+        label: Top Banner
+        type: object
+        fields:
+          - name: name
+            label: Your Name
+            type: string
+          - name: title
+            label: Headline
+            type: string
+            description: For example "Podcast Producer & Social Media Manager".
+          - name: image
+            label: Banner Photo
+            type: image
+            description: A large, wide photo looks best (at least 1920 pixels wide).
+          - name: image_description
+            label: Photo Description
+            type: string
+            description: A few words describing the photo, for people using screen readers.
+          - name: portfolio_button
+            label: Portfolio Button Text
+            type: string
+          - name: contact_button
+            label: Contact Button Text
+            type: string
+      - name: portfolio
+        label: Portfolio Section
+        type: object
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: intro
+            label: Intro Sentence
+            type: text
+      - name: about
+        label: About / Bio
+        type: object
+        fields:
+          - name: headline
+            label: Big Headline
+            type: text
+          - name: tldr
+            label: TLDR Line
+            type: text
+          - name: bio
+            label: Bio
+            type: text
+            description: Leave an empty line between paragraphs.
+      - name: services_title
+        label: Services Section Title
+        type: string
+      - name: services
+        label: Services
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Service Name
+            type: string
+          - name: description
+            label: Description
+            type: text
+      - name: contact
+        label: Contact Section
+        type: object
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: location
+            label: City / Location
+            type: string
+          - name: email
+            label: Email Address
+            type: string
+            description: Messages from the contact form are sent to this address.
+          - name: button
+            label: Form Button Text
+            type: string
+          - name: links
+            label: Contact Links
+            type: object
+            list: true
+            description: For example your Upwork profile or Spotify playlists.
+            fields:
+              - name: label
+                label: Link Text
+                type: string
+              - name: url
+                label: Link Address
+                type: string
+                description: Start it with https://
+      - name: social_links
+        label: Social Media Icons (footer)
+        type: object
+        list: true
+        fields:
+          - name: platform
+            label: Platform
+            type: select
+            options:
+              values:
+                - { value: linkedin, label: LinkedIn }
+                - { value: instagram, label: Instagram }
+                - { value: youtube, label: YouTube }
+                - { value: tiktok, label: TikTok }
+                - { value: x, label: "X (Twitter)" }
+                - { value: spotify, label: Spotify }
+                - { value: vimeo, label: Vimeo }
+                - { value: upwork, label: Upwork }
+                - { value: email, label: Email }
+                - { value: website, label: Other website }
+          - name: url
+            label: Link Address
+            type: string
+            description: "Start it with https:// (or mailto: for an email address)."
+      - name: footer_text
+        label: Footer Text
+        type: string
+      - name: seo
+        label: Google & Browser Tab
+        type: object
+        fields:
+          - name: title
+            label: Page Title
+            type: string
+          - name: description
+            label: Short Description for Google
+            type: text
