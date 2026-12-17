@@ -306,7 +306,40 @@
       window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
     });
 
+    renderResults(site);
     renderSocial(site);
+  }
+
+  // Result cards right below the banner. Edited in the dashboard under
+  // Site Settings > Results.
+  // "18x reach" shows the number big with the word under it.
+  function resultStat(stat) {
+    var m = stat.match(/^(\S+)\s+(.+)$/);
+    return el('span', { className: 'result-stat' }, [
+      el('span', { className: 'result-num', text: m ? m[1] + ' ' : stat }),
+      m ? el('span', { className: 'result-unit', text: m[2] }) : null
+    ]);
+  }
+
+  function renderResults(site) {
+    var grid = $('#resultsGrid');
+    if (!grid) return;
+    var items = ((site.results && site.results.items) || []).filter(function (r) { return r && str(r.stat); });
+    grid.innerHTML = '';
+    if (!items.length) { var sec = $('#results'); if (sec) sec.hidden = true; return; }
+    items.forEach(function (r) {
+      var href = safeUrl(r.link);
+      var inner = [
+        str(r.show) ? el('span', { className: 'result-show', text: str(r.show) }) : null,
+        resultStat(str(r.stat)),
+        str(r.line) ? el('span', { className: 'result-line', text: str(r.line) }) : null,
+        str(r.detail) ? el('span', { className: 'result-detail', text: str(r.detail) }) : null,
+        href ? el('span', { className: 'result-more', 'aria-hidden': 'true', text: 'See the work →' }) : null
+      ];
+      grid.appendChild(el('li', null, [
+        href ? el('a', { className: 'result-card', href: href }, inner) : el('div', { className: 'result-card' }, inner)
+      ]));
+    });
   }
 
   function renderSocial(site) {

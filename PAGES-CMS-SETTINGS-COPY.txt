@@ -239,6 +239,39 @@ content:
             label: Bio
             type: text
             description: Leave an empty line between paragraphs.
+      - name: results
+        label: Results (cards below the banner)
+        type: object
+        fields:
+          - name: title
+            label: Small Heading
+            type: string
+          - name: items
+            label: Result Cards
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {show} {stat}'
+            description: Drag cards to change their order. Four fit in one row.
+            fields:
+              - name: show
+                label: Show Name
+                type: string
+              - name: stat
+                label: Big Stat
+                type: string
+                description: "For example 665K or 18x reach. The first word shows big in orange, the rest under it."
+              - name: line
+                label: Main Line
+                type: text
+              - name: detail
+                label: Small Line (optional)
+                type: text
+              - name: link
+                label: Link
+                type: string
+                description: "Where the card goes, for example /podcasts/lets-go-there"
       - name: podcasts_section
         label: Podcasts Section
         type: object

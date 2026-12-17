@@ -410,6 +410,32 @@ body.menu-open .header-label { opacity: 0; }
 /* Phones and tablets have no hover, so the name shows under each tile instead */
 @media (hover: none) { .podcast-tile-caption { display: block; } }
 
+/* ---------- Results: four stat cards right below the banner ---------- */
+.section.section-results { background: var(--soft); padding: clamp(48px, 6vw, 88px) 0; }
+.results-title {
+  margin: 0 0 clamp(20px, 2.5vw, 32px);
+  font: 700 14px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+}
+.results-title:empty { display: none; }
+.results-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 24px); }
+.results-grid > li { display: flex; }
+.result-card {
+  display: flex; flex-direction: column; width: 100%;
+  padding: clamp(22px, 2.2vw, 30px);
+  background: #fff; border-radius: var(--radius);
+  box-shadow: inset 0 5px 0 var(--accent);
+  color: var(--text); text-decoration: none;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+a.result-card:hover, a.result-card:focus-visible { transform: translateY(-4px); box-shadow: inset 0 5px 0 var(--accent), 0 18px 36px -20px rgba(0,0,0,.35); }
+.result-show { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.result-stat { display: block; margin: 14px 0 12px; font-family: var(--font-display); line-height: 1; }
+.result-num { display: block; font-size: clamp(44px, 4.4vw, 64px); color: var(--accent); letter-spacing: -.01em; }
+.result-unit { display: block; margin-top: 6px; font-size: clamp(18px, 1.5vw, 22px); color: var(--ink); }
+.result-line { font-size: 16px; line-height: 1.5; color: var(--ink); }
+.result-detail { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.result-more { margin-top: auto; padding-top: 18px; font-size: 14px; font-weight: 700; color: var(--accent); }
+
 /* Featured shows: a row of larger tiles above the rest, with an orange
    underline and the name always showing. Tick "Featured" in the dashboard. */
 .podcast-grid.podcast-grid--featured { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 36px); }
@@ -494,6 +520,7 @@ body.menu-open .header-label { opacity: 0; }
 
 @media (max-width: 960px) {
   .podcast-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card--widescreen { grid-column: 1 / -1; }
 }
@@ -511,6 +538,7 @@ body.menu-open .header-label { opacity: 0; }
   .contact-grid { grid-template-columns: 1fr; }
   .podcast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .podcast-grid.podcast-grid--featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .results-grid { grid-template-columns: 1fr; }
   .podcast-gallery { grid-template-columns: 1fr; }
   .footer-inner { grid-template-columns: 1fr; font-size: 18px; }
   .social-icons { gap: 12px 40px; }
