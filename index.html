@@ -41,8 +41,9 @@
   <nav class="site-menu" id="siteMenu" aria-label="Main menu" hidden>
     <ul>
       <li><a href="#portfolio">Portfolio</a></li>
-      <li><a href="#about">About</a></li>
       <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#podcasts">Podcasts</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -75,6 +76,14 @@
       </div>
     </section>
 
+    <!-- ============ SERVICES ============ -->
+    <section class="section" id="services" data-label="Services">
+      <div class="container">
+        <h2 class="display" data-site="services_title">Services</h2>
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
     <!-- ============ ABOUT ============ -->
     <section class="section section-about" id="about" data-label="About">
       <div class="container">
@@ -84,11 +93,12 @@
       </div>
     </section>
 
-    <!-- ============ SERVICES ============ -->
-    <section class="section" id="services" data-label="Services">
+    <!-- ============ PODCASTS ============ -->
+    <section class="section section-podcasts" id="podcasts" data-label="Podcasts">
       <div class="container">
-        <h2 class="display" data-site="services_title">Services</h2>
-        <div class="services-grid" id="servicesGrid"></div>
+        <h2 class="display" data-site="podcasts_section.title">Podcasts</h2>
+        <p class="lead" data-site="podcasts_section.intro"></p>
+        <ul class="podcast-grid" id="podcastGrid"></ul>
       </div>
     </section>
 
@@ -134,5 +144,6 @@
 
   <script src="/assets/js/video-embed.js"></script>
   <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/podcasts.js"></script>
 </body>
 </html>

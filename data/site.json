@@ -54,5 +54,9 @@
   "seo": {
     "title": "Ryan Thompson | Podcast Producer & Social Media Manager",
     "description": "Podcast production, video editing and social media management. Full episodes, vertical clips and thumbnails that help shows grow."
+  },
+  "podcasts_section": {
+    "title": "Podcasts",
+    "intro": "Shows I've produced. Pick one to see the work behind it."
   }
 }

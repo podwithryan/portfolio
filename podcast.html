@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Podcast | Ryan Thompson</title>
+  <meta name="description" content="Podcast production, video editing and social media management. Full episodes, vertical clips and thumbnails that help shows grow.">
+  
+  <!-- Social sharing preview -->
+  <meta property="og:type" content="website">
+    <meta property="og:title" content="Ryan Thompson | Podcast Producer &amp; Social Media Manager">
+  <meta property="og:description" content="Podcast production, video editing and social media management.">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#e28125">
+
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+
+  <!-- Free Google Fonts: Archivo Black (headlines) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="page-inner">
+  <a class="skip-link" href="#podcastPage">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header is-solid" id="siteHeader">
+    <div class="header-inner">
+      <a class="wordmark" href="/" data-site="wordmark">POD WITH RYAN</a>
+      <span class="header-label" id="headerLabel" aria-live="polite"></span>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="site-menu" id="siteMenu" aria-label="Main menu" hidden>
+    <ul>
+      <li><a href="/#portfolio">Portfolio</a></li>
+      <li><a href="/#services">Services</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#podcasts">Podcasts</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- This one page shows whichever podcast is named in the address,
+         for example /podcast?show=subversive. Content comes from data/podcasts.json. -->
+    <article class="podcast-page container" id="podcastPage" data-label="">
+      <p class="lead">Loading…</p>
+    </article>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="copyright">© <span id="year"></span> <span data-site="hero.name">Ryan Thompson</span>. <span data-site="footer_text">All rights reserved</span></p>
+      <div class="footer-social">
+        <p class="footer-social-title">Social</p>
+        <ul class="social-icons" id="socialIcons"></ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/video-embed.js"></script>
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/podcasts.js"></script>
+</body>
+</html>

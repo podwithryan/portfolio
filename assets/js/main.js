@@ -237,8 +237,9 @@
 
     // Page title + description (what shows in Google and browser tabs)
     var seo = site.seo || {};
-    if (str(seo.title)) document.title = str(seo.title);
-    if (str(seo.description)) {
+    var isHome = !!$('#hero');
+    if (isHome && str(seo.title)) document.title = str(seo.title);
+    if (isHome && str(seo.description)) {
       var meta = $('meta[name="description"]');
       if (meta) meta.setAttribute('content', str(seo.description));
     }
@@ -246,8 +247,15 @@
     // Hero photo
     var hero = site.hero || {};
     var heroImg = safeUrl(hero.image);
-    if (heroImg) $('#heroBg').style.backgroundImage = 'url("' + heroImg.replace(/"/g, '%22') + '")';
-    if (str(hero.image_description)) $('#heroBg').setAttribute('aria-label', str(hero.image_description));
+    var heroBg = $('#heroBg');
+    if (heroBg && heroImg) heroBg.style.backgroundImage = 'url("' + heroImg.replace(/"/g, '%22') + '")';
+    if (heroBg && str(hero.image_description)) heroBg.setAttribute('aria-label', str(hero.image_description));
+
+    // Wordmark (logo text, top left)
+    if (str(site.wordmark)) $all('.wordmark').forEach(function (w) { w.textContent = str(site.wordmark); });
+
+    // The rest only exists on the home page
+    if (!$('#bio')) { renderSocial(site); return; }
 
     // About: bio paragraphs (leave a blank line between paragraphs)
     var about = site.about || {};
@@ -298,8 +306,13 @@
       window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
     });
 
+    renderSocial(site);
+  }
+
+  function renderSocial(site) {
     // Social icons in the footer
     var si = $('#socialIcons');
+    if (!si) return;
     si.innerHTML = '';
     (site.social_links || []).forEach(function (s) {
       var href = safeUrl(s && s.url);
@@ -337,6 +350,7 @@
     var label = $('#headerLabel');
 
     function onScroll() {
+      if (!hero) { header.classList.add('is-solid'); return; }
       var limit = hero ? hero.offsetHeight - header.offsetHeight : 0;
       header.classList.toggle('is-solid', window.scrollY > limit);
     }
@@ -382,7 +396,7 @@
     .then(applySite)
     .catch(function (err) { console.error('Could not load site settings:', err); });
 
-  loadJSON('/data/projects.json')
+  if ($('#projectGrid')) loadJSON('/data/projects.json')
     .then(renderPortfolio)
     .catch(function (err) {
       console.error('Could not load projects:', err);

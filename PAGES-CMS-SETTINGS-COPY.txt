@@ -78,7 +78,86 @@ content:
         description: Switch off to hide a project without deleting it.
 
   # ---------------------------------------------------------------
-  # 2. SITE SETTINGS  (data/site.json)
+  # 2. PODCASTS  (data/podcasts.json)
+  #    The square tiles above Contact. Each one opens its own page.
+  #    Drag to reorder. The order here is the order on your website.
+  # ---------------------------------------------------------------
+  - name: podcasts
+    label: Podcasts
+    type: file
+    path: data/podcasts.json
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{index}. {name}'
+    fields:
+      - name: name
+        label: Podcast Name
+        type: string
+        required: true
+        description: Shown in orange when a visitor points at the tile.
+      - name: page_address
+        label: Page Address
+        type: string
+        pattern:
+          regex: '^[a-z0-9-]*$'
+          message: Use lowercase letters, numbers and dashes only.
+        description: "The end of this podcast's web address, for example the-raising-capital-show makes podwithryan.ca/podcast?show=the-raising-capital-show. Leave empty to make it from the name. If you change it, old links to the page stop working."
+      - name: image
+        label: Tile Image
+        type: image
+        description: Drag a square picture here (cover art works well, about 1000 x 1000 pixels).
+      - name: headline
+        label: Page Headline
+        type: text
+        description: The big bold line at the top of the page, for example a result you achieved.
+      - name: tldr
+        label: TLDR Line (optional)
+        type: text
+      - name: video_url
+        label: Video URL (optional)
+        type: string
+        description: "Paste a normal YouTube, Shorts or Vimeo link. It shows as a player near the top of the page. Leave empty to show the tile image instead."
+      - name: credits
+        label: Credits
+        type: object
+        list: true
+        description: "Centered lines like Client: Sylvis Capital."
+        fields:
+          - name: role
+            label: Role
+            type: string
+          - name: name
+            label: Name
+            type: string
+      - name: description
+        label: About This Project
+        type: text
+        description: Leave an empty line between paragraphs.
+      - name: gallery
+        label: Extra Images (optional)
+        type: image
+        list: true
+        description: For example thumbnails you designed. They show three across.
+      - name: gallery_caption
+        label: Extra Images Caption (optional)
+        type: string
+      - name: link_url
+        label: Link Address (optional)
+        type: string
+        description: "For example the podcast's website. Start it with https://"
+      - name: link_label
+        label: Link Text (optional)
+        type: string
+        description: Leave empty to show "Podcast Website".
+      - name: show
+        label: Show on website
+        type: boolean
+        default: true
+        description: Switch off to hide this podcast and its page without deleting it.
+
+  # ---------------------------------------------------------------
+  # 3. SITE SETTINGS  (data/site.json)
   #    Your name, headline, photo, bio, services and contact links.
   # ---------------------------------------------------------------
   - name: site
@@ -138,6 +217,16 @@ content:
             label: Bio
             type: text
             description: Leave an empty line between paragraphs.
+      - name: podcasts_section
+        label: Podcasts Section
+        type: object
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: intro
+            label: Intro Sentence
+            type: text
       - name: services_title
         label: Services Section Title
         type: string
