@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
-  <rect width="1000" height="1000" fill="#6b6b6b"/>
-  <circle cx="820" cy="190" r="260" fill="#ffffff" fill-opacity=".06"/>
-  <rect x="80" y="110" width="90" height="10" fill="#e28125"/>
-  <text x="80" y="500" font-family="Arial Black, Helvetica, Arial, sans-serif" font-weight="900" font-size="72" fill="#ffffff">let&#x27;s go there</text>
-  <text x="80" y="900" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#ffffff" fill-opacity=".6">Placeholder image</text>
-</svg>
