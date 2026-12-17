@@ -273,7 +273,7 @@ content:
                 label: Working With Me (with ✓)
                 type: string
       - name: results
-        label: Results (cards below the banner)
+        label: Client Wins (cards below the banner)
         type: object
         fields:
           - name: title

@@ -60,12 +60,12 @@
     "intro": "Shows I've produced. Pick one to see the work behind it."
   },
   "results": {
-    "title": "Results",
+    "title": "CLIENT WINS",
     "items": [
       {
         "show": "Special Olympics Podcast",
-        "stat": "665K",
-        "line": "YouTube views on a new client's first episode. 5x their previous best.",
+        "stat": "665K views",
+        "line": "My first episode for them beat their previous best YouTube video by 5x.",
         "detail": "Produced sponsored content featuring Toyota. Later episodes hit 881K and 702K.",
         "link": "/podcasts/inclusion-revolution-radio"
       },
