@@ -261,7 +261,7 @@ content:
           - name: right_logo
             label: Right Card Logo (optional)
             type: image
-            description: A wide picture shown in place of the right card's heading (the PODWITHRYAN logo is about 1600 x 440 pixels). Remove it to show the heading text instead.
+            description: A wide logo with a see-through background (PNG), shown in place of the right card's heading at the same size as the heading text. Remove it to show the heading text instead.
           - name: rows
             label: Rows
             type: object

@@ -380,7 +380,7 @@
       var logo = side === 'right' ? safeUrl(c.right_logo) : '';
       var head = logo
         ? el('h3', { className: 'compare-heading compare-heading--logo' }, [
-            el('img', { src: logo, alt: heading, width: '1600', height: '440', decoding: 'async' })
+            el('img', { src: logo, alt: heading, width: '1188', height: '109', decoding: 'async' })
           ])
         : el('h3', { className: 'compare-heading', text: heading });
       var cardEl = el('div', { className: 'compare-card compare-card--' + side }, [head, list]);
