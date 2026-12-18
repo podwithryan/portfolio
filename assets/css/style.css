@@ -420,6 +420,36 @@ body.menu-open .header-label { opacity: 0; }
 /* Phones and tablets have no hover, so the name shows under each tile instead */
 @media (hover: none) { .podcast-tile-caption { display: block; } }
 
+/* ---------- Notable guests: a strip of compact cards below Client Wins ---------- */
+.section.section-guests { padding: clamp(48px, 6vw, 88px) 0 0; }
+.guests-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 24px);
+}
+.guests-grid > li { display: flex; }
+.guest-card {
+  flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: clamp(22px, 2.4vw, 32px) clamp(16px, 1.8vw, 24px);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+  color: var(--ink); text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+a.guest-card:hover, a.guest-card:focus-visible { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 18px 36px -22px rgba(0,0,0,.35); }
+.guest-photo {
+  width: clamp(84px, 7.5vw, 112px); aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  background: var(--soft); box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--line);
+}
+a.guest-card:hover .guest-photo { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--accent); }
+.guest-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.guest-name { margin-top: 18px; font-family: var(--font-display); font-size: clamp(18px, 1.5vw, 21px); line-height: 1.2; }
+.guest-followers {
+  margin-top: 10px; padding: 5px 12px; border-radius: 999px;
+  background: #fbeadb; color: #a85a10;
+  font-size: 13px; font-weight: 700; letter-spacing: .02em;
+}
+.guest-show { margin-top: 12px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.guest-show strong { color: var(--ink); font-weight: 600; }
+
 /* ---------- Results: four stat cards right below the banner ---------- */
 .section.section-results { background: var(--soft); padding: clamp(48px, 6vw, 88px) 0; }
 .results-title {
@@ -579,6 +609,7 @@ a.result-card:hover, a.result-card:focus-visible { transform: translateY(-4px); 
 @media (max-width: 960px) {
   .podcast-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guests-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card--widescreen { grid-column: 1 / -1; }
 }

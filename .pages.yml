@@ -310,6 +310,41 @@ content:
                 label: Link
                 type: string
                 description: "Where the card goes, for example /podcasts/lets-go-there"
+      - name: guests
+        label: Notable Guests (cards below Client Wins)
+        type: object
+        fields:
+          - name: title
+            label: Small Heading
+            type: string
+          - name: items
+            label: Guests
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {name} ({show})'
+            description: Add, edit or delete guests, and drag them to change the order. Four fit in one row.
+            fields:
+              - name: image
+                label: Guest Photo
+                type: image
+                description: Drag a photo here. A square headshot works best; it shows as a circle.
+              - name: name
+                label: Guest Name
+                type: string
+              - name: followers
+                label: Follower Count
+                type: string
+                description: "Type it the way it should show, for example 1.4M+ followers"
+              - name: show
+                label: Show Name
+                type: string
+                description: "Shows as \"Featured on\" and the show name."
+              - name: link
+                label: Episode Link (optional)
+                type: string
+                description: "Paste the episode or clip link. Clicking the card opens it in a new tab. Leave empty for a card that isn't clickable."
       - name: podcasts_section
         label: Podcasts Section
         type: object

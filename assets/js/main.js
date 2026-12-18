@@ -307,6 +307,7 @@
     });
 
     renderResults(site);
+    renderGuests(site);
     renderIntro(site);
     renderComparison(site);
     renderSocial(site);
@@ -395,6 +396,33 @@
       var redo = function () { renderComparison(site); };
       if (mq.addEventListener) mq.addEventListener('change', redo); else if (mq.addListener) mq.addListener(redo);
     }
+  }
+
+  // Notable guests strip below Client Wins. Edited in the dashboard under
+  // Site Settings > Notable Guests. A card with a link opens it in a new tab.
+  function renderGuests(site) {
+    var grid = $('#guestsGrid');
+    if (!grid) return;
+    var g = site.guests || {};
+    var items = (g.items || []).filter(function (x) { return x && str(x.name); });
+    grid.innerHTML = '';
+    if (!items.length) { var sec = $('#guests'); if (sec) sec.hidden = true; return; }
+    items.forEach(function (x) {
+      var href = safeUrl(x.link);
+      var img = safeUrl(x.image);
+      var inner = [
+        el('span', { className: 'guest-photo' }, [
+          img ? el('img', { src: img, alt: '', loading: 'lazy', decoding: 'async', width: '400', height: '400' }) : null
+        ]),
+        el('span', { className: 'guest-name', text: str(x.name) }),
+        str(x.followers) ? el('span', { className: 'guest-followers', text: str(x.followers) }) : null,
+        str(x.show) ? el('span', { className: 'guest-show' }, [document.createTextNode('Featured on '), el('strong', { text: str(x.show) })]) : null
+      ];
+      var card = href
+        ? el('a', { className: 'guest-card', href: href, target: '_blank', rel: 'noopener noreferrer' }, inner)
+        : el('div', { className: 'guest-card' }, inner);
+      grid.appendChild(el('li', null, [card]));
+    });
   }
 
   // Result cards right below the banner. Edited in the dashboard under

@@ -108,5 +108,14 @@
       { "left": "Small mistakes slipping through", "right": "Every episode checked by ear and eye" },
       { "left": "Trial and error on your budget", "right": "10+ years of podcast and video experience" }
     ]
+  },
+  "guests": {
+    "title": "NOTABLE GUESTS",
+    "items": [
+      { "name": "Guest Name", "followers": "1.2M+ followers", "show": "Show Name", "image": "/assets/images/guests/guest-placeholder.svg", "link": "" },
+      { "name": "Guest Name", "followers": "850K+ followers", "show": "Show Name", "image": "/assets/images/guests/guest-placeholder.svg", "link": "" },
+      { "name": "Guest Name", "followers": "500K+ followers", "show": "Show Name", "image": "/assets/images/guests/guest-placeholder.svg", "link": "" },
+      { "name": "Guest Name", "followers": "250K+ followers", "show": "Show Name", "image": "/assets/images/guests/guest-placeholder.svg", "link": "" }
+    ]
   }
 }
