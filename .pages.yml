@@ -136,6 +136,16 @@ content:
         label: Spotify Link (optional)
         type: string
         description: "In Spotify, press Share and Copy link to episode, then paste here (for example https://open.spotify.com/episode/...). Leave empty to hide the Spotify player."
+      - name: spotify_position
+        label: Spotify Player Position
+        type: select
+        description: "Where the Spotify player sits on the page."
+        options:
+          values: [Below credits, Below TLDR]
+      - name: bottom_youtube_url
+        label: Second YouTube Link, near the bottom (optional)
+        type: string
+        description: "A second video shown after the story, above the website link. Paste a YouTube Share link. Leave empty to hide it."
       - name: credits
         label: Credits
         type: object

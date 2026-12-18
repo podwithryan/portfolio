@@ -154,8 +154,9 @@
     statLine(root, '☄️', 'BONUS STATS:', p.bonus_stats);
 
     // YouTube (or Vimeo) player. Hidden while the link is empty.
-    var embed = window.VideoEmbed ? window.VideoEmbed.getEmbed(str(p.youtube_url || p.video_url)) : null;
-    if (embed) {
+    function addVideo(url) {
+      var embed = window.VideoEmbed ? window.VideoEmbed.getEmbed(str(url)) : null;
+      if (!embed) return;
       root.appendChild(el('div', { className: 'podcast-media' }, [
         el('div', { className: 'media ' + (embed.isShort ? 'media--vertical' : 'media--wide') }, [
           el('iframe', {
@@ -166,6 +167,22 @@
         ])
       ]));
     }
+
+    // Spotify player. Hidden while the link is empty.
+    function addSpotify() {
+      var sp = spotifyEmbed(p.spotify_url);
+      if (!sp) return;
+      root.appendChild(el('div', { className: 'podcast-spotify' }, [
+        el('iframe', {
+          src: sp.src, title: 'Spotify: ' + name, height: String(sp.height), loading: 'lazy',
+          allow: 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture'
+        })
+      ]));
+    }
+    var spotifyTop = /tldr|top/i.test(str(p.spotify_position));
+
+    addVideo(p.youtube_url || p.video_url);
+    if (spotifyTop) addSpotify();
 
     var credits = (p.credits || []).filter(function (c) { return c && str(c.role) && str(c.name); });
     if (credits.length) {
@@ -179,16 +196,7 @@
       })));
     }
 
-    // Spotify player. Hidden while the link is empty.
-    var sp = spotifyEmbed(p.spotify_url);
-    if (sp) {
-      root.appendChild(el('div', { className: 'podcast-spotify' }, [
-        el('iframe', {
-          src: sp.src, title: 'Spotify: ' + name, height: String(sp.height), loading: 'lazy',
-          allow: 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture'
-        })
-      ]));
-    }
+    if (!spotifyTop) addSpotify();
 
     if (str(p.description)) {
       var body = el('div', { className: 'podcast-body' });
@@ -205,6 +213,9 @@
       })));
       if (str(p.gallery_caption)) root.appendChild(el('p', { className: 'podcast-gallery-caption', text: str(p.gallery_caption) }));
     }
+
+    // Optional second video near the bottom of the page.
+    addVideo(p.bottom_youtube_url);
 
     var link = safeUrl(p.link_url);
     if (link) {

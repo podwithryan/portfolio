@@ -148,8 +148,9 @@
     "headline": "Improved client's thought leadership by highlighting expertise",
     "tldr": "Emphasized the client's expertise and services, leading to more prominence in the corporate marketing space.",
     "bonus_stats": "",
-    "youtube_url": "",
-    "spotify_url": "https://open.spotify.com/show/4GGeaKSl4Tzs8LhfABhLr3",
+    "youtube_url": "https://youtu.be/w4GoglLxB3o?si=ZEE4ADsodFsMA51N",
+    "bottom_youtube_url": "https://youtu.be/w4GoglLxB3o?si=ZEE4ADsodFsMA51N",
+    "spotify_url": "",
     "credits": [
       {"role": "Client", "name": "WillowTree (a TELUS International Company)", "link": ""},
       {"role": "Production Company", "name": "Podsicle Media", "link": ""},
@@ -177,12 +178,13 @@
     "tldr": "End-to-end support, helping an experienced podcast host seamlessly start a new show",
     "bonus_stats": "",
     "youtube_url": "",
-    "spotify_url": "",
+    "spotify_url": "https://open.spotify.com/episode/3M2qNMuUaUjUST1pW4p3X5?si=vOyLcDgYQ0eVbR_NGVNa0A",
+    "spotify_position": "Below TLDR",
     "credits": [
       {
         "role": "Client",
         "name": "Investor Attraction Academy",
-        "link": ""
+        "link": "https://www.findmoreinvestors.com/podcast/"
       },
       {
         "role": "Host and Producer",
@@ -205,10 +207,10 @@
         "link": ""
       }
     ],
-    "description": "I led the startup and launch for this new podcast by formulating and executing a launch strategy which included distribution setup across several podcast platforms, account setup, intro & outro production, music sourcing, midroll ad production, and more.\n\nI manage post-production for this weekly podcast. I enhance the raw audio while keeping the full, natural conversation, removing only glaring filler words. I publish each episode on multiple platforms and handle post-interview guest outreach.",
+    "description": "I led the startup and launch for this new podcast by formulating and executing a launch strategy which included distribution setup across several podcast platforms, account setup, intro & outro production, music sourcing, midroll ad production, and more.\n\nI manage post-production for this weekly podcast. I enhance the raw audio while keeping the full, natural conversation, removing only glaring filler words. I publish each episode on multiple platforms and handle post-interview guest outreach.\n\nI helped build this podcast's brand and the system behind it, which was later sold to Nate Dodson and Jillian Sidoti. They now co-host The Raising Capital Show as part of Capital On Command, their program that helps real estate sponsors and fund managers build a repeatable system for raising capital.",
     "gallery": [],
     "gallery_caption": "",
-    "link_url": "https://findmoreinvestors.com/podcast/",
+    "link_url": "https://www.findmoreinvestors.com/podcast/",
     "link_label": "Podcast Website",
     "show": true
   },
