@@ -141,7 +141,7 @@ content:
         type: select
         description: "Where the Spotify player sits on the page."
         options:
-          values: [Below credits, Below TLDR]
+          values: [Below credits, Below TLDR, At the bottom]
       - name: bottom_youtube_url
         label: Second YouTube Link, near the bottom (optional)
         type: string
@@ -174,6 +174,12 @@ content:
       - name: gallery_caption
         label: Extra Images Caption (optional)
         type: string
+      - name: gallery_position
+        label: Extra Images Position
+        type: select
+        description: "Where the extra images sit on the page."
+        options:
+          values: [Below the story, Below the title]
       - name: link_url
         label: Link Address (optional)
         type: string

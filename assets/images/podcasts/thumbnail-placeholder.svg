@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#e9e6e1"/>
+  <rect x="24" y="24" width="1232" height="672" fill="none" stroke="#d3cec6" stroke-width="4" stroke-dasharray="18 14"/>
+  <circle cx="640" cy="320" r="78" fill="#e28125"/>
+  <path d="M612 278 L686 320 L612 362 Z" fill="#fbfaf8"/>
+  <text x="640" y="470" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="44" font-weight="700" fill="#8a847b">Thumbnail placeholder</text>
+</svg>

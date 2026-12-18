@@ -180,6 +180,21 @@
       ]));
     }
     var spotifyTop = /tldr|top/i.test(str(p.spotify_position));
+    // Extra images (for example thumbnail designs), three across.
+    function addGallery() {
+      var gallery = (p.gallery || []).map(safeUrl).filter(Boolean);
+      if (!gallery.length) return;
+      root.appendChild(el('div', { className: 'podcast-gallery' }, gallery.map(function (src) {
+        return el('img', { src: src, alt: '', loading: 'lazy', decoding: 'async' });
+      })));
+      if (str(p.gallery_caption)) root.appendChild(el('p', { className: 'podcast-gallery-caption', text: str(p.gallery_caption) }));
+    }
+    var galleryTop = /title|top/i.test(str(p.gallery_position));
+    var spotifyBottom = /bottom/i.test(str(p.spotify_position));
+
+
+
+    if (galleryTop) addGallery();
 
     addVideo(p.youtube_url || p.video_url);
     if (spotifyTop) addSpotify();
@@ -196,7 +211,7 @@
       })));
     }
 
-    if (!spotifyTop) addSpotify();
+    if (!spotifyTop && !spotifyBottom) addSpotify();
 
     if (str(p.description)) {
       var body = el('div', { className: 'podcast-body' });
@@ -206,16 +221,11 @@
       root.appendChild(body);
     }
 
-    var gallery = (p.gallery || []).map(safeUrl).filter(Boolean);
-    if (gallery.length) {
-      root.appendChild(el('div', { className: 'podcast-gallery' }, gallery.map(function (src) {
-        return el('img', { src: src, alt: '', loading: 'lazy', decoding: 'async' });
-      })));
-      if (str(p.gallery_caption)) root.appendChild(el('p', { className: 'podcast-gallery-caption', text: str(p.gallery_caption) }));
-    }
+    if (!galleryTop) addGallery();
 
     // Optional second video near the bottom of the page.
     addVideo(p.bottom_youtube_url);
+    if (spotifyBottom) addSpotify();
 
     var link = safeUrl(p.link_url);
     if (link) {
