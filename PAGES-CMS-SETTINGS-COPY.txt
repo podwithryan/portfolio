@@ -165,7 +165,7 @@ content:
       - name: description
         label: About This Project
         type: text
-        description: Leave an empty line between paragraphs.
+        description: "Leave an empty line between paragraphs. Put *stars* around words to make them italic."
       - name: gallery
         label: Extra Images (optional)
         type: image

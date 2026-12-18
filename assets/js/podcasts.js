@@ -216,7 +216,12 @@
     if (str(p.description)) {
       var body = el('div', { className: 'podcast-body' });
       str(p.description).split(/\n\s*\n/).forEach(function (para) {
-        if (str(para)) body.appendChild(el('p', { text: str(para) }));
+        if (!str(para)) return;
+        // *words* in asterisks show in italics.
+        var parts = str(para).split(/\*([^*\n]+)\*/);
+        body.appendChild(el('p', null, parts.map(function (t, i) {
+          return i % 2 ? el('em', { text: t }) : document.createTextNode(t);
+        })));
       });
       root.appendChild(body);
     }
