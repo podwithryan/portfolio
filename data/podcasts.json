@@ -145,24 +145,22 @@
     "featured": false,
     "page_address": "room-for-growth",
     "image": "/assets/images/podcasts/room-for-growth.jpg",
-    "headline": "Room For Growth",
-    "tldr": "",
+    "headline": "Improved client's thought leadership by highlighting expertise",
+    "tldr": "Emphasized the client's expertise and services, leading to more prominence in the corporate marketing space.",
     "bonus_stats": "",
     "youtube_url": "",
-    "spotify_url": "",
+    "spotify_url": "https://open.spotify.com/show/4GGeaKSl4Tzs8LhfABhLr3",
     "credits": [
-      {
-        "role": "Client",
-        "name": "Add the client's name",
-        "link": ""
-      },
-      {
-        "role": "Audio & Video Editor",
-        "name": "Ryan Thompson",
-        "link": ""
-      }
+      {"role": "Client", "name": "WillowTree (a TELUS International Company)", "link": ""},
+      {"role": "Production Company", "name": "Podsicle Media", "link": ""},
+      {"role": "Host", "name": "Billie Loewen", "link": ""},
+      {"role": "Production Manager", "name": "Ryan Tabb", "link": ""},
+      {"role": "Producer", "name": "Adam Nemett", "link": ""},
+      {"role": "Audio Engineer & Video Editor", "name": "Ryan Thompson", "link": ""},
+      {"role": "Writer", "name": "Ryan Thompson", "link": ""},
+      {"role": "Social Media Content Creator", "name": "Vini Carvalho", "link": ""}
     ],
-    "description": "Add a short story about this show: what you did, how you helped and what changed.",
+    "description": "I managed post-production for this podcast. I enhanced the raw audio and edited the video, including custom titles, frames, and branded and animated assets. Trusted with an editorial approach, I removed irrelevant and superfluous content. I also wrote show notes in the Room For Growth voice and delegated engaging social clips to the Content Creator.",
     "gallery": [],
     "gallery_caption": "",
     "link_url": "",
