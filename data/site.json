@@ -56,6 +56,39 @@
     "platform": "Upwork",
     "url": "https://www.upwork.com/freelancers/~0116789d381319f17c"
   },
+  "testimonials": {
+    "show": true,
+    "title": "What clients say",
+    "items": [
+      {
+        "quote": "Placeholder: add the first client's testimonial here in Pages CMS.",
+        "name": "Client Name",
+        "role": "Role, Show Name",
+        "image": "",
+        "link": ""
+      },
+      {
+        "quote": "Placeholder: add the second client's testimonial here in Pages CMS.",
+        "name": "Client Name",
+        "role": "Role, Show Name",
+        "image": "",
+        "link": ""
+      },
+      {
+        "quote": "Placeholder: add the third client's testimonial here in Pages CMS.",
+        "name": "Client Name",
+        "role": "Role, Show Name",
+        "image": "",
+        "link": ""
+      }
+    ]
+  },
+  "ctas": {
+    "after_results": "Book a free discovery call",
+    "after_services": "Let's talk about your show",
+    "after_testimonials": "Get in touch",
+    "booking_url": ""
+  },
   "social_links": [
     { "platform": "linkedin", "url": "https://www.linkedin.com/" },
     { "platform": "instagram", "url": "https://www.instagram.com/" }

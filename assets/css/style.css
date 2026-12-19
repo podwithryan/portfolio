@@ -488,6 +488,49 @@ a.guest-card:hover .guest-photo { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5p
 .guest-show { margin-top: 12px; font-size: 14px; line-height: 1.45; color: var(--muted); }
 .guest-show strong { color: var(--ink); font-weight: 600; }
 
+/* ---------- Testimonials: three quote cards ---------- */
+.testimonials-grid {
+  list-style: none; margin: clamp(28px, 3.5vw, 44px) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px);
+}
+.testimonials-grid > li { display: flex; }
+.testimonial-card {
+  flex: 1; margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 26px;
+  padding: clamp(24px, 2.6vw, 36px);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+}
+.testimonial-quote { margin: 0; position: relative; padding-top: 34px; }
+.testimonial-quote::before {
+  content: "\201C"; position: absolute; top: -8px; left: -2px;
+  font-family: var(--font-display); font-size: 64px; line-height: 1; color: var(--accent);
+}
+.testimonial-quote p { margin: 0; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.65; color: var(--ink); }
+.testimonial-who { display: flex; align-items: center; gap: 14px; }
+.testimonial-photo {
+  flex: none; width: 52px; height: 52px; border-radius: 50%; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: #fbeadb; color: #a85a10; font-weight: 700; font-size: 20px;
+}
+.testimonial-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.testimonial-meta { display: flex; flex-direction: column; line-height: 1.35; }
+.testimonial-name { font-weight: 700; color: var(--ink); text-decoration: none; }
+a.testimonial-name:hover { color: var(--accent); }
+.testimonial-role { font-size: 14px; color: var(--muted); }
+
+/* ---------- Small "reach out" buttons along the homepage ---------- */
+.cta-row { margin: clamp(32px, 4vw, 52px) 0 0; text-align: center; }
+.cta-row[hidden] { display: none; }
+.btn-cta {
+  display: inline-flex; align-items: center; gap: .5em;
+  padding: 13px 26px; border-radius: 999px;
+  background: var(--accent); color: #fff; text-decoration: none;
+  font-weight: 700; font-size: 16px; line-height: 1;
+  transition: transform .15s ease, background-color .2s ease;
+}
+.btn-cta::after { content: "\2192"; font-weight: 400; }
+.btn-cta:hover, .btn-cta:focus-visible { background: #c96d17; transform: translateY(-2px); }
+.btn-cta[hidden] { display: none; }
+
 /* ---------- Results: four stat cards right below the banner ---------- */
 .section.section-results { background: var(--band); padding: clamp(48px, 6vw, 88px) 0; }
 .results-title {
@@ -659,6 +702,7 @@ a.result-card:hover, a.result-card:focus-visible { transform: translateY(-4px); 
   .podcast-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .guests-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .testimonials-grid { grid-template-columns: 1fr; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card--widescreen { grid-column: 1 / -1; }
 }

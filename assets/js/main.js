@@ -372,6 +372,8 @@
 
     renderResults(site);
     renderGuests(site);
+    renderTestimonials(site);
+    renderCtas(site);
     renderIntro(site);
     renderComparison(site);
     renderSocial(site);
@@ -486,6 +488,62 @@
         ? el('a', { className: 'guest-card', href: href, target: '_blank', rel: 'noopener noreferrer' }, inner)
         : el('div', { className: 'guest-card' }, inner);
       grid.appendChild(el('li', null, [card]));
+    });
+  }
+
+  // Testimonials: three quote cards. Site Settings > Testimonials.
+  function renderTestimonials(site) {
+    var grid = $('#testimonialsGrid');
+    if (!grid) return;
+    var t = site.testimonials || {};
+    var sec = $('#testimonials');
+    var items = (t.items || []).filter(function (x) { return x && (str(x.quote) || str(x.name)); });
+    grid.innerHTML = '';
+    if (t.show === false || !items.length) { if (sec) sec.hidden = true; return; }
+    if (sec) sec.hidden = false;
+    items.forEach(function (x) {
+      var img = safeUrl(x.image);
+      var href = safeUrl(x.link);
+      var initial = (str(x.name).charAt(0) || '?').toUpperCase();
+      var who = el('div', { className: 'testimonial-who' }, [
+        el('span', { className: 'testimonial-photo' + (img ? '' : ' is-empty') }, [
+          img ? el('img', { src: img, alt: '', loading: 'lazy', decoding: 'async', width: '120', height: '120' })
+              : el('span', { 'aria-hidden': 'true', text: initial })
+        ]),
+        el('span', { className: 'testimonial-meta' }, [
+          href ? el('a', { className: 'testimonial-name', href: href, target: '_blank', rel: 'noopener noreferrer', text: str(x.name) })
+               : el('span', { className: 'testimonial-name', text: str(x.name) }),
+          str(x.role) ? el('span', { className: 'testimonial-role', text: str(x.role) }) : null
+        ])
+      ]);
+      grid.appendChild(el('li', null, [
+        el('figure', { className: 'testimonial-card' }, [
+          el('blockquote', { className: 'testimonial-quote' }, [el('p', { text: str(x.quote) })]),
+          el('figcaption', null, [who])
+        ])
+      ]));
+    });
+  }
+
+  // Small "reach out" buttons along the homepage. Site Settings > Reach Out Buttons.
+  // The discovery-call button opens the booking link when one is set; the rest go to Contact.
+  function renderCtas(site) {
+    var c = site.ctas || {};
+    var booking = safeUrl(c.booking_url);
+    $all('[data-cta]').forEach(function (a) {
+      var key = a.getAttribute('data-cta');
+      var label = str(c[key]);
+      var row = a.parentNode;
+      if (!label || (key === 'after_testimonials' && $('#testimonials') && $('#testimonials').hidden)) {
+        a.hidden = true; if (row) row.hidden = true; return;
+      }
+      a.textContent = label;
+      if (key === str(c.booking_button || 'after_results') && booking) {
+        a.href = booking; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      } else {
+        a.href = '#contact'; a.removeAttribute('target'); a.removeAttribute('rel');
+      }
+      a.hidden = false; if (row) row.hidden = false;
     });
   }
 

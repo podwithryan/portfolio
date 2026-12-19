@@ -472,6 +472,61 @@ content:
             label: Link Address
             type: string
             description: Your profile page. Start it with https://
+      - name: testimonials
+        label: Testimonials (between Portfolio and About)
+        type: object
+        fields:
+          - name: show
+            label: Show this section
+            type: boolean
+            default: true
+          - name: title
+            label: Title
+            type: string
+          - name: items
+            label: Testimonials
+            type: object
+            list: true
+            description: Three works best. Drag to reorder.
+            fields:
+              - name: quote
+                label: Quote
+                type: text
+              - name: name
+                label: Name
+                type: string
+              - name: role
+                label: Role and Show
+                type: string
+                description: For example Host, Here For The Truth
+              - name: image
+                label: Photo (optional)
+                type: image
+                description: Square works best. Without a photo, the first letter of the name shows.
+              - name: link
+                label: Link (optional)
+                type: string
+                description: Makes the name clickable. Start it with https://
+      - name: ctas
+        label: Reach Out Buttons (small orange buttons on the homepage)
+        type: object
+        fields:
+          - name: after_results
+            label: Button after Notable Guests
+            type: string
+            description: Leave empty to hide. This one opens your booking link once you add it below.
+          - name: after_services
+            label: Button after Services
+            type: string
+            description: Leave empty to hide. Goes to Contact.
+          - name: after_testimonials
+            label: Button after Testimonials
+            type: string
+            description: Leave empty to hide. Goes to Contact.
+          - name: booking_url
+            label: Booking Link (optional)
+            type: string
+            description: "For example your Calendly link. Start it with https:// Until it's set, the first button goes to Contact."
       - name: social_links
         label: Social Media Icons (footer)
         type: object
