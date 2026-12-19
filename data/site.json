@@ -148,7 +148,7 @@
   "guests": {
     "title": "NOTABLE GUESTS",
     "items": [
-      { "name": "Guest Name", "followers": "1.2M+ followers", "show": "Show Name", "image": "/assets/images/guests/guest-placeholder.svg", "link": "" },
+      { "name": "Horst Schulze", "followers": "Founder of Ritz-Carlton", "show": "Hospitality Daily Podcast", "image": "/assets/images/guests/horst-schulze.jpg", "link": "https://podcast.hospitalitydaily.com/guests/horst-schulze/" },
       { "name": "Guest Name", "followers": "850K+ followers", "show": "Show Name", "image": "/assets/images/guests/guest-placeholder.svg", "link": "" },
       { "name": "Guest Name", "followers": "500K+ followers", "show": "Show Name", "image": "/assets/images/guests/guest-placeholder.svg", "link": "" },
       { "name": "Guest Name", "followers": "250K+ followers", "show": "Show Name", "image": "/assets/images/guests/guest-placeholder.svg", "link": "" }

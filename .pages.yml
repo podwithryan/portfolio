@@ -380,7 +380,7 @@ content:
                 label: Guest Name
                 type: string
               - name: followers
-                label: Follower Count
+                label: Highlight (follower count or title, e.g. Founder of Ritz-Carlton)
                 type: string
                 description: "Type it the way it should show, for example 1.4M+ followers"
               - name: show
