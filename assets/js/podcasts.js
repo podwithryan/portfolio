@@ -150,6 +150,15 @@
     document.head.appendChild(canon);
 
     root.appendChild(el('h1', { className: 'display podcast-headline', text: str(p.headline) || name }));
+    // Optional image right under the title, for example a results graphic.
+    var tImg = safeUrl(p.top_image);
+    if (tImg) {
+      var timg = el('img', { src: tImg, alt: str(p.top_image_alt) || name, decoding: 'async' });
+      var tLink = safeUrl(p.top_image_link);
+      root.appendChild(el('div', { className: 'podcast-top-image' }, [
+        tLink ? el('a', { href: tLink, target: '_blank', rel: 'noopener noreferrer' }, [timg]) : timg
+      ]));
+    }
     statLine(root, '👉', 'TLDR:', p.tldr);
     statLine(root, '☄️', 'BONUS STATS:', p.bonus_stats);
 
@@ -193,6 +202,7 @@
       if (str(p.gallery_caption)) root.appendChild(el('p', { className: 'podcast-gallery-caption', text: str(p.gallery_caption) }));
     }
     var galleryTop = /title|top/i.test(str(p.gallery_position));
+    var galleryCredits = /credit/i.test(str(p.gallery_position));
     var spotifyBottom = /bottom/i.test(str(p.spotify_position));
 
 
@@ -214,6 +224,7 @@
       })));
     }
 
+    if (galleryCredits) addGallery();
     if (!spotifyTop && !spotifyBottom) addSpotify();
 
     if (str(p.description)) {
@@ -229,7 +240,7 @@
       root.appendChild(body);
     }
 
-    if (!galleryTop) addGallery();
+    if (!galleryTop && !galleryCredits) addGallery();
 
     // Optional second video near the bottom of the page.
     addVideo(p.bottom_youtube_url);

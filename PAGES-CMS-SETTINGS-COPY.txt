@@ -146,6 +146,10 @@ content:
         label: Second YouTube Link, near the bottom (optional)
         type: string
         description: "A second video shown after the story, above the website link. Paste a YouTube Share link. Leave empty to hide it."
+      - name: top_image
+        label: Image right under the title (optional)
+        type: image
+        description: For example a results graphic. Shown full width above the TLDR.
       - name: bottom_spotify_url
         label: Second Spotify Link, near the bottom (optional)
         type: string
@@ -196,7 +200,7 @@ content:
         type: select
         description: "Where the extra images sit on the page."
         options:
-          values: [Below the story, Below the title]
+          values: [Below the story, Below the title, Below the credits]
       - name: link_url
         label: Link Address (optional)
         type: string
