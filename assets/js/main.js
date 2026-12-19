@@ -500,6 +500,7 @@
     var items = (t.items || []).filter(function (x) { return x && (str(x.quote) || str(x.name)); });
     grid.innerHTML = '';
     if (t.show === false || !items.length) { if (sec) sec.hidden = true; return; }
+    grid.setAttribute('data-count', String(Math.min(items.length, 3)));
     if (sec) sec.hidden = false;
     items.forEach(function (x) {
       var img = safeUrl(x.image);

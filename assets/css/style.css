@@ -494,6 +494,9 @@ a.guest-card:hover .guest-photo { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5p
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px);
 }
 .testimonials-grid > li { display: flex; }
+/* with one or two testimonials, keep the cards centred instead of leaving an empty column */
+.testimonials-grid[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 980px; margin-left: auto; margin-right: auto; }
+.testimonials-grid[data-count="1"] { grid-template-columns: minmax(0, 1fr); max-width: 640px; margin-left: auto; margin-right: auto; }
 .testimonial-card {
   flex: 1; margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 26px;
   padding: clamp(24px, 2.6vw, 36px);
@@ -702,7 +705,7 @@ a.result-card:hover, a.result-card:focus-visible { transform: translateY(-4px); 
   .podcast-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .guests-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .testimonials-grid { grid-template-columns: 1fr; }
+  .testimonials-grid, .testimonials-grid[data-count] { grid-template-columns: 1fr; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card--widescreen { grid-column: 1 / -1; }
 }
