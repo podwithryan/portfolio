@@ -20,6 +20,7 @@
   --bg: #faf8f5;
   --surface: #fffdfa;
   --soft: #f2eee8;
+  --band: #fdf2e6; /* warm cream for the tinted homepage bands */
 
   --font-display: "Archivo Black", "Arial Black", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -241,7 +242,7 @@ a.proof-badge[href]:hover { border-color: var(--accent); transform: translateY(-
 .section { padding: clamp(56px, 7vw, 100px) 0; }
 .section + .section { padding-top: clamp(32px, 4vw, 64px); }
 /* every other section sits on a soft tinted band */
-.section.section-band { background: var(--soft); padding: clamp(56px, 7vw, 96px) 0; }
+.section.section-band { background: var(--band); padding: clamp(56px, 7vw, 96px) 0; }
 .section.section-band + .section { padding-top: clamp(56px, 7vw, 96px); }
 
 .display {
@@ -471,7 +472,7 @@ a.guest-card:hover .guest-photo { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5p
 .guest-show strong { color: var(--ink); font-weight: 600; }
 
 /* ---------- Results: four stat cards right below the banner ---------- */
-.section.section-results { background: var(--soft); padding: clamp(48px, 6vw, 88px) 0; }
+.section.section-results { background: var(--band); padding: clamp(48px, 6vw, 88px) 0; }
 .results-title {
   margin: 0 0 clamp(20px, 2.5vw, 32px);
   font: 700 14px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
