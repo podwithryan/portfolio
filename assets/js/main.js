@@ -284,6 +284,9 @@
       proof.hidden = false;
     }
 
+    // On wide screens, line the badge's bottom up with the bottom of the message box
+    alignUpworkBadge();
+
     // Wordmark (logo text, top left)
     if (str(site.wordmark)) $all('.wordmark').forEach(function (w) { w.textContent = str(site.wordmark); });
 
@@ -666,4 +669,28 @@
       grid.innerHTML = '';
       grid.appendChild(el('p', { className: 'grid-message', text: 'Projects could not be loaded right now.' }));
     });
+
+  // Keeps the Upwork badge level with the bottom of the contact form's message box
+  // when the contact details and the form sit side by side. On phones it stays
+  // right under the links.
+  function alignUpworkBadge() {
+    var badge = document.getElementById('upworkBadge');
+    var box = document.getElementById('cfMessage');
+    var info = badge && badge.parentElement;
+    var form = document.getElementById('contactForm');
+    if (!badge || badge.hidden || !box || !info || !form) return;
+    badge.style.marginTop = '';
+    var sideBySide = form.getBoundingClientRect().left > info.getBoundingClientRect().right - 1;
+    if (!sideBySide) return;
+    var base = parseFloat(getComputedStyle(badge).marginTop) || 0;
+    var gap = box.getBoundingClientRect().bottom - badge.getBoundingClientRect().bottom;
+    if (gap > 0) badge.style.marginTop = (base + gap) + 'px';
+  }
+  window.addEventListener('resize', alignUpworkBadge);
+  window.addEventListener('load', alignUpworkBadge);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignUpworkBadge);
+  if (window.ResizeObserver) {
+    var cfBox = document.getElementById('cfMessage');
+    if (cfBox) new ResizeObserver(alignUpworkBadge).observe(cfBox);
+  }
 })();
