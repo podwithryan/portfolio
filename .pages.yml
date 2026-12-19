@@ -256,6 +256,11 @@ content:
         label: Portfolio Section
         type: object
         fields:
+          - name: show
+            label: Show this section
+            type: boolean
+            default: false
+            description: Turn on to show the Portfolio section and its menu link again.
           - name: title
             label: Title
             type: string

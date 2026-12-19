@@ -10,7 +10,8 @@
   },
   "portfolio": {
     "title": "Portfolio",
-    "intro": "Full episodes, vertical clips and thumbnails for podcasts that want to grow."
+    "intro": "Full episodes, vertical clips and thumbnails for podcasts that want to grow.",
+    "show": false
   },
   "about": {
     "headline": "Turnkey support, from setup to publishing",
@@ -101,7 +102,7 @@
     ]
   },
   "intro_statement": {
-    "text": "I turn your conversations into shows people watch, share, and come back to.\n\nHire me for one piece, like editing or social, or hand me the whole show with [done *for* you] and [done *with* you] packages."
+    "text": "I turn your conversations into shows people watch, share, and come back to.\n\nHire me for one piece, like editing or social, or hand me the whole show with [done for you] and [done with you] packages."
   },
   "comparison": {
     "left_heading": "Typical options",

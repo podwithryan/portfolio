@@ -235,6 +235,16 @@
       if (v) node.textContent = v;
     });
 
+    // Portfolio section on/off (Pages CMS: Portfolio > Show this section).
+    // When off, the section and its menu link are hidden and links to it go to Podcasts.
+    if (site.portfolio && site.portfolio.show === false) {
+      var pf = $('#portfolio'); if (pf) pf.hidden = true;
+      $all('a[href="#portfolio"], a[href="/#portfolio"]').forEach(function (a) {
+        if (a.closest('.site-menu')) { var li = a.closest('li'); if (li) li.hidden = true; }
+        else a.setAttribute('href', a.getAttribute('href').replace('#portfolio', '#podcasts'));
+      });
+    }
+
     // Page title + description (what shows in Google and browser tabs)
     var seo = site.seo || {};
     var isHome = !!$('#hero');
