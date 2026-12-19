@@ -46,6 +46,14 @@
       { "label": "Spotify Playlists", "url": "https://open.spotify.com/user/316jwpv5by6n3npizolpo723rx5i?si=fb49789accd64199" }
     ]
   },
+  "upwork_badge": {
+    "show": true,
+    "rating": "5.0",
+    "reviews": "13 reviews",
+    "highlight": "100% Job Success",
+    "platform": "Upwork",
+    "url": "https://www.upwork.com/freelancers/~0116789d381319f17c"
+  },
   "social_links": [
     { "platform": "linkedin", "url": "https://www.linkedin.com/" },
     { "platform": "instagram", "url": "https://www.instagram.com/" }

@@ -427,6 +427,33 @@ content:
                 label: Link Address
                 type: string
                 description: Start it with https://
+      - name: upwork_badge
+        label: Upwork Rating Badge (under your name at the top)
+        type: object
+        fields:
+          - name: show
+            label: Show the badge
+            type: boolean
+            default: true
+          - name: rating
+            label: Star Rating
+            type: string
+            description: For example 5.0
+          - name: reviews
+            label: Number of Reviews
+            type: string
+            description: For example 13 reviews
+          - name: highlight
+            label: Highlight
+            type: string
+            description: For example 100% Job Success
+          - name: platform
+            label: Platform Name
+            type: string
+          - name: url
+            label: Link Address
+            type: string
+            description: Your profile page. Start it with https://
       - name: social_links
         label: Social Media Icons (footer)
         type: object

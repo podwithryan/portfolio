@@ -251,6 +251,29 @@
     if (heroBg && heroImg) heroBg.style.backgroundImage = 'url("' + heroImg.replace(/"/g, '%22') + '")';
     if (heroBg && str(hero.image_description)) heroBg.setAttribute('aria-label', str(hero.image_description));
 
+    // Upwork rating badge under the hero title
+    var ub = site.upwork_badge || {};
+    var proof = $('#heroProof');
+    if (proof && ub.show !== false && (str(ub.rating) || str(ub.highlight))) {
+      proof.innerHTML = '';
+      var bits = [];
+      if (str(ub.rating)) {
+        bits.push(el('span', { className: 'hero-proof-stars', 'aria-hidden': 'true', text: '\u2605\u2605\u2605\u2605\u2605' }));
+        bits.push(el('strong', { text: str(ub.rating) }));
+        if (str(ub.reviews)) bits.push(el('span', { className: 'hero-proof-muted', text: '(' + str(ub.reviews) + ')' }));
+      }
+      if (str(ub.highlight)) {
+        if (bits.length) bits.push(el('span', { className: 'hero-proof-dot', 'aria-hidden': 'true', text: '\u00b7' }));
+        bits.push(el('span', { text: str(ub.highlight) }));
+      }
+      if (str(ub.platform)) bits.push(el('span', { className: 'hero-proof-muted', text: 'on ' + str(ub.platform) }));
+      bits.forEach(function (b) { proof.appendChild(b); });
+      var uhref = safeUrl(ub.url);
+      if (uhref) proof.href = uhref; else { proof.removeAttribute('href'); proof.removeAttribute('target'); }
+      proof.setAttribute('aria-label', [str(ub.rating) && (str(ub.rating) + ' stars' + (str(ub.reviews) ? ' from ' + str(ub.reviews) : '')), str(ub.highlight), str(ub.platform) && ('on ' + str(ub.platform))].filter(Boolean).join(', '));
+      proof.hidden = false;
+    }
+
     // Wordmark (logo text, top left)
     if (str(site.wordmark)) $all('.wordmark').forEach(function (w) { w.textContent = str(site.wordmark); });
 
