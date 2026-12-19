@@ -263,28 +263,35 @@
     "featured": false,
     "page_address": "where-we-go-next",
     "image": "/assets/images/podcasts/where-we-go-next.jpg",
-    "headline": "Where We Go Next",
-    "tldr": "",
+    "headline": "Reached top 2% global rank as an independent podcast",
+    "tldr": "The only support for solo founder, saving him several hours of sculpting the show's content each week",
     "bonus_stats": "",
     "youtube_url": "",
-    "spotify_url": "",
+    "spotify_url": "https://open.spotify.com/episode/081e7MFI3Rtxa8lcSLO2py?si=jvpYqKu0Ql6MVX5IWApEYA",
     "credits": [
       {
         "role": "Client",
-        "name": "Add the client's name",
+        "name": "Where We Go Next",
         "link": ""
       },
       {
-        "role": "Audio & Video Editor",
+        "role": "Host and Producer",
+        "name": "Michael Callahan",
+        "link": ""
+      },
+      {
+        "role": "Audio Engineer & Audio Editor",
         "name": "Ryan Thompson",
         "link": ""
       }
     ],
-    "description": "Add a short story about this show: what you did, how you helped and what changed.",
+    "description": "As the ongoing editor for this weekly audio-only podcast, I enhance the raw audio and perform detailed edits for a polished finish, free of filler words. Trusted with an editorial approach, I remove irrelevant and superfluous content.",
     "gallery": [],
     "gallery_caption": "",
     "link_url": "",
     "link_label": "",
+    "spotify_position": "Below TLDR",
+    "bottom_spotify_url": "https://open.spotify.com/episode/3mIYrwAnNwGfwXBq3ajUqQ?si=WVL76LVmT8WAFcNkI8i5FA",
     "show": true
   },
   {
@@ -293,28 +300,40 @@
     "featured": false,
     "page_address": "2-second-decisions",
     "image": "/assets/images/podcasts/2-second-decisions.jpg",
-    "headline": "2 Second Decisions",
-    "tldr": "",
+    "headline": "Entrusted to enhance rerelease of audiobook for highly sought-after keynote speaker",
+    "tldr": "End-to-end audiobook consulting and audio engineering, meeting ACX standards on first submission",
     "bonus_stats": "",
     "youtube_url": "",
     "spotify_url": "",
     "credits": [
       {
         "role": "Client",
-        "name": "Add the client's name",
+        "name": "The Change Doctor International",
         "link": ""
       },
       {
-        "role": "Audio & Video Editor",
+        "role": "Author & Narrator",
+        "name": "Michelle Rozen, PhD",
+        "link": ""
+      },
+      {
+        "role": "Producer",
+        "name": "Adam Rozen",
+        "link": ""
+      },
+      {
+        "role": "Audio Engineer & Audio Editor",
         "name": "Ryan Thompson",
         "link": ""
       }
     ],
-    "description": "Add a short story about this show: what you did, how you helped and what changed.",
+    "description": "Though not a podcast, this audiobook is a unique and important piece of my portfolio that I would like to highlight.\n\nFor this project, I provided pre-production consulting for the recording setup and in-studio best practices. Then, I performed detailed audio editing to remove mistakes and background noise plus precision audio engineering, meeting ACX/Audible standards on the first submission. Finally, I consulted on best publishing platform options based on client's needs.",
     "gallery": [],
     "gallery_caption": "",
     "link_url": "",
     "link_label": "",
+    "bottom_image": "/assets/images/podcasts/2-second-decisions.jpg",
+    "bottom_image_link": "https://www.amazon.com/Second-Decisions-Formula-Leading-Winning/dp/B0B8RHVNDX",
     "show": true
   }
 ]

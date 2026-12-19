@@ -146,6 +146,18 @@ content:
         label: Second YouTube Link, near the bottom (optional)
         type: string
         description: "A second video shown after the story, above the website link. Paste a YouTube Share link. Leave empty to hide it."
+      - name: bottom_spotify_url
+        label: Second Spotify Link, near the bottom (optional)
+        type: string
+        description: "A second Spotify player shown after the story. Paste a Spotify Share link. Leave empty to hide it."
+      - name: bottom_image
+        label: Image near the bottom (optional)
+        type: image
+        description: For example a book cover. Shown after the story.
+      - name: bottom_image_link
+        label: Link for the bottom image (optional)
+        type: string
+        description: "Where the image goes when clicked. Start it with https://"
       - name: credits
         label: Credits
         type: object

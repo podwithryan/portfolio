@@ -169,8 +169,8 @@
     }
 
     // Spotify player. Hidden while the link is empty.
-    function addSpotify() {
-      var sp = spotifyEmbed(p.spotify_url);
+    function addSpotify(url) {
+      var sp = spotifyEmbed(url === undefined ? p.spotify_url : url);
       if (!sp) return;
       root.appendChild(el('div', { className: 'podcast-spotify' }, [
         el('iframe', {
@@ -231,6 +231,17 @@
     // Optional second video near the bottom of the page.
     addVideo(p.bottom_youtube_url);
     if (spotifyBottom) addSpotify();
+    addSpotify(p.bottom_spotify_url || '');
+
+    // Optional image near the bottom, for example a book cover, with an optional link.
+    var bImg = safeUrl(p.bottom_image);
+    if (bImg) {
+      var img = el('img', { src: bImg, alt: str(p.bottom_image_alt) || name, loading: 'lazy', decoding: 'async' });
+      var bLink = safeUrl(p.bottom_image_link);
+      root.appendChild(el('div', { className: 'podcast-bottom-image' }, [
+        bLink ? el('a', { href: bLink, target: '_blank', rel: 'noopener noreferrer' }, [img]) : img
+      ]));
+    }
 
     var link = safeUrl(p.link_url);
     if (link) {

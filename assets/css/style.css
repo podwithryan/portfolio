@@ -573,6 +573,9 @@ a.result-card:hover, a.result-card:focus-visible { transform: translateY(-4px); 
 .podcast-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 4vw, 64px); margin-top: clamp(40px, 6vw, 90px); }
 .podcast-gallery img { width: 100%; height: auto; }
 .podcast-gallery-caption { margin: 14px 0 0; font-size: 15px; }
+.podcast-bottom-image { margin: clamp(40px, 5.5vw, 64px) auto 0; max-width: 360px; }
+.podcast-bottom-image img { display: block; width: 100%; height: auto; border-radius: 8px; transition: transform .2s ease, box-shadow .2s ease; }
+.podcast-bottom-image a:hover img { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,.14); }
 .podcast-link { text-align: center; margin: clamp(50px, 7vw, 100px) 0 0; }
 .text-link { color: var(--accent); font-weight: 700; font-size: clamp(20px, 1.8vw, 25px); text-decoration: none; }
 .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
