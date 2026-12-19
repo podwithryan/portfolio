@@ -90,28 +90,44 @@
     "featured": true,
     "page_address": "lets-go-there",
     "image": "/assets/images/podcasts/lets-go-there.jpg",
-    "headline": "let's go there",
-    "tldr": "",
+    "headline": "9x views, 18x reach, 12x engagement on Instagram in first 2 months",
+    "tldr": "White-glove podcast production: growth strategy, editing, publishing, social media",
     "bonus_stats": "",
     "youtube_url": "",
     "spotify_url": "",
     "credits": [
       {
         "role": "Client",
-        "name": "Add the client's name",
+        "name": "the co effect",
+        "link": "https://thecoeffect.co/"
+      },
+      {
+        "role": "Host",
+        "name": "Carla Piñeyro Sublett",
         "link": ""
       },
       {
-        "role": "Audio & Video Editor",
+        "role": "Producer & Social Media Manager",
         "name": "Ryan Thompson",
         "link": ""
       }
     ],
-    "description": "Add a short story about this show: what you did, how you helped and what changed.",
-    "gallery": [],
+    "description": "Leading podcast engagement and growth strategy with full post-production, social media management, brand-aligned assets, and ongoing creative development. From producing crisp audio and polished video edits to story-driven reels and social posts that drive traffic.",
+    "gallery": [
+      "/assets/images/podcasts/lets-go-there/reel-stats-1.jpg",
+      "/assets/images/podcasts/lets-go-there/reel-stats-2.jpg",
+      "/assets/images/podcasts/lets-go-there/reel-stats-3.jpg"
+    ],
     "gallery_caption": "",
     "link_url": "",
     "link_label": "",
+    "gallery_links": [
+      "https://www.instagram.com/reel/DUqzcFZETlF/",
+      "https://www.instagram.com/reel/DWXKqm0DLKG/",
+      "https://www.instagram.com/reel/DPmkuYdgSAy/"
+    ],
+    "gallery_position": "Below the title",
+    "bottom_youtube_url": "https://youtu.be/DcPxYN16KV0?si=wX1-ZIgjOlH34JoY",
     "show": true
   },
   {

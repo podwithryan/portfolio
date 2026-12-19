@@ -183,6 +183,11 @@ content:
         type: image
         list: true
         description: For example thumbnails you designed. They show three across.
+      - name: gallery_links
+        label: Extra Image Links (optional)
+        type: string
+        list: true
+        description: "One link per image, in the same order. Leave a line empty for an image with no link. Start each with https://"
       - name: gallery_caption
         label: Extra Images Caption (optional)
         type: string

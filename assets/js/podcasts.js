@@ -184,8 +184,11 @@
     function addGallery() {
       var gallery = (p.gallery || []).map(safeUrl).filter(Boolean);
       if (!gallery.length) return;
-      root.appendChild(el('div', { className: 'podcast-gallery' }, gallery.map(function (src) {
-        return el('img', { src: src, alt: '', loading: 'lazy', decoding: 'async' });
+      var glinks = p.gallery_links || [];
+      root.appendChild(el('div', { className: 'podcast-gallery' }, gallery.map(function (src, i) {
+        var img = el('img', { src: src, alt: '', loading: 'lazy', decoding: 'async' });
+        var href = safeUrl(glinks[i]);
+        return href ? el('a', { href: href, target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'Open on ' + (/instagram/i.test(href) ? 'Instagram' : 'a new tab') }, [img]) : img;
       })));
       if (str(p.gallery_caption)) root.appendChild(el('p', { className: 'podcast-gallery-caption', text: str(p.gallery_caption) }));
     }

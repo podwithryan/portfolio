@@ -596,6 +596,9 @@ a.result-card:hover, a.result-card:focus-visible { transform: translateY(-4px); 
 .podcast-body p { margin: 0 0 1.1em; font-size: 18px; line-height: 1.6; }
 .podcast-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 4vw, 64px); margin-top: clamp(40px, 6vw, 90px); }
 .podcast-gallery img { width: 100%; height: auto; }
+.podcast-gallery a { display: block; }
+.podcast-gallery a img { display: block; transition: transform .2s ease, box-shadow .2s ease; }
+.podcast-gallery a:hover img { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,.14); }
 .podcast-gallery-caption { margin: 14px 0 0; font-size: 15px; }
 .podcast-bottom-image { margin: clamp(40px, 5.5vw, 64px) auto 0; max-width: 360px; }
 .podcast-bottom-image img { display: block; width: 100%; height: auto; border-radius: 8px; transition: transform .2s ease, box-shadow .2s ease; }
