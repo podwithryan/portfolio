@@ -459,7 +459,7 @@ a.proof-badge[href]:hover { border-color: var(--accent); transform: translateY(-
 /* Phones and tablets have no hover, so the name shows under each tile instead */
 @media (hover: none) { .podcast-tile-caption { display: block; } }
 
-/* ---------- Notable guests: a strip of compact cards below Client Wins ---------- */
+/* ---------- Notable guests: a strip of compact cards above Portfolio ---------- */
 .section.section-guests { padding: clamp(48px, 6vw, 88px) 0 0; }
 .guests-grid {
   --guest-gap: clamp(14px, 1.8vw, 24px);

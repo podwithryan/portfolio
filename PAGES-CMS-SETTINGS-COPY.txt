@@ -357,7 +357,7 @@ content:
                 type: string
                 description: "Where the card goes, for example /podcasts/lets-go-there"
       - name: guests
-        label: Notable Guests (cards below Client Wins)
+        label: Notable Guests (cards above Portfolio)
         type: object
         fields:
           - name: title
@@ -512,7 +512,7 @@ content:
         type: object
         fields:
           - name: after_results
-            label: Button after Notable Guests
+            label: Button after Client Wins
             type: string
             description: Leave empty to hide. This one opens your booking link once you add it below.
           - name: after_services
