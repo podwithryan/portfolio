@@ -274,8 +274,12 @@ content:
           - name: headline
             label: Big Headline
             type: text
+          - name: statement
+            label: Big Statement (same style as the intro)
+            type: text
+            description: "Leave an empty line between lines. Put [square brackets] around words to highlight them in orange."
           - name: tldr
-            label: TLDR Line
+            label: TLDR Line (optional, leave empty to hide)
             type: text
           - name: bio
             label: Bio

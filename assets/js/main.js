@@ -298,6 +298,15 @@
       if (str(para)) bio.appendChild(el('p', { text: str(para) }));
     });
     if (!str(about.tldr)) { var t = $('.tldr'); if (t) t.hidden = true; }
+    var stmt = $('#aboutStatement');
+    if (stmt) {
+      stmt.innerHTML = '';
+      str(about.statement).split(/\n\s*\n/).forEach(function (para) {
+        if (!str(para)) return;
+        var sp = el('p'); sp.appendChild(richLine(str(para))); stmt.appendChild(sp);
+      });
+      stmt.hidden = !stmt.children.length;
+    }
 
     // Services
     var sg = $('#servicesGrid');

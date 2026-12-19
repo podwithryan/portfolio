@@ -262,6 +262,8 @@ a.proof-badge[href]:hover { border-color: var(--accent); transform: translateY(-
 .tldr { margin: 0 0 40px; font-size: clamp(18px, 1.7vw, 23px); }
 .tldr strong { font-weight: 700; color: var(--ink); }
 
+.about-statement { margin: clamp(8px, 1vw, 14px) 0 clamp(28px, 3vw, 44px); }
+.about-statement[hidden] { display: none; }
 .bio { max-width: 75ch; }
 .bio p { margin: 0 0 1.1em; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.75; }
 
