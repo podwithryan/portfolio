@@ -253,7 +253,7 @@ content:
             label: Contact Button Text
             type: string
       - name: portfolio
-        label: Portfolio Section
+        label: Old Portfolio Section (video projects, hidden)
         type: object
         fields:
           - name: show
@@ -388,7 +388,7 @@ content:
                 type: string
                 description: "Paste the episode or clip link. Clicking the card opens it in a new tab. Leave empty for a card that isn't clickable."
       - name: podcasts_section
-        label: Podcasts Section
+        label: Portfolio Section (podcast grid)
         type: object
         fields:
           - name: title

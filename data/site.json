@@ -5,7 +5,7 @@
     "title": "Podcast Producer & Social Media Manager",
     "image": "/assets/images/hero-ryan.jpg",
     "image_description": "Ryan Thompson, podcast producer",
-    "portfolio_button": "Open Portfolio",
+    "portfolio_button": "Portfolio",
     "contact_button": "Contact"
   },
   "portfolio": {
@@ -65,8 +65,8 @@
     "description": "Podcast production, video editing and social media management. Full episodes, vertical clips and thumbnails that help shows grow."
   },
   "podcasts_section": {
-    "title": "Podcasts",
-    "intro": "Shows I've produced. Pick one to see the work behind it."
+    "title": "Portfolio",
+    "intro": "Podcasts I've produced. Pick one to see the work behind it."
   },
   "results": {
     "title": "CLIENT WINS",
