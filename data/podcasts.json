@@ -144,7 +144,7 @@
     "hover_title": "",
     "featured": false,
     "page_address": "room-for-growth",
-    "image": "/assets/images/podcasts/room-for-growth-telus.jpg",
+    "image": "/assets/images/podcasts/room-for-growth-telus-logo.jpg",
     "headline": "Improved client's thought leadership by highlighting expertise",
     "tldr": "Emphasized the client's expertise and services, leading to more prominence in the corporate marketing space.",
     "bonus_stats": "",
@@ -272,7 +272,7 @@
       {
         "role": "Client",
         "name": "Where We Go Next",
-        "link": ""
+        "link": "https://wherewegonext.com/"
       },
       {
         "role": "Host and Producer",
