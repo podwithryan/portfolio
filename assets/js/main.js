@@ -300,7 +300,7 @@
         str(s.description) ? el('p', { className: 'service-desc', text: str(s.description) }) : null
       ]));
     });
-    if (!sg.children.length) $('#services').hidden = true;
+    if (!sg.children.length) sg.hidden = true;
 
     // Contact
     var contact = site.contact || {};
@@ -408,7 +408,7 @@
     var c = site.comparison || {};
     var rows = (c.rows || []).filter(function (r) { return r && (str(r.left) || str(r.right)); });
     box.innerHTML = '';
-    if (!rows.length) { var sec = $('#why'); if (sec) sec.hidden = true; return; }
+    if (!rows.length) { box.hidden = true; return; }
     // Both cards share the same rows, so each pair of lines stays level.
     var wide = !window.matchMedia || !window.matchMedia('(max-width: 720px)').matches;
     box.style.gridTemplateRows = wide ? 'repeat(' + (rows.length + 1) + ', auto)' : '';
