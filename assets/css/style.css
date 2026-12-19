@@ -462,10 +462,12 @@ a.proof-badge[href]:hover { border-color: var(--accent); transform: translateY(-
 /* ---------- Notable guests: a strip of compact cards below Client Wins ---------- */
 .section.section-guests { padding: clamp(48px, 6vw, 88px) 0 0; }
 .guests-grid {
+  --guest-gap: clamp(14px, 1.8vw, 24px);
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 24px);
+  /* four to a row; a short last row sits centred */
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--guest-gap);
 }
-.guests-grid > li { display: flex; }
+.guests-grid > li { display: flex; flex: 0 1 calc((100% - 3 * var(--guest-gap)) / 4); min-width: 0; }
 .guest-card {
   flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center;
   padding: clamp(22px, 2.4vw, 32px) clamp(16px, 1.8vw, 24px);
@@ -705,7 +707,7 @@ a.result-card:hover, a.result-card:focus-visible { transform: translateY(-4px); 
 @media (max-width: 960px) {
   .podcast-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .guests-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guests-grid > li { flex-basis: calc((100% - var(--guest-gap)) / 2); }
   .testimonials-grid, .testimonials-grid[data-count] { grid-template-columns: 1fr; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card--widescreen { grid-column: 1 / -1; }

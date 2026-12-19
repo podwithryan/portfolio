@@ -337,7 +337,7 @@ content:
               collapsible:
                 collapsed: true
                 summary: '{index}. {show} {stat}'
-            description: Drag cards to change their order. Four fit in one row.
+            description: Drag cards to change their order. Four fit in one row; a shorter last row sits centred.
             fields:
               - name: show
                 label: Show Name
@@ -370,7 +370,7 @@ content:
               collapsible:
                 collapsed: true
                 summary: '{index}. {name} ({show})'
-            description: Add, edit or delete guests, and drag them to change the order. Four fit in one row.
+            description: Add, edit or delete guests, and drag them to change the order. Four fit in one row; a shorter last row sits centred.
             fields:
               - name: image
                 label: Guest Photo
