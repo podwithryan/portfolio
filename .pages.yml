@@ -147,9 +147,9 @@ content:
         type: string
         description: "A second video shown after the story, above the website link. Paste a YouTube Share link. Leave empty to hide it."
       - name: top_image
-        label: Image right under the title (optional)
+        label: Image under the TLDR (optional)
         type: image
-        description: For example a results graphic. Shown full width above the TLDR.
+        description: For example a results graphic. Shown full width under the title and TLDR.
       - name: bottom_spotify_url
         label: Second Spotify Link, near the bottom (optional)
         type: string

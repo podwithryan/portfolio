@@ -150,7 +150,9 @@
     document.head.appendChild(canon);
 
     root.appendChild(el('h1', { className: 'display podcast-headline', text: str(p.headline) || name }));
-    // Optional image right under the title, for example a results graphic.
+    statLine(root, '👉', 'TLDR:', p.tldr);
+    statLine(root, '☄️', 'BONUS STATS:', p.bonus_stats);
+    // Optional image under the TLDR, for example a results graphic.
     var tImg = safeUrl(p.top_image);
     if (tImg) {
       var timg = el('img', { src: tImg, alt: str(p.top_image_alt) || name, decoding: 'async' });
@@ -159,8 +161,6 @@
         tLink ? el('a', { href: tLink, target: '_blank', rel: 'noopener noreferrer' }, [timg]) : timg
       ]));
     }
-    statLine(root, '👉', 'TLDR:', p.tldr);
-    statLine(root, '☄️', 'BONUS STATS:', p.bonus_stats);
 
     // YouTube (or Vimeo) player. Hidden while the link is empty.
     function addVideo(url) {
