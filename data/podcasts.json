@@ -55,24 +55,29 @@
     "featured": true,
     "page_address": "live-from-source",
     "image": "/assets/images/podcasts/live-from-source.jpg",
-    "headline": "Live From Source",
-    "tldr": "",
+    "headline": "15.5x shares, 5.6x comments, 2x engagement in first month of social media strategy for podcasters",
+    "tldr": "End-to-end podcast production and social media strategy (from pre-launch to publishing)",
     "bonus_stats": "",
-    "youtube_url": "",
-    "spotify_url": "",
+    "youtube_url": "https://youtu.be/6gyOW26lUwg?si=Sxsdcv1h_2qOj4kN",
+    "spotify_url": "https://open.spotify.com/episode/4VlwkHiImLGfqPlUwbWoog?si=pH7hElPJRViUF62ZBlHpVg",
     "credits": [
       {
         "role": "Client",
-        "name": "Add the client's name",
+        "name": "The Source Cards",
+        "link": "https://www.thesourcecards.com/alexander-viki"
+      },
+      {
+        "role": "Host",
+        "name": "Alexander Dunlop & Viki Scudiery",
         "link": ""
       },
       {
-        "role": "Audio & Video Editor",
+        "role": "Producer, Editor, Social Media Manager",
         "name": "Ryan Thompson",
         "link": ""
       }
     ],
-    "description": "Add a short story about this show: what you did, how you helped and what changed.",
+    "description": "I provided pre-launch podcast consulting (show ideation, recording gear and software), provided inspiration for design visuals, and white-glove launch support.\n\nI currently manage all post-production responsibilities from enhancing the raw audio to performing engaging video edits for a polished, final product. Trusted with an editorial approach, I manage the content pacing with a storytelling and educational approach.\n\nAlso, I publish episodes, write show notes and titles, and choose key moments to create social media short-form content. After creating the social content, I post across various platforms, encapsulated within a social media growth strategy.",
     "gallery": [],
     "gallery_caption": "",
     "link_url": "",
