@@ -251,22 +251,22 @@
     if (heroBg && heroImg) heroBg.style.backgroundImage = 'url("' + heroImg.replace(/"/g, '%22') + '")';
     if (heroBg && str(hero.image_description)) heroBg.setAttribute('aria-label', str(hero.image_description));
 
-    // Upwork rating badge under the hero title
+    // Upwork rating badge in the contact section, under the links
     var ub = site.upwork_badge || {};
-    var proof = $('#heroProof');
+    var proof = $('#upworkBadge');
     if (proof && ub.show !== false && (str(ub.rating) || str(ub.highlight))) {
       proof.innerHTML = '';
       var bits = [];
       if (str(ub.rating)) {
-        bits.push(el('span', { className: 'hero-proof-stars', 'aria-hidden': 'true', text: '\u2605\u2605\u2605\u2605\u2605' }));
+        bits.push(el('span', { className: 'proof-badge-stars', 'aria-hidden': 'true', text: '\u2605\u2605\u2605\u2605\u2605' }));
         bits.push(el('strong', { text: str(ub.rating) }));
-        if (str(ub.reviews)) bits.push(el('span', { className: 'hero-proof-muted', text: '(' + str(ub.reviews) + ')' }));
+        if (str(ub.reviews)) bits.push(el('span', { className: 'proof-badge-muted', text: '(' + str(ub.reviews) + ')' }));
       }
       if (str(ub.highlight)) {
-        if (bits.length) bits.push(el('span', { className: 'hero-proof-dot', 'aria-hidden': 'true', text: '\u00b7' }));
+        if (bits.length) bits.push(el('span', { className: 'proof-badge-dot', 'aria-hidden': 'true', text: '\u00b7' }));
         bits.push(el('span', { text: str(ub.highlight) }));
       }
-      if (str(ub.platform)) bits.push(el('span', { className: 'hero-proof-muted', text: 'on ' + str(ub.platform) }));
+      if (str(ub.platform)) bits.push(el('span', { className: 'proof-badge-muted', text: 'on ' + str(ub.platform) }));
       bits.forEach(function (b) { proof.appendChild(b); });
       var uhref = safeUrl(ub.url);
       if (uhref) proof.href = uhref; else { proof.removeAttribute('href'); proof.removeAttribute('target'); }
@@ -306,7 +306,18 @@
     var contact = site.contact || {};
     var email = str(contact.email);
     var emailLink = $('#contactEmail');
-    if (email) { emailLink.textContent = email; emailLink.href = 'mailto:' + email; }
+    // Email opens a Gmail draft in a new tab.
+    function gmailUrl(subject, body) {
+      return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(email) +
+        (subject ? '&su=' + encodeURIComponent(subject) : '') + (body ? '&body=' + encodeURIComponent(body) : '');
+    }
+    function mailtoUrl(subject, body) {
+      return 'mailto:' + email + (subject || body ? '?subject=' + encodeURIComponent(subject || '') + '&body=' + encodeURIComponent(body || '') : '');
+    }
+    if (email) {
+      emailLink.textContent = email; emailLink.href = gmailUrl();
+      emailLink.target = '_blank'; emailLink.rel = 'noopener noreferrer';
+    }
     else emailLink.parentNode.hidden = true;
 
     var cl = $('#contactLinks');
@@ -326,7 +337,18 @@
       var msg = str($('#cfMessage').value);
       var subject = 'Website enquiry from ' + (name || 'a visitor');
       var bodyText = msg + '\n\n— ' + name + (from ? ' (' + from + ')' : '');
-      window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
+      var w = window.open(gmailUrl(subject, bodyText), '_blank');
+      if (w) w.opener = null; else window.location.href = gmailUrl(subject, bodyText);
+    });
+    function formDraft() {
+      var name = str($('#cfName').value), from = str($('#cfEmail').value), msg = str($('#cfMessage').value);
+      return { subject: 'Website enquiry from ' + (name || 'a visitor'), body: msg + (name || from ? '\n\n— ' + name + (from ? ' (' + from + ')' : '') : '') };
+    }
+    var mailApp = $('#cfMailApp');
+    if (mailApp) mailApp.addEventListener('click', function (e) {
+      e.preventDefault();
+      var d = formDraft();
+      window.location.href = mailtoUrl(d.subject, d.body);
     });
 
     renderResults(site);

@@ -55,7 +55,6 @@
       <div class="hero-content">
         <h1 class="hero-name" data-site="hero.name">Ryan Thompson</h1>
         <p class="hero-title" data-site="hero.title">Podcast Producer &amp; Social Media Manager</p>
-        <a class="hero-proof" id="heroProof" hidden target="_blank" rel="noopener noreferrer"></a>
         <div class="hero-buttons">
           <a class="btn btn-outline" href="#portfolio" data-site="hero.portfolio_button">Open Portfolio</a>
           <a class="btn btn-solid" href="#contact" data-site="hero.contact_button">Contact</a>
@@ -143,6 +142,7 @@
             <p data-site="contact.location"></p>
             <p><a class="contact-email" id="contactEmail" href="#"></a></p>
             <ul class="contact-links" id="contactLinks"></ul>
+            <a class="proof-badge" id="upworkBadge" hidden target="_blank" rel="noopener noreferrer"></a>
           </div>
 
           <!-- This form opens the visitor's email app with their message filled in.
@@ -155,7 +155,7 @@
             <label class="visually-hidden" for="cfMessage">Message</label>
             <textarea id="cfMessage" name="message" rows="7" placeholder="Message" required></textarea>
             <button class="btn-square" type="submit" data-site="contact.button">Send Message</button>
-            <p class="form-note">This opens your email app with your message ready to send.</p>
+            <p class="form-note">This opens Gmail with your message ready to send. <a id="cfMailApp" href="#">Use your own email app instead</a>.</p>
           </form>
         </div>
       </div>

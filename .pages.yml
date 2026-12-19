@@ -428,7 +428,7 @@ content:
                 type: string
                 description: Start it with https://
       - name: upwork_badge
-        label: Upwork Rating Badge (under your name at the top)
+        label: Upwork Rating Badge (in Contact, under your links)
         type: object
         fields:
           - name: show
@@ -442,7 +442,7 @@ content:
           - name: reviews
             label: Number of Reviews
             type: string
-            description: For example 13 reviews
+            description: Optional, for example 13 reviews. Leave empty to hide it.
           - name: highlight
             label: Highlight
             type: string
