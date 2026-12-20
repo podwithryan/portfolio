@@ -494,6 +494,12 @@
         : el('div', { className: 'guest-card' }, inner);
       grid.appendChild(el('li', null, [card]));
     });
+    // two rows: with six or more guests the top row holds the smaller half (9 = 4 on top, 5 below)
+    if (items.length > 5) {
+      var brk = el('li', { className: 'guests-break' });
+      brk.setAttribute('aria-hidden', 'true');
+      grid.insertBefore(brk, grid.children[Math.floor(items.length / 2)]);
+    }
   }
 
   // Testimonials: three quote cards. Site Settings > Testimonials.
