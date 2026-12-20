@@ -381,7 +381,7 @@ a.proof-badge[href]:hover { border-color: var(--accent); transform: translateY(-
 /* contact details sit as close, evenly spaced lines */
 .contact-info { line-height: 1.7; }
 .contact-info p { margin: 0; font-size: 20px; line-height: 1.7; }
-.contact-info .contact-name { font-size: clamp(30px, 3.2vw, 44px); line-height: 1.25; margin-bottom: 14px; color: var(--ink); }
+.contact-info .contact-name { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 14px; color: var(--ink); }
 .contact-info .contact-email-line { margin: 12px 0 28px; }
 .contact-email {
   display: inline-flex; align-items: center; gap: 8px;
