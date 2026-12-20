@@ -370,7 +370,7 @@ content:
               collapsible:
                 collapsed: true
                 summary: '{index}. {name} ({show})'
-            description: Add, edit or delete guests, and drag them to change the order. Four fit in one row; a shorter last row sits centred.
+            description: Add, edit or delete guests, and drag them to change the order. Five fit in one row, so up to ten guests show in two rows on a computer; phones show two rows that scroll sideways.
             fields:
               - name: image
                 label: Guest Photo

@@ -464,10 +464,10 @@ a.proof-badge[href]:hover { border-color: var(--accent); transform: translateY(-
 .guests-grid {
   --guest-gap: clamp(14px, 1.8vw, 24px);
   list-style: none; margin: 0; padding: 0;
-  /* four to a row; a short last row sits centred */
+  /* five to a row, so nine or ten guests fit in two rows; a short last row sits centred */
   display: flex; flex-wrap: wrap; justify-content: center; gap: var(--guest-gap);
 }
-.guests-grid > li { display: flex; flex: 0 1 calc((100% - 3 * var(--guest-gap)) / 4); min-width: 0; }
+.guests-grid > li { display: flex; flex: 0 1 calc((100% - 4 * var(--guest-gap)) / 5); min-width: 0; }
 .guest-card {
   flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center;
   padding: clamp(22px, 2.4vw, 32px) clamp(16px, 1.8vw, 24px);
@@ -486,7 +486,7 @@ a.guest-card:hover .guest-photo { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5p
 .guest-followers {
   margin-top: 10px; padding: 5px 12px; border-radius: 999px;
   background: #fbeadb; color: #a85a10;
-  font-size: 13px; font-weight: 700; letter-spacing: .02em;
+  font-size: 13px; font-weight: 700; letter-spacing: .02em; line-height: 1.35; text-wrap: balance;
 }
 .guest-show { margin-top: 12px; font-size: 14px; line-height: 1.45; color: var(--muted); }
 .guest-show strong { color: var(--ink); font-weight: 600; }
@@ -707,7 +707,14 @@ a.result-card:hover, a.result-card:focus-visible { transform: translateY(-4px); 
 @media (max-width: 960px) {
   .podcast-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .guests-grid > li { flex-basis: calc((100% - var(--guest-gap)) / 2); }
+  /* smaller screens: still two rows, which scroll sideways */
+  .guests-grid {
+    display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto);
+    grid-auto-columns: calc((100% - 2 * var(--guest-gap)) / 2.6);
+    justify-content: start; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 2px; padding: 6px 2px 14px;
+  }
+  .guests-grid > li { scroll-snap-align: start; }
   .testimonials-grid, .testimonials-grid[data-count] { grid-template-columns: 1fr; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card--widescreen { grid-column: 1 / -1; }
