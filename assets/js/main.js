@@ -538,10 +538,15 @@
   }
 
   // Small "reach out" buttons along the homepage. Site Settings > Reach Out Buttons.
-  // The discovery-call button opens the booking link when one is set; the rest go to Contact.
+  // Buttons listed in booking_buttons open the booking link (Calendly) when one is set;
+  // the rest go to Contact.
   function renderCtas(site) {
     var c = site.ctas || {};
     var booking = safeUrl(c.booking_url);
+    var bookingKeys = c.booking_buttons;
+    if (typeof bookingKeys === 'string') bookingKeys = [bookingKeys];
+    if (!Array.isArray(bookingKeys)) bookingKeys = [str(c.booking_button || 'after_results')];
+    bookingKeys = bookingKeys.map(function (k) { return str(k && k.value !== undefined ? k.value : k); });
     $all('[data-cta]').forEach(function (a) {
       var key = a.getAttribute('data-cta');
       var label = str(c[key]);
@@ -550,7 +555,7 @@
         a.hidden = true; if (row) row.hidden = true; return;
       }
       a.textContent = label;
-      if (key === str(c.booking_button || 'after_results') && booking) {
+      if (booking && bookingKeys.indexOf(key) !== -1) {
         a.href = booking; a.target = '_blank'; a.rel = 'noopener noreferrer';
       } else {
         a.href = '#contact'; a.removeAttribute('target'); a.removeAttribute('rel');

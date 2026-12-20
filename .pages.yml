@@ -514,19 +514,32 @@ content:
           - name: after_results
             label: Button after Client Wins
             type: string
-            description: Leave empty to hide. This one opens your booking link once you add it below.
+            description: Leave empty to hide.
           - name: after_services
             label: Button after Services
             type: string
-            description: Leave empty to hide. Goes to Contact.
+            description: Leave empty to hide.
           - name: after_testimonials
             label: Button after Testimonials
             type: string
-            description: Leave empty to hide. Goes to Contact.
+            description: Leave empty to hide.
           - name: booking_url
             label: Booking Link (optional)
             type: string
-            description: "For example your Calendly link. Start it with https:// Until it's set, the first button goes to Contact."
+            description: "Your Calendly link. Start it with https:// Until it's set, every button goes to Contact."
+          - name: booking_buttons
+            label: Buttons that open the booking link
+            type: select
+            description: Ticked buttons open your booking link in a new tab. The others go to Contact.
+            options:
+              multiple: true
+              values:
+                - value: after_results
+                  label: Button after Client Wins
+                - value: after_services
+                  label: Button after Services
+                - value: after_testimonials
+                  label: Button after Testimonials
       - name: social_links
         label: Social Media Icons (footer)
         type: object

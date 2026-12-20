@@ -80,7 +80,8 @@
     "after_results": "Book a free discovery call",
     "after_services": "Let's talk about your show",
     "after_testimonials": "Get in touch",
-    "booking_url": ""
+    "booking_url": "https://calendly.com/podwithryan/discovery-call",
+    "booking_buttons": ["after_results", "after_services"]
   },
   "social_links": [
     { "platform": "linkedin", "url": "https://www.linkedin.com/in/podwithryan" },
