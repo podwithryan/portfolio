@@ -204,7 +204,7 @@ body.menu-open .header-label { opacity: 0; }
   font-size: 16px; line-height: 1.2;
   transition: border-color .2s ease, transform .15s ease;
 }
-.contact-info .proof-badge { display: flex; width: fit-content; }
+.contact-info .proof-badge { display: flex; width: fit-content; margin-top: 22px; }
 .proof-badge[hidden] { display: none; }
 a.proof-badge[href]:hover { border-color: var(--accent); transform: translateY(-1px); }
 .proof-badge-stars { color: #e5a21f; letter-spacing: 2px; font-size: 1.05em; }
