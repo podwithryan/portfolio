@@ -83,7 +83,8 @@
     "booking_url": ""
   },
   "social_links": [
-    { "platform": "linkedin", "url": "https://www.linkedin.com/in/podwithryan" }
+    { "platform": "linkedin", "url": "https://www.linkedin.com/in/podwithryan" },
+    { "platform": "upwork", "url": "https://www.upwork.com/freelancers/~0116789d381319f17c" }
   ],
   "footer_text": "All rights reserved",
   "seo": {
