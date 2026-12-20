@@ -709,8 +709,8 @@ a.result-card:hover, a.result-card:focus-visible { transform: translateY(-4px); 
   .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* smaller screens: still two rows, which scroll sideways */
   .guests-grid {
-    display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto);
-    grid-auto-columns: calc((100% - 2 * var(--guest-gap)) / 2.6);
+    display: grid;
+    grid-template-columns: repeat(var(--guest-cols, 5), calc((100% - 2 * var(--guest-gap)) / 2.6));
     justify-content: start; overflow-x: auto; overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory; scroll-padding-inline: 2px; padding: 6px 2px 14px;
   }

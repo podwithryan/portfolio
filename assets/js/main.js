@@ -476,6 +476,8 @@
     var items = (g.items || []).filter(function (x) { return x && str(x.name); });
     grid.innerHTML = '';
     if (!items.length) { var sec = $('#guests'); if (sec) sec.hidden = true; return; }
+    // smaller screens lay the cards out in two rows: first half on top, the rest below
+    grid.style.setProperty('--guest-cols', String(Math.ceil(items.length / 2)));
     items.forEach(function (x) {
       var href = safeUrl(x.link);
       var img = safeUrl(x.image);
