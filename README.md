@@ -1,9 +1,14 @@
 # Pod With Ryan: portfolio website
 
-Your portfolio site for **https://podwithryan.ca/**. It's plain HTML, CSS and JavaScript, so there's nothing to build or install. All the content lives in two files that you edit from the free **Pages CMS** dashboard:
+Your portfolio site for **https://podwithryan.ca/**. It's plain HTML, CSS and JavaScript, so there's nothing to build or install.
 
-- `data/projects.json`: your portfolio projects
-- `data/site.json`: your name, headline, photo, bio, services, contact details and social links
+**Start with `README-UPDATES.md`.** It's your plain-English owner's manual for every update and fix. This file is the more technical background.
+
+All the content lives in three files that you edit from the free **Pages CMS** dashboard:
+
+- `data/projects.json`: the old video projects section (hidden for now)
+- `data/podcasts.json`: the podcast tiles and each show's own page
+- `data/site.json`: everything else, from your name and photo to Client Wins, Notable Guests, Services, Testimonials, the menu, contact details and social links
 
 Pictures you upload go into `assets/images/`.
 
@@ -13,15 +18,21 @@ Pictures you upload go into `assets/images/`.
 
 | File or folder | What it does |
 | --- | --- |
-| `index.html` | The website page |
+| `README-UPDATES.md` | **Your owner's manual: how to update and fix things** |
+| `index.html` | The homepage |
+| `podcast.html` | The page used for every show at /podcasts/page-address |
 | `assets/css/style.css` | Colours, fonts, spacing (accent colour `#e28125`) |
 | `assets/js/video-embed.js` | Turns YouTube, Shorts and Vimeo links into video players |
-| `assets/js/main.js` | Builds the page from your data files |
-| `assets/images/` | Your uploaded pictures (plus 3 placeholder images) |
-| `data/projects.json` | Your portfolio projects |
-| `data/site.json` | Your site settings |
+| `assets/js/main.js` | Builds the homepage from your data files |
+| `assets/js/podcasts.js` | Builds the show tiles and each show's page |
+| `assets/images/` | Your uploaded pictures |
+| `data/site.json` | Your site settings (almost everything on the homepage) |
+| `data/podcasts.json` | Your shows and their pages |
+| `data/projects.json` | The old video projects section (hidden) |
 | `.pages.yml` | Tells Pages CMS which forms to show you. **This file is hidden on a Mac** (see Step 1) |
 | `PAGES-CMS-SETTINGS-COPY.txt` | A visible backup copy of `.pages.yml`, only needed if the hidden file goes missing |
+| `_redirects` | Sends /podcasts/... addresses to the show page, and old addresses to new ones |
+| `wrangler.jsonc` | Tells Cloudflare to publish this folder as your site |
 | `robots.txt`, `sitemap.xml` | Help Google find your site |
 
 ---
@@ -103,20 +114,13 @@ That's it. From now on you only use **app.pagescms.org**.
 
 The site comes with 3 sample projects so you can see the layout. Their video links are placeholders (`XXXXXXXXXXX`), so the players say the video is unavailable until you paste your real links. The thumbnail's link goes to `example.com`. Swap in your own links, pictures and wording, or delete the samples.
 
-Also update the placeholder links in **Site Settings**: the Upwork and Spotify links under **Contact Section → Contact Links**, and the LinkedIn and Instagram links under **Social Media Icons**.
-
 ### Adding a new category
 
-The filter buttons are made from the categories your projects use, so they update by themselves. To add a brand-new category to the dropdown:
-
-1. On github.com, open your repository and click `.pages.yml`.
-2. Click the pencil icon to edit.
-3. Find the three category lines (`- Full Episodes`, `- Social Clips`, `- Thumbnails & Graphics`) and add a new line under them in the same style, for example `            - Audio Production` (keep the same spaces at the start).
-4. Click **Commit changes**. The new category appears in the dashboard.
+Type the new category name in a project's **Category** box. Projects with the same category share one filter button, and a new button appears by itself. No code to edit.
 
 ### The contact form
 
-The form needs no paid service. When a visitor clicks **Send Message**, it opens their email app with their message already written and addressed to the email you set in **Site Settings → Contact Section → Email Address**. They then press Send in their email app.
+The form needs no paid service. When a visitor clicks **Send Message**, it opens Gmail with their message already written and addressed to the email you set in **Site Settings → Contact Section → Email Address**. A link under the form lets them use their own email app instead. They then press Send.
 
 ---
 

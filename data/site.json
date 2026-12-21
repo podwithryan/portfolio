@@ -1,5 +1,33 @@
 {
   "wordmark": "RYAN THOMPSON",
+  "menu": [
+    {
+      "label": "Services",
+      "section": "services"
+    },
+    {
+      "label": "Portfolio",
+      "section": "podcasts"
+    },
+    {
+      "label": "About",
+      "section": "about"
+    },
+    {
+      "label": "Contact",
+      "section": "contact"
+    }
+  ],
+  "section_labels": {
+    "results": "Client Wins",
+    "services": "Services",
+    "guests": "Notable Guests",
+    "podcasts": "Portfolio",
+    "testimonials": "Testimonials",
+    "about": "About",
+    "contact": "Contact",
+    "portfolio": "Portfolio"
+  },
   "hero": {
     "name": "Ryan Thompson",
     "title": "Podcast Producer & Social Media Manager",
@@ -11,7 +39,8 @@
   "portfolio": {
     "title": "Portfolio",
     "intro": "Full episodes, vertical clips and thumbnails for podcasts that want to grow.",
-    "show": false
+    "show": false,
+    "all_filter_label": "All"
   },
   "about": {
     "headline": "Hi, I'm Ryan.",
@@ -44,9 +73,21 @@
     "email": "podwithryan@gmail.com",
     "button": "Send Message",
     "links": [
-      { "label": "Upwork Profile", "url": "https://www.upwork.com/freelancers/~0116789d381319f17c" },
-      { "label": "Spotify Playlists", "url": "https://open.spotify.com/user/316jwpv5by6n3npizolpo723rx5i?si=fb49789accd64199" }
-    ]
+      {
+        "label": "Upwork Profile",
+        "url": "https://www.upwork.com/freelancers/~0116789d381319f17c"
+      },
+      {
+        "label": "Spotify Playlists",
+        "url": "https://open.spotify.com/user/316jwpv5by6n3npizolpo723rx5i?si=fb49789accd64199"
+      }
+    ],
+    "name_placeholder": "Name",
+    "email_placeholder": "Email",
+    "message_placeholder": "Message",
+    "form_note": "This opens Gmail with your message ready to send.",
+    "email_app_link_text": "Use your own email app instead",
+    "email_subject": "Website enquiry from"
   },
   "upwork_badge": {
     "show": true,
@@ -81,11 +122,20 @@
     "after_services": "Let's talk about your show",
     "after_testimonials": "Get in touch",
     "booking_url": "https://calendly.com/podwithryan/discovery-call",
-    "booking_buttons": ["after_results", "after_services"]
+    "booking_buttons": [
+      "after_results",
+      "after_services"
+    ]
   },
   "social_links": [
-    { "platform": "linkedin", "url": "https://www.linkedin.com/in/podwithryan" },
-    { "platform": "upwork", "url": "https://www.upwork.com/freelancers/~0116789d381319f17c" }
+    {
+      "platform": "linkedin",
+      "url": "https://www.linkedin.com/in/podwithryan"
+    },
+    {
+      "platform": "upwork",
+      "url": "https://www.upwork.com/freelancers/~0116789d381319f17c"
+    }
   ],
   "footer_text": "All rights reserved",
   "seo": {
@@ -95,6 +145,15 @@
   "podcasts_section": {
     "title": "Portfolio",
     "intro": "Podcasts I've produced. Pick one to see the work behind it."
+  },
+  "podcast_page": {
+    "tldr_label": "TLDR:",
+    "bonus_label": "BONUS STATS:",
+    "website_text": "Podcast Website",
+    "back_link": "← All podcasts",
+    "not_found_title": "Podcast not found",
+    "not_found_text": "This page may have moved.",
+    "not_found_link": "See all podcasts"
   },
   "results": {
     "title": "CLIENT WINS",
@@ -127,7 +186,8 @@
         "detail": "",
         "link": "/podcasts/here-for-the-truth"
       }
-    ]
+    ],
+    "link_text": "See the work →"
   },
   "intro_statement": {
     "text": "I turn your conversations into shows people watch, share, and come back to.\n\nHire me for one piece, like editing or social, or hand me the whole show with [done for you] and [done with you] packages."
@@ -137,27 +197,103 @@
     "right_heading": "PODWITHRYAN",
     "right_logo": "/assets/images/podwithryan-wordmark.png",
     "rows": [
-      { "left": "Slow, patchy replies", "right": "One point of contact who answers fast" },
-      { "left": "Juggling separate freelancers", "right": "Editing, clips, social, and artwork in one place" },
-      { "left": "Templates and trend-chasing", "right": "Built around your show's voice" },
-      { "left": "Generic marketing advice", "right": "Podcast strategy backed by real results" },
-      { "left": "Work done by cheapest freelancer", "right": "I do the work myself" },
-      { "left": "Small mistakes slipping through", "right": "Every episode checked by ear and eye" },
-      { "left": "Trial and error on your budget", "right": "10+ years of podcast and video experience" }
+      {
+        "left": "Slow, patchy replies",
+        "right": "One point of contact who answers fast"
+      },
+      {
+        "left": "Juggling separate freelancers",
+        "right": "Editing, clips, social, and artwork in one place"
+      },
+      {
+        "left": "Templates and trend-chasing",
+        "right": "Built around your show's voice"
+      },
+      {
+        "left": "Generic marketing advice",
+        "right": "Podcast strategy backed by real results"
+      },
+      {
+        "left": "Work done by cheapest freelancer",
+        "right": "I do the work myself"
+      },
+      {
+        "left": "Small mistakes slipping through",
+        "right": "Every episode checked by ear and eye"
+      },
+      {
+        "left": "Trial and error on your budget",
+        "right": "10+ years of podcast and video experience"
+      }
     ]
   },
   "guests": {
     "title": "NOTABLE GUESTS",
     "items": [
-      { "name": "Forrest Galante", "followers": "3.1M+ followers", "show": "Where We Go Next", "image": "/assets/images/guests/forrest-galante.jpg", "link": "https://wherewegonext.com/episodes/forrest-galante" },
-      { "name": "Rob Kenney", "followers": "5.8M+ followers", "show": "Where We Go Next", "image": "/assets/images/guests/rob-kenney.jpg", "link": "https://wherewegonext.com/episodes/rob-kenney" },
-      { "name": "Harper Carroll", "followers": "719K+ followers", "show": "Where We Go Next", "image": "/assets/images/guests/harper-carroll.jpg", "link": "https://wherewegonext.com/episodes/harper-carroll" },
-      { "name": "Stefanos Sifandos", "followers": "501K+ followers", "show": "Here For The Truth", "image": "/assets/images/guests/stefanos-sifandos.jpg", "link": "https://hereforthetruth.com/episode/261-stefanos-sifandos" },
-      { "name": "Horst Schulze", "followers": "Founder of Ritz-Carlton", "show": "Hospitality Daily Podcast", "image": "/assets/images/guests/horst-schulze.jpg", "link": "https://podcast.hospitalitydaily.com/guests/horst-schulze/" },
-      { "name": "Joe Hudson", "followers": "215K+ followers", "show": "let's go there", "image": "/assets/images/guests/joe-hudson.jpg", "link": "https://thecoeffect.co/2024/12/18/joe-hudson-founder-of-the-art-of-accomplishment-goes-deep-into-his-roots/" },
-      { "name": "Kari Dern", "followers": "109K+ followers", "show": "Live From Source", "image": "/assets/images/guests/kari-dern.jpg", "link": "https://www.youtube.com/watch?v=6gyOW26lUwg" },
-      { "name": "Kevin Sorbo", "followers": "Star of TV's Hercules", "show": "Here For The Truth", "image": "/assets/images/guests/kevin-sorbo.jpg", "link": "https://hereforthetruth.com/episode/107-kevin-sorbo" },
-      { "name": "Lindsay Shookus", "followers": "Emmy-winning SNL producer", "show": "let's go there", "image": "/assets/images/guests/lindsay-shookus.jpg", "link": "https://thecoeffect.co/2025/01/22/lindsay-shookus-from-behind-the-scenes-to-her-own-stage/" }
-    ]
+      {
+        "name": "Forrest Galante",
+        "followers": "3.1M+ followers",
+        "show": "Where We Go Next",
+        "image": "/assets/images/guests/forrest-galante.jpg",
+        "link": "https://wherewegonext.com/episodes/forrest-galante"
+      },
+      {
+        "name": "Rob Kenney",
+        "followers": "5.8M+ followers",
+        "show": "Where We Go Next",
+        "image": "/assets/images/guests/rob-kenney.jpg",
+        "link": "https://wherewegonext.com/episodes/rob-kenney"
+      },
+      {
+        "name": "Harper Carroll",
+        "followers": "719K+ followers",
+        "show": "Where We Go Next",
+        "image": "/assets/images/guests/harper-carroll.jpg",
+        "link": "https://wherewegonext.com/episodes/harper-carroll"
+      },
+      {
+        "name": "Stefanos Sifandos",
+        "followers": "501K+ followers",
+        "show": "Here For The Truth",
+        "image": "/assets/images/guests/stefanos-sifandos.jpg",
+        "link": "https://hereforthetruth.com/episode/261-stefanos-sifandos"
+      },
+      {
+        "name": "Horst Schulze",
+        "followers": "Founder of Ritz-Carlton",
+        "show": "Hospitality Daily Podcast",
+        "image": "/assets/images/guests/horst-schulze.jpg",
+        "link": "https://podcast.hospitalitydaily.com/guests/horst-schulze/"
+      },
+      {
+        "name": "Joe Hudson",
+        "followers": "215K+ followers",
+        "show": "let's go there",
+        "image": "/assets/images/guests/joe-hudson.jpg",
+        "link": "https://thecoeffect.co/2024/12/18/joe-hudson-founder-of-the-art-of-accomplishment-goes-deep-into-his-roots/"
+      },
+      {
+        "name": "Kari Dern",
+        "followers": "109K+ followers",
+        "show": "Live From Source",
+        "image": "/assets/images/guests/kari-dern.jpg",
+        "link": "https://www.youtube.com/watch?v=6gyOW26lUwg"
+      },
+      {
+        "name": "Kevin Sorbo",
+        "followers": "Star of TV's Hercules",
+        "show": "Here For The Truth",
+        "image": "/assets/images/guests/kevin-sorbo.jpg",
+        "link": "https://hereforthetruth.com/episode/107-kevin-sorbo"
+      },
+      {
+        "name": "Lindsay Shookus",
+        "followers": "Emmy-winning SNL producer",
+        "show": "let's go there",
+        "image": "/assets/images/guests/lindsay-shookus.jpg",
+        "link": "https://thecoeffect.co/2025/01/22/lindsay-shookus-from-behind-the-scenes-to-her-own-stage/"
+      }
+    ],
+    "featured_text": "Featured on"
   }
 }

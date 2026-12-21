@@ -52,6 +52,24 @@
     });
   }
 
+  // Words used on every podcast page (Site Settings > Podcast Page Wording).
+  // If site.json can't be read, the defaults below are used.
+  var WORDS = {
+    tldr_label: 'TLDR:', bonus_label: 'BONUS STATS:', website_text: 'Podcast Website',
+    back_link: '← All podcasts', not_found_title: 'Podcast not found',
+    not_found_text: 'This page may have moved.', not_found_link: 'See all podcasts'
+  };
+  var OWNER = 'Ryan Thompson';
+  function loadWords() {
+    return fetch('/data/site.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (site) {
+        var w = (site && site.podcast_page) || {};
+        Object.keys(WORDS).forEach(function (k) { if (str(w[k])) WORDS[k] = str(w[k]); });
+        if (site && site.hero && str(site.hero.name)) OWNER = str(site.hero.name);
+      })
+      .catch(function () {});
+  }
+
   /* ---------- home page: tile grid ---------- */
 
   // The order in the dashboard is the order on the page. Shows marked
@@ -130,17 +148,17 @@
     var label = $('#headerLabel');
 
     if (!p) {
-      document.title = 'Podcast not found | Ryan Thompson';
-      root.appendChild(el('h1', { className: 'display', text: 'Podcast not found' }));
+      document.title = WORDS.not_found_title + ' | ' + OWNER;
+      root.appendChild(el('h1', { className: 'display', text: WORDS.not_found_title }));
       root.appendChild(el('p', { className: 'lead' }, [
-        document.createTextNode('This page may have moved. '),
-        el('a', { className: 'text-link', href: '/#podcasts', text: 'See all podcasts' })
+        document.createTextNode(WORDS.not_found_text + ' '),
+        el('a', { className: 'text-link', href: '/#podcasts', text: WORDS.not_found_link })
       ]));
       return;
     }
 
     var name = str(p.name);
-    document.title = name + ' | Ryan Thompson';
+    document.title = name + ' | ' + OWNER;
     if (label) label.textContent = name;
     root.setAttribute('data-label', name);
     var meta = $('meta[name="description"]');
@@ -150,8 +168,8 @@
     document.head.appendChild(canon);
 
     root.appendChild(el('h1', { className: 'display podcast-headline', text: str(p.headline) || name }));
-    statLine(root, '👉', 'TLDR:', p.tldr);
-    statLine(root, '☄️', 'BONUS STATS:', p.bonus_stats);
+    statLine(root, '👉', WORDS.tldr_label, p.tldr);
+    statLine(root, '☄️', WORDS.bonus_label, p.bonus_stats);
     // Optional image under the TLDR, for example a results graphic.
     var tImg = safeUrl(p.top_image);
     if (tImg) {
@@ -166,8 +184,10 @@
     function addVideo(url) {
       var embed = window.VideoEmbed ? window.VideoEmbed.getEmbed(str(url)) : null;
       if (!embed) return;
+      // Shorts are always tall; "Video Shape" makes any other video tall (9:16) too.
+      var tall = embed.isShort || /vertical|9:16|tall/i.test(str(p.video_shape));
       root.appendChild(el('div', { className: 'podcast-media' }, [
-        el('div', { className: 'media ' + (embed.isShort ? 'media--vertical' : 'media--wide') }, [
+        el('div', { className: 'media ' + (tall ? 'media--vertical' : 'media--wide') }, [
           el('iframe', {
             src: embed.embedUrl, title: 'Video: ' + name, loading: 'lazy',
             allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen',
@@ -260,11 +280,11 @@
     var link = safeUrl(p.link_url);
     if (link) {
       root.appendChild(el('p', { className: 'podcast-link' }, [
-        el('a', { className: 'text-link', href: link, target: '_blank', rel: 'noopener noreferrer', text: str(p.link_label) || 'Podcast Website' })
+        el('a', { className: 'text-link', href: link, target: '_blank', rel: 'noopener noreferrer', text: str(p.link_label) || WORDS.website_text })
       ]));
     }
 
-    root.appendChild(el('p', { className: 'podcast-back' }, [el('a', { href: '/#podcasts', text: '← All podcasts' })]));
+    root.appendChild(el('p', { className: 'podcast-back' }, [el('a', { href: '/#podcasts', text: WORDS.back_link })]));
   }
 
   /* ---------- start ---------- */
@@ -273,7 +293,8 @@
   var page = $('#podcastPage');
   if (!grid && !page) return;
 
-  load().then(function (data) {
+  Promise.all([load(), page ? loadWords() : null]).then(function (res) {
+    var data = res[0];
     if (grid) renderGrid(grid, data);
     if (page) renderPage(page, data);
   }).catch(function (err) {

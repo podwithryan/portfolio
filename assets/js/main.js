@@ -159,6 +159,8 @@
 
   /* ---------- portfolio + filter ---------- */
 
+  var ALL_LABEL = 'All';
+
   function renderPortfolio(projects) {
     var grid = $('#projectGrid');
     var bar = $('#filterBar');
@@ -174,11 +176,13 @@
       return;
     }
 
-    var categories = [];
+    // Categories typed with different capitals ("Social clips" / "Social Clips")
+    // share one button; the first spelling is the one shown.
+    var categories = [], seen = {};
     visible.forEach(function (p) {
       grid.appendChild(buildCard(p));
       var c = str(p.category) || 'Other';
-      if (categories.indexOf(c) === -1) categories.push(c);
+      if (!seen[slug(c)]) { seen[slug(c)] = true; categories.push(c); }
     });
 
     // The filter bar is built from the categories your projects actually use.
@@ -194,7 +198,7 @@
       });
     }
 
-    [{ key: 'all', label: 'All' }].concat(categories.map(function (c) { return { key: slug(c), label: c }; }))
+    [{ key: 'all', label: ALL_LABEL }].concat(categories.map(function (c) { return { key: slug(c), label: c }; }))
       .forEach(function (f) {
         var b = el('button', { type: 'button', className: 'filter-btn', 'data-filter': f.key, 'aria-pressed': 'false', text: f.label });
         b.addEventListener('click', function () { setFilter(f.key); });
@@ -235,6 +239,14 @@
       if (v) node.textContent = v;
     });
 
+    renderMenu(site);
+    applySectionLabels(site);
+    var pfAll = str(site.portfolio && site.portfolio.all_filter_label);
+    if (pfAll && pfAll !== ALL_LABEL) {
+      ALL_LABEL = pfAll;
+      var allBtn = $('.filter-btn[data-filter="all"]'); if (allBtn) allBtn.textContent = pfAll;
+    }
+
     // Portfolio section on/off (Pages CMS: Portfolio > Show this section).
     // When off, the section and its menu link are hidden and links to it go to Podcasts.
     if (site.portfolio && site.portfolio.show === false) {
@@ -248,10 +260,14 @@
     // Page title + description (what shows in Google and browser tabs)
     var seo = site.seo || {};
     var isHome = !!$('#hero');
-    if (isHome && str(seo.title)) document.title = str(seo.title);
+    function setMeta(sel, v) { var m = $(sel); if (m) m.setAttribute('content', v); }
+    if (isHome && str(seo.title)) {
+      document.title = str(seo.title);
+      setMeta('meta[property="og:title"]', str(seo.title));
+    }
     if (isHome && str(seo.description)) {
-      var meta = $('meta[name="description"]');
-      if (meta) meta.setAttribute('content', str(seo.description));
+      setMeta('meta[name="description"]', str(seo.description));
+      setMeta('meta[property="og:description"]', str(seo.description));
     }
 
     // Hero photo
@@ -350,6 +366,22 @@
       cl.appendChild(el('li', null, [el('a', { href: href, target: '_blank', rel: 'noopener noreferrer', text: str(l.label) })]));
     });
 
+    // Form wording (Contact Section > Form wording)
+    function setPh(id, v) { var f = $(id); if (f && str(v)) { f.setAttribute('placeholder', str(v)); var lb = $('label[for="' + id.slice(1) + '"]'); if (lb) lb.textContent = str(v); } }
+    setPh('#cfName', contact.name_placeholder);
+    setPh('#cfEmail', contact.email_placeholder);
+    setPh('#cfMessage', contact.message_placeholder);
+    var note = $('.form-note');
+    if (note && (str(contact.form_note) || str(contact.email_app_link_text))) {
+      var noteLink = $('#cfMailApp');
+      if (str(contact.email_app_link_text)) noteLink.textContent = str(contact.email_app_link_text);
+      note.innerHTML = '';
+      if (str(contact.form_note)) note.appendChild(document.createTextNode(str(contact.form_note) + ' '));
+      note.appendChild(noteLink);
+      note.appendChild(document.createTextNode('.'));
+    }
+    var subjectStart = str(contact.email_subject) || 'Website enquiry from';
+
     var form = $('#contactForm');
     if (!email) form.hidden = true;
     form.addEventListener('submit', function (e) {
@@ -357,14 +389,14 @@
       var name = str($('#cfName').value);
       var from = str($('#cfEmail').value);
       var msg = str($('#cfMessage').value);
-      var subject = 'Website enquiry from ' + (name || 'a visitor');
+      var subject = subjectStart + ' ' + (name || 'a visitor');
       var bodyText = msg + '\n\n— ' + name + (from ? ' (' + from + ')' : '');
       var w = window.open(gmailUrl(subject, bodyText), '_blank');
       if (w) w.opener = null; else window.location.href = gmailUrl(subject, bodyText);
     });
     function formDraft() {
       var name = str($('#cfName').value), from = str($('#cfEmail').value), msg = str($('#cfMessage').value);
-      return { subject: 'Website enquiry from ' + (name || 'a visitor'), body: msg + (name || from ? '\n\n— ' + name + (from ? ' (' + from + ')' : '') : '') };
+      return { subject: subjectStart + ' ' + (name || 'a visitor'), body: msg + (name || from ? '\n\n— ' + name + (from ? ' (' + from + ')' : '') : '') };
     }
     var mailApp = $('#cfMailApp');
     if (mailApp) mailApp.addEventListener('click', function (e) {
@@ -474,6 +506,7 @@
     if (!grid) return;
     var g = site.guests || {};
     var items = (g.items || []).filter(function (x) { return x && str(x.name); });
+    var featuredOn = g.featured_text === undefined ? 'Featured on' : str(g.featured_text);
     grid.innerHTML = '';
     if (!items.length) { var sec = $('#guests'); if (sec) sec.hidden = true; return; }
     // smaller screens lay the cards out in two rows: first half on top, the rest below
@@ -487,7 +520,7 @@
         ]),
         el('span', { className: 'guest-name', text: str(x.name) }),
         str(x.followers) ? el('span', { className: 'guest-followers', text: str(x.followers) }) : null,
-        str(x.show) ? el('span', { className: 'guest-show' }, [document.createTextNode('Featured on '), el('strong', { text: str(x.show) })]) : null
+        str(x.show) ? el('span', { className: 'guest-show' }, [document.createTextNode(featuredOn ? featuredOn + ' ' : ''), el('strong', { text: str(x.show) })]) : null
       ];
       var card = href
         ? el('a', { className: 'guest-card', href: href, target: '_blank', rel: 'noopener noreferrer' }, inner)
@@ -570,6 +603,7 @@
     var grid = $('#resultsGrid');
     if (!grid) return;
     var items = ((site.results && site.results.items) || []).filter(function (r) { return r && str(r.stat); });
+    var moreText = str(site.results && site.results.link_text) || 'See the work →';
     grid.innerHTML = '';
     if (!items.length) { var sec = $('#results'); if (sec) sec.hidden = true; return; }
     items.forEach(function (r) {
@@ -579,11 +613,43 @@
         resultStat(str(r.stat)),
         str(r.line) ? el('span', { className: 'result-line', text: str(r.line) }) : null,
         str(r.detail) ? el('span', { className: 'result-detail', text: str(r.detail) }) : null,
-        href ? el('span', { className: 'result-more', 'aria-hidden': 'true', text: 'See the work →' }) : null
+        href ? el('span', { className: 'result-more', 'aria-hidden': 'true', text: moreText }) : null
       ];
       grid.appendChild(el('li', null, [
         href ? el('a', { className: 'result-card', href: href }, inner) : el('div', { className: 'result-card' }, inner)
       ]));
+    });
+  }
+
+  // Menu (Site Settings > Menu). Each item names the section it scrolls to.
+  // Links to a hidden section are left out.
+  function renderMenu(site) {
+    var items = (site.menu || []).filter(function (m) { return m && str(m.label) && str(m.section); });
+    var ul = $('#siteMenu ul');
+    if (!ul || !items.length) return;
+    var home = !!$('#hero');
+    ul.innerHTML = '';
+    items.forEach(function (m) {
+      var id = str(m.section && m.section.value !== undefined ? m.section.value : m.section).replace(/^#/, '');
+      var hiddenSection = (id === 'portfolio' && site.portfolio && site.portfolio.show === false) ||
+        (id === 'testimonials' && site.testimonials && site.testimonials.show === false);
+      var a = el('a', { href: (home ? '' : '/') + '#' + id, text: str(m.label) });
+      a.addEventListener('click', function () {
+        var menu = $('#siteMenu'), t = $('#menuToggle');
+        if (menu) menu.hidden = true;
+        if (t) { t.setAttribute('aria-expanded', 'false'); t.setAttribute('aria-label', 'Open menu'); }
+        document.body.classList.remove('menu-open');
+      });
+      ul.appendChild(el('li', hiddenSection ? { hidden: true } : null, [a]));
+    });
+  }
+
+  // The small section name shown next to your name at the top while scrolling.
+  function applySectionLabels(site) {
+    var labels = site.section_labels || {};
+    Object.keys(labels).forEach(function (id) {
+      var sec = document.getElementById(id);
+      if (sec && sec.hasAttribute('data-label')) sec.setAttribute('data-label', str(labels[id]));
     });
   }
 
@@ -605,7 +671,7 @@
     var shareBtn = el('button', { type: 'button', className: 'share-btn', 'aria-label': 'Share this site', title: 'Share' });
     shareBtn.appendChild(icon('share'));
     shareBtn.addEventListener('click', function () {
-      var url = 'https://podwithryan.ca/';
+      var url = window.location.origin + '/';
       if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); return; }
       if (navigator.clipboard) {
         navigator.clipboard.writeText(url).then(function () {

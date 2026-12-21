@@ -15,7 +15,10 @@
  *   https://vimeo.com/123456789
  *   https://vimeo.com/123456789/abcdef1234         (private / unlisted link)
  *   https://vimeo.com/channels/name/123456789
+ *   https://vimeo.com/showcase/1234567/video/123456789
+ *   https://vimeo.com/manage/videos/123456789
  *   https://player.vimeo.com/video/123456789
+ * A whole embed code copied from YouTube or Vimeo (<iframe src="...">) also works.
  */
 (function (root) {
   'use strict';
@@ -35,6 +38,9 @@
     if (!raw || typeof raw !== 'string') return null;
     var s = raw.trim();
     if (!s) return null;
+    // A pasted embed code: use the address inside src="..."
+    var src = s.match(/src=["']([^"']+)["']/i);
+    if (src) s = src[1].replace(/&amp;/g, '&');
     if (!/^https?:\/\//i.test(s)) s = 'https://' + s.replace(/^\/+/, '');
     try { return new URL(s); } catch (e) { return null; }
   }
@@ -64,7 +70,8 @@
 
     if (!id || !YT_ID.test(id)) return null;
 
-    var start = toSeconds(u.searchParams.get('t') || u.searchParams.get('start'));
+    var hashT = (u.hash.match(/[#&]t=([0-9hms]+)/) || [])[1];
+    var start = toSeconds(u.searchParams.get('t') || u.searchParams.get('start') || hashT);
     var params = 'rel=0&modestbranding=1&playsinline=1';
     if (start) params += '&start=' + start;
 
@@ -84,7 +91,11 @@
     var id = null;
     var hash = u.searchParams.get('h') || null;
 
-    for (var i = 0; i < parts.length; i++) {
+    // In showcase and album links (vimeo.com/showcase/111/video/222) the video's
+    // number is the one after "video"; otherwise it's the first long number.
+    var vi = Math.max(parts.indexOf('video'), parts.indexOf('videos'));
+    var startAt = (vi > -1 && parts[vi + 1] && /^\d{5,}$/.test(parts[vi + 1])) ? vi + 1 : 0;
+    for (var i = startAt; i < parts.length; i++) {
       if (/^\d{5,}$/.test(parts[i])) {
         id = parts[i];
         // Private/unlisted links look like vimeo.com/123456789/abcdef1234

@@ -1,12 +1,13 @@
 # Pages CMS dashboard settings (https://pagescms.org)
 # This file tells the free Pages CMS dashboard which forms to show you.
-# You don't need to edit it. To add a new portfolio category, add one line
-# under "Category" below (see README.md, "Adding a new category").
+# You don't need to edit it. Every word on the site is edited in the forms
+# this file creates (see README-UPDATES.md, your owner's manual).
 
 media:
   input: assets/images        # where uploaded pictures are saved in GitHub
   output: /assets/images      # the address the website uses for them
-  categories: [image]
+  extensions: [jpg, jpeg, png, webp, gif, svg, avif]   # picture types every browser can show
+  maxsize: 15MB               # keeps uploads well under Cloudflare's 25 MB file limit
   rename: safe                # turns "My Photo (1).JPG" into a web-safe name
 
 content:
@@ -27,14 +28,9 @@ content:
         required: true
       - name: category
         label: Category
-        type: select
-        description: Used for the filter buttons above your portfolio.
+        type: string
         default: Full Episodes
-        options:
-          values:
-            - Full Episodes
-            - Social Clips
-            - Thumbnails & Graphics
+        description: "Makes the filter buttons above your portfolio. Projects with the same category share one button, so type it the same way each time. Current categories: Full Episodes, Social Clips, Thumbnails & Graphics. Type a new name to add a new button."
       - name: format
         label: Format / Aspect Ratio
         type: select
@@ -146,10 +142,26 @@ content:
         label: Second YouTube Link, near the bottom (optional)
         type: string
         description: "A second video shown after the story, above the website link. Paste a YouTube Share link. Leave empty to hide it."
+      - name: video_shape
+        label: Video Shape
+        type: select
+        description: "Choose Vertical (9:16) for a tall phone video. YouTube Shorts links are always tall. Applies to both YouTube links on this page."
+        options:
+          values:
+            - { value: widescreen, label: "Widescreen (16:9)" }
+            - { value: vertical, label: "Vertical (9:16)" }
       - name: top_image
         label: Image under the TLDR (optional)
         type: image
         description: For example a results graphic. Shown full width under the title and TLDR.
+      - name: top_image_alt
+        label: Description of the image under the TLDR (optional)
+        type: string
+        description: A few words describing the picture, for people using screen readers.
+      - name: top_image_link
+        label: Link for the image under the TLDR (optional)
+        type: string
+        description: "Where the image goes when clicked. Start it with https://"
       - name: bottom_spotify_url
         label: Second Spotify Link, near the bottom (optional)
         type: string
@@ -162,6 +174,10 @@ content:
         label: Link for the bottom image (optional)
         type: string
         description: "Where the image goes when clicked. Start it with https://"
+      - name: bottom_image_alt
+        label: Description of the bottom image (optional)
+        type: string
+        description: A few words describing the picture, for people using screen readers.
       - name: credits
         label: Credits
         type: object
@@ -227,6 +243,41 @@ content:
       - name: wordmark
         label: Logo Text (top left)
         type: string
+      - name: menu
+        label: Menu (opens from the orange button, top right)
+        type: object
+        list: true
+        description: Each line is one menu link. Drag to reorder. A link to a hidden section is left out automatically.
+        fields:
+          - name: label
+            label: Link Text
+            type: string
+          - name: section
+            label: Goes to
+            type: select
+            options:
+              values:
+                - { value: results, label: Client Wins }
+                - { value: intro, label: Intro Statement }
+                - { value: services, label: Services }
+                - { value: guests, label: Notable Guests }
+                - { value: podcasts, label: Portfolio (podcast grid) }
+                - { value: testimonials, label: Testimonials }
+                - { value: about, label: About }
+                - { value: contact, label: Contact }
+                - { value: portfolio, label: Old Portfolio (video projects) }
+      - name: section_labels
+        label: Section Names (small name next to yours at the top while scrolling)
+        type: object
+        fields:
+          - { name: results, label: Client Wins, type: string }
+          - { name: services, label: Services, type: string }
+          - { name: guests, label: Notable Guests, type: string }
+          - { name: podcasts, label: Portfolio (podcast grid), type: string }
+          - { name: testimonials, label: Testimonials, type: string }
+          - { name: about, label: About, type: string }
+          - { name: contact, label: Contact, type: string }
+          - { name: portfolio, label: Old Portfolio (video projects), type: string }
       - name: hero
         label: Top Banner
         type: object
@@ -267,6 +318,9 @@ content:
           - name: intro
             label: Intro Sentence
             type: text
+          - name: all_filter_label
+            label: Text on the "All" filter button
+            type: string
       - name: about
         label: About (section above Contact)
         type: object
@@ -356,6 +410,10 @@ content:
                 label: Link
                 type: string
                 description: "Where the card goes, for example /podcasts/lets-go-there"
+          - name: link_text
+            label: Link Text at the bottom of each card
+            type: string
+            description: Shown on cards that have a link, for example See the work →
       - name: guests
         label: Notable Guests (cards above Portfolio)
         type: object
@@ -363,6 +421,10 @@ content:
           - name: title
             label: Small Heading
             type: string
+          - name: featured_text
+            label: Words before the show name
+            type: string
+            description: For example Featured on. Leave empty to show only the show name.
           - name: items
             label: Guests
             type: object
@@ -401,6 +463,17 @@ content:
           - name: intro
             label: Intro Sentence
             type: text
+      - name: podcast_page
+        label: Podcast Page Wording (the same on every show's page)
+        type: object
+        fields:
+          - { name: tldr_label, label: TLDR label, type: string }
+          - { name: bonus_label, label: Bonus Stats label, type: string }
+          - { name: website_text, label: Default website link text, type: string, description: "Used when a show's own Link Text is empty." }
+          - { name: back_link, label: Back link at the bottom, type: string }
+          - { name: not_found_title, label: Missing page headline, type: string, description: "Shown if someone opens a show address that doesn't exist." }
+          - { name: not_found_text, label: Missing page sentence, type: string }
+          - { name: not_found_link, label: Missing page link text, type: string }
       - name: services_title
         label: Services Section Title
         type: string
@@ -432,6 +505,25 @@ content:
           - name: button
             label: Form Button Text
             type: string
+          - name: name_placeholder
+            label: Form box 1 (Name)
+            type: string
+          - name: email_placeholder
+            label: Form box 2 (Email)
+            type: string
+          - name: message_placeholder
+            label: Form box 3 (Message)
+            type: string
+          - name: form_note
+            label: Small note under the form
+            type: string
+          - name: email_app_link_text
+            label: Link text after the note
+            type: string
+          - name: email_subject
+            label: Email subject start
+            type: string
+            description: The visitor's name is added after it, for example Website enquiry from Sam.
           - name: links
             label: Contact Links
             type: object
