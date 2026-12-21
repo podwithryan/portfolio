@@ -558,7 +558,7 @@
         el('span', { className: 'testimonial-meta' }, [
           href ? el('a', { className: 'testimonial-name', href: href, target: '_blank', rel: 'noopener noreferrer', text: str(x.name) })
                : el('span', { className: 'testimonial-name', text: str(x.name) }),
-          str(x.role) ? el('span', { className: 'testimonial-role', text: str(x.role) }) : null
+          str(x.role) ? el('span', { className: 'testimonial-role' }, [richLine(str(x.role))]) : null
         ])
       ]);
       grid.appendChild(el('li', null, [

@@ -590,7 +590,7 @@ content:
               - name: role
                 label: Role and Show
                 type: string
-                description: For example Host, Here For The Truth
+                description: "For example Host, *Here For The Truth*. Stars around the show name put it in italics."
               - name: image
                 label: Photo (optional)
                 type: image

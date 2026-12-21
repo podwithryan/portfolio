@@ -275,7 +275,7 @@ All of these are in **Site Settings**. Open the heading, change the words, press
 ## 9. Text tricks
 
 - **Orange highlight:** put square brackets around words, like `[Special Olympics]`. Works in the Intro Statement and the About Big Statement.
-- **Italics:** put stars around words, like `*for*`. Works in the Intro Statement, the About Big Statement and a show's About This Project.
+- **Italics:** put stars around words, like `*for*`. Works in the Intro Statement, the About Big Statement, a show's About This Project and a testimonial's Role and Show (that's how the podcast names there are in italics, for example `Host, *Business Casual Podcast*`).
 - **New paragraph:** leave one empty line between paragraphs.
 - **Hide something:** leave its field empty. For example, an empty TLDR line disappears.
 - Always close what you open. `[Special Olympics` without the closing bracket shows on the page exactly as typed.
