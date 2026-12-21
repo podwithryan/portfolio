@@ -207,7 +207,7 @@ JPG, PNG, WebP, GIF, SVG and AVIF, up to 15 MB each. Pages CMS won't accept othe
 | Banner photo (Top Banner) | Wide | At least 1920 pixels wide |
 | Show tiles (Tile Image) | Square | About 1000 × 1000 |
 | Guest photos | Square | At least 400 × 400 (shows as a circle) |
-| Testimonial photos | Square | At least 120 × 120 |
+| Testimonial photos | Square, face centred | At least 240 × 240 |
 | YouTube thumbnails (Extra Images) | 16:9 | 1280 × 720 |
 | Reel or stats tiles (Extra Images) | Tall 9:16 | 1080 × 1920 |
 | Graphic under the TLDR | Wide | At least 1600 pixels wide |

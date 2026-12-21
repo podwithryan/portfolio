@@ -517,7 +517,7 @@ a.guest-card:hover .guest-photo { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5p
 .testimonial-quote p { margin: 0; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.65; color: var(--ink); }
 .testimonial-who { display: flex; align-items: center; gap: 14px; }
 .testimonial-photo {
-  flex: none; width: 52px; height: 52px; border-radius: 50%; overflow: hidden;
+  flex: none; width: 64px; height: 64px; border-radius: 50%; overflow: hidden;
   display: flex; align-items: center; justify-content: center;
   background: #fbeadb; color: #a85a10; font-weight: 700; font-size: 20px;
 }
