@@ -57,10 +57,14 @@
   }
   const style = document.createElement('style')
   style.textContent = `
-    #analytics-choice{position:fixed;inset:auto 14px 14px auto;z-index:9999;max-width:min(400px,calc(100% - 28px));max-height:70vh;overflow:auto;background:#fffdfa;border:1px solid #d9d2c9;box-shadow:0 6px 28px #1112;border-radius:16px;padding:19px;color:#111;font:15px/1.5 Inter,Arial,sans-serif}
+    #analytics-choice{position:fixed;inset:auto 14px 14px auto;z-index:9999;width:min(350px,calc(100% - 28px));max-height:70vh;overflow:auto;background:#fffdfa;border:1px solid #d9d2c9;box-shadow:0 6px 28px #1112;border-radius:16px;padding:16px;color:#111;font:14px/1.45 Inter,Arial,sans-serif}
     #analytics-choice[hidden]{display:none}
-    #analytics-choice p{margin:0 0 14px}
-    #analytics-choice div{display:flex;gap:10px;flex-wrap:wrap}
+    #analytics-choice p{margin:0}
+    #analytics-choice details{margin:5px 0 0}
+    #analytics-choice summary{cursor:pointer;width:fit-content;text-decoration:underline;text-underline-offset:3px}
+    #analytics-choice details p{margin-top:7px;color:#444}
+    #analytics-choice :focus-visible{outline:3px solid #a84f00;outline-offset:3px}
+    #analytics-choice div{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
     #analytics-choice button{flex:1;border:1px solid #111;border-radius:99px;min-height:44px;background:#111;color:#fff;font:700 15px Inter,Arial,sans-serif;cursor:pointer}
     #analytics-choice button:hover{background:#333}
     #analytics-settings{display:block;margin:20px auto 0;font:inherit;font-size:14px;color:#444;background:none;border:0;text-decoration:underline;cursor:pointer;padding:10px}
@@ -69,15 +73,15 @@
   document.head.append(style)
   const settings = document.createElement('button')
   settings.id = 'analytics-settings'
-  settings.textContent = 'Analytics preferences'
+  settings.textContent = 'Cookie preferences'
   settings.setAttribute('aria-controls','analytics-choice')
   document.querySelector('footer').append(settings)
   const panel = document.createElement('aside')
   panel.id = 'analytics-choice'
-  panel.setAttribute('aria-label','Analytics preferences')
+  panel.setAttribute('aria-label','Cookie preferences')
   panel.innerHTML = privacySignal
     ? '<p>Analytics is off because of your browser privacy settings.</p><div><button>Close</button></div>'
-    : '<p>May I use Google Analytics cookies to see which pages people visit and which links they click? You can change your choice in the footer.</p><div><button>Decline</button><button>Allow</button></div>'
+    : '<p>Optional analytics cookies help measure page visits and link clicks.</p><details><summary>Details</summary><p>This site uses Google Analytics only if you allow it. You can change your choice in Cookie preferences at the bottom of the page.</p></details><div><button>Decline</button><button>Allow</button></div>'
   document.body.append(panel)
   let saved
   try { saved = localStorage.getItem(key) } catch {}
@@ -109,8 +113,7 @@
     const a = e.target.closest('a[href]')
     if (!a) return
     if (glossary && a.protocol === 'mailto:') return send('email_click',{contact_method:'mail_app',cta_location:'glossary'})
-    if (a.id === 'contactEmail') return send('email_click',{contact_method:'gmail',cta_location:'contact'})
-    if (a.id === 'cfMailApp') return send('contact_compose',{contact_method:'mail_app',cta_location:'contact'})
+    if (a.id === 'contactEmail') return send('email_click',{contact_method:'mail_app',cta_location:'contact'})
     if (a.hostname === 'cal.com' && a.pathname === '/podwithryan/discovery-call') {
       const locationKey = glossary ? 'glossary' : ['after_results','after_services','after_testimonials'].includes(a.dataset.cta) ? a.dataset.cta : 'other'
       return send('booking_click',{cta_location:locationKey})
@@ -124,9 +127,9 @@
     const domain = a.hostname.replace(/^www\./,'')
     if (domains.has(domain)) send('outbound_click',{destination_domain:domain})
   },true)
-  document.addEventListener('submit',e=>{
-    if (e.target.id === 'contactForm') send('contact_compose',{contact_method:'gmail',cta_location:'contact'})
-  },true)
+  document.addEventListener('contact-sent',()=>{
+    send('contact_submit',{contact_method:'website_form',cta_location:'contact'})
+  })
   const seen = new Set()
   window.addEventListener('scroll',()=>{
     if (!active || window.scrollY <= 0) return
