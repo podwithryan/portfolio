@@ -30,6 +30,7 @@ let main = read('assets/js/main.js')
 if (responsive) main = main.replace('if (heroBg && heroImg)', 'if (heroBg && heroImg && heroImg !== "/'+hero+'")')
 main = main.replace('src: logo, alt: heading','src: logo === "/'+logo+'" ? "/assets/images/wordmark.webp" : logo, alt: heading')
 write('assets/js/main.js',main)
+write('assets/js/analytics.js',read('analytics.js'))
 
 const alt = {
   'reel-stats-1.jpg':'20.7K views, 13.5K reach, 231 interactions and 5 days 12 hours of watch time',
@@ -103,6 +104,10 @@ async function render(path) {
     name:document.title,url,description,mainEntity:show?{'@type':path==='/podcasts/2-second-decisions'?'Audiobook':'PodcastSeries',name:show.name}:person,
     ...(show?{author:person}:{})}).replaceAll('<','\\u003c')
   document.head.append(schema)
+  const analytics=document.createElement('script')
+  analytics.src='/assets/js/analytics.js'
+  analytics.setAttribute('defer','')
+  document.head.append(analytics)
   return document
 }
 const home=await render('/')
