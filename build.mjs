@@ -111,6 +111,11 @@ async function render(path) {
   return document
 }
 const home=await render('/')
+const hint = home.createElement('p')
+hint.className='lead'
+hint.style.cssText='text-align:center;margin:28px auto 0'
+hint.innerHTML='New to podcast production? Explore the <a class="text-link" href="/glossary">podcast glossary</a>.'
+home.querySelector('#servicesGrid').after(hint)
 write('index.html',home.toString())
 const links=Array.from(home.querySelectorAll('a.podcast-tile'),a=>a.getAttribute('href'))
 assert.equal(links.length,shows.filter(s=>s.name && s.show!==false).length)
@@ -122,6 +127,25 @@ for (const path of links) {
   pages.push(path)
   redirects.push(path+'/ '+path+' 301',path+'.html '+path+' 301')
 }
+// The approved glossary is separate from draft articles and the CMS project list.
+const glossary = JSON.parse(read('glossary.json'))
+mkdirSync('dist/glossary',{recursive:true})
+assert(glossary['/glossary'] && glossary['/glossary.css'])
+assert.equal(Object.keys(glossary).length,69)
+write('glossary.css',glossary['/glossary.css'])
+for (const [path,html] of Object.entries(glossary)) {
+  if (path==='/glossary.css') continue
+  assert.match(path,/^\/glossary(?:\/[a-z0-9-]+)?$/)
+  assert(html.includes('<link rel="canonical" href="'+host+path+'">'),path)
+  assert(!html.includes('/podcast-editing'))
+  assert(!html.includes('analytics.js'))
+  write(path.slice(1)+'.html',html.replace('</head>','<script defer src="/assets/js/analytics.js"></script></head>'))
+  pages.push(path)
+  redirects.push(path+'/ '+path+' 301',path+'.html '+path+' 301')
+}
+const key='2cd649021de784d7dbf674fe135cee76'
+assert.equal(read(key+'.txt').trim(),key)
+write(key+'.txt',key)
 write('_redirects',redirects.join('\n')+'\n')
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.map(p=>'  <url><loc>'+host+p+'</loc></url>').join('\n')+'\n</urlset>\n')
 console.log('Generated',pages.length,'canonical pages')
