@@ -18,10 +18,11 @@
     const engine = engines.find(host => source.hostname === host || source.hostname === 'www.'+host)
     if (engine && source.protocol === 'https:') referrer = 'https://'+engine+'/'
   } catch {}
+  const glossary = location.pathname === '/glossary' || location.pathname.startsWith('/glossary/')
   const page = {
     page_location: canonical,
     page_referrer: referrer,
-    page_title: location.pathname === '/' ? 'Portfolio' : 'Project'
+    page_title: location.pathname === '/' ? 'Portfolio' : glossary ? 'Glossary' : 'Project'
   }
   let active = false, loaded = false
   const tag = function () { window.dataLayer.push(arguments) }
@@ -107,10 +108,11 @@
     if (!active) return
     const a = e.target.closest('a[href]')
     if (!a) return
+    if (glossary && a.protocol === 'mailto:') return send('email_click',{contact_method:'mail_app',cta_location:'glossary'})
     if (a.id === 'contactEmail') return send('email_click',{contact_method:'gmail',cta_location:'contact'})
     if (a.id === 'cfMailApp') return send('contact_compose',{contact_method:'mail_app',cta_location:'contact'})
     if (a.hostname === 'cal.com' && a.pathname === '/podwithryan/discovery-call') {
-      const locationKey = ['after_results','after_services','after_testimonials'].includes(a.dataset.cta) ? a.dataset.cta : 'other'
+      const locationKey = glossary ? 'glossary' : ['after_results','after_services','after_testimonials'].includes(a.dataset.cta) ? a.dataset.cta : 'other'
       return send('booking_click',{cta_location:locationKey})
     }
     if (a.origin === location.origin) {
