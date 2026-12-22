@@ -3,10 +3,17 @@
   "compatibility_date": "2026-12-01",
   "main": "legacy.js",
   "build": { "command": "node build.mjs", "watch_dir": ["assets", "data"] },
+  "send_email": [
+    { "name": "CONTACT_EMAIL", "destination_address": "podwithryan@gmail.com" }
+  ],
+  "ratelimits": [
+    { "name": "CONTACT_LIMIT", "namespace_id": "723101", "simple": { "limit": 5, "period": 60 } },
+    { "name": "INBOX_LIMIT", "namespace_id": "723102", "simple": { "limit": 20, "period": 60 } }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/podcast", "/podcast/", "/podcast.html"]
+    "run_worker_first": ["/api/contact", "/podcast", "/podcast/", "/podcast.html"]
   }
 }

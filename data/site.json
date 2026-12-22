@@ -84,10 +84,7 @@
     ],
     "name_placeholder": "Name",
     "email_placeholder": "Email",
-    "message_placeholder": "Message",
-    "form_note": "This opens Gmail with your message ready to send.",
-    "email_app_link_text": "Use your own email app instead",
-    "email_subject": "Website enquiry from"
+    "message_placeholder": "Message"
   },
   "upwork_badge": {
     "show": true,

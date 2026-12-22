@@ -23,6 +23,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Figtree:wght@800;900&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/assets/css/style.css">
+  <style>
+    #contactStatus:empty { margin: 0 }
+    #contactStatus[data-state="error"] { color: #932e16 }
+    #contactStatus[data-state="success"] { color: #205b36 }
+    #contactForm button { min-height: 46px; border: 0; font-family: inherit; color: var(--ink); cursor: pointer }
+    #contactForm button:is(:hover,:focus-visible) { color: white; background: var(--ink) }
+    #contactForm button:disabled { cursor: wait; opacity: .72 }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#podcasts">Skip to portfolio</a>
@@ -148,22 +156,21 @@
           <div class="contact-info">
             <p class="contact-name" data-site="hero.name">Ryan Thompson</p>
             <p data-site="contact.location"></p>
-            <p class="contact-email-line"><a class="contact-email" id="contactEmail" href="#"></a></p>
+            <p class="contact-email-line"><a class="contact-email" id="contactEmail" href="mailto:ryan@podwithryan.ca">ryan@podwithryan.ca</a></p>
             <ul class="contact-links" id="contactLinks"></ul>
             <a class="proof-badge" id="upworkBadge" hidden target="_blank" rel="noopener noreferrer"></a>
           </div>
 
-          <!-- This form opens the visitor's email app with their message filled in.
-               It needs no account, no server and no monthly fee. -->
-          <form class="contact-form" id="contactForm">
+          <form class="contact-form" id="contactForm" method="post" action="/api/contact">
+            <label hidden aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
             <label class="visually-hidden" for="cfName">Name</label>
-            <input id="cfName" name="name" type="text" placeholder="Name" required autocomplete="name">
+            <input id="cfName" maxlength="100" name="name" type="text" placeholder="Name" required autocomplete="name">
             <label class="visually-hidden" for="cfEmail">Email</label>
-            <input id="cfEmail" name="email" type="email" placeholder="Email" required autocomplete="email">
+            <input id="cfEmail" maxlength="254" name="email" type="email" placeholder="Email" required autocomplete="email">
             <label class="visually-hidden" for="cfMessage">Message</label>
-            <textarea id="cfMessage" name="message" rows="7" placeholder="Message" required></textarea>
-            <button class="btn-square" type="submit" data-site="contact.button">Send Message</button>
-            <p class="form-note">This opens Gmail with your message ready to send. <a id="cfMailApp" href="#">Use your own email app instead</a>.</p>
+            <textarea id="cfMessage" maxlength="5000" name="message" rows="7" placeholder="Message" required></textarea>
+            <button class="btn-square btn-cta" type="submit" data-site="contact.button">Send Message</button>
+            <p class="form-note" id="contactStatus" role="status" aria-live="polite" aria-atomic="true"></p>
           </form>
         </div>
       </div>
@@ -181,7 +188,7 @@
   </footer>
 
   <script src="/assets/js/video-embed.js"></script>
-  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/main.js?v=direct-contact"></script>
   <script src="/assets/js/podcasts.js"></script>
 </body>
 </html>
