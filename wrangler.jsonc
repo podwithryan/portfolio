@@ -1,5 +1,12 @@
 {
   "name": "portfolio",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./" }
+  "main": "legacy.js",
+  "build": { "command": "node build.mjs", "watch_dir": ["assets", "data"] },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/podcast", "/podcast/", "/podcast.html"]
+  }
 }
