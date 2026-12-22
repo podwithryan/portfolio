@@ -1,4 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#e28125"/>
-  <path fill="#ffffff" fill-rule="evenodd" d="M16 50V14h18c9 0 14 4 14 11 0 5-3 9-8 10 3 1 4 3 6 6l5 9H39l-6-11c-1-2-2-3-5-3h-1v14zm11-21h6c3 0 5-1 5-4s-2-4-5-4h-6z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+<defs>
+<clipPath id="tile"><rect width="800" height="800" rx="158"/></clipPath>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".38" numOctaves="3" seed="17"/><feColorMatrix type="saturate" values="0"/></filter>
+<filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="35"/></filter>
+<linearGradient id="orange" x2=".25" y2="1"><stop stop-color="#ee902d"/><stop offset="1" stop-color="#e57b19"/></linearGradient>
+<path id="letter" fill-rule="evenodd" d="M134 0H364C500 0 578 57 567 165C560 245 515 302 447 343L504 522Q511 547 484 547H321Q300 547 295 527L259 377H227L195 525Q190 547 167 547H20Q-5 547 1 522L107 23Q112 0 134 0ZM276 146H335Q367 146 361 184Q354 228 314 228H259Z"/>
+<style>@media(max-width:64px){.texture{display:none}}</style>
+</defs>
+<g clip-path="url(#tile)">
+<rect width="800" height="800" fill="url(#orange)"/>
+<g transform="translate(106 126)">
+<use href="#letter" class="texture" transform="translate(36 14)" filter="url(#blur)" fill="#823607" opacity=".21"/>
+
+<use href="#letter" fill="#fff9f1"/>
+</g>
+<rect class="texture" width="800" height="800" opacity=".29" filter="url(#grain)" style="mix-blend-mode:luminosity"/>
+</g></svg>
