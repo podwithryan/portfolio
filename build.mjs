@@ -13,7 +13,7 @@ const shows = JSON.parse(read('data/podcasts.json'))
 const owner = site.hero.name
 rmSync('dist',{recursive:true,force:true})
 mkdirSync('dist/podcasts',{recursive:true})
-for (const file of ['assets','data','robots.txt','404.html']) cpSync(file,'dist/'+file,{recursive:true})
+for (const file of ['assets','data','robots.txt','404.html','2cd649021de784d7dbf674fe135cee76.txt']) cpSync(file,'dist/'+file,{recursive:true})
 
 // Retain original URLs for CMS media and optimize their delivered copies.
 const hero = 'assets/images/hero-ryan.jpg'
