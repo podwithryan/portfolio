@@ -344,19 +344,10 @@
     var contact = site.contact || {};
     var email = str(contact.email);
     var emailLink = $('#contactEmail');
-    // Email opens a Gmail draft in a new tab.
-    function gmailUrl(subject, body) {
-      return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(email) +
-        (subject ? '&su=' + encodeURIComponent(subject) : '') + (body ? '&body=' + encodeURIComponent(body) : '');
-    }
-    function mailtoUrl(subject, body) {
-      return 'mailto:' + email + (subject || body ? '?subject=' + encodeURIComponent(subject || '') + '&body=' + encodeURIComponent(body || '') : '');
-    }
     if (email) {
-      emailLink.textContent = email; emailLink.href = gmailUrl();
-      emailLink.target = '_blank'; emailLink.rel = 'noopener noreferrer';
-    }
-    else emailLink.parentNode.hidden = true;
+      emailLink.textContent = email;
+      emailLink.href = 'mailto:' + email;
+    } else emailLink.parentNode.hidden = true;
 
     var cl = $('#contactLinks');
     cl.innerHTML = '';
@@ -371,39 +362,6 @@
     setPh('#cfName', contact.name_placeholder);
     setPh('#cfEmail', contact.email_placeholder);
     setPh('#cfMessage', contact.message_placeholder);
-    var note = $('.form-note');
-    if (note && (str(contact.form_note) || str(contact.email_app_link_text))) {
-      var noteLink = $('#cfMailApp');
-      if (str(contact.email_app_link_text)) noteLink.textContent = str(contact.email_app_link_text);
-      note.innerHTML = '';
-      if (str(contact.form_note)) note.appendChild(document.createTextNode(str(contact.form_note) + ' '));
-      note.appendChild(noteLink);
-      note.appendChild(document.createTextNode('.'));
-    }
-    var subjectStart = str(contact.email_subject) || 'Website enquiry from';
-
-    var form = $('#contactForm');
-    if (!email) form.hidden = true;
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var name = str($('#cfName').value);
-      var from = str($('#cfEmail').value);
-      var msg = str($('#cfMessage').value);
-      var subject = subjectStart + ' ' + (name || 'a visitor');
-      var bodyText = msg + '\n\n— ' + name + (from ? ' (' + from + ')' : '');
-      var w = window.open(gmailUrl(subject, bodyText), '_blank');
-      if (w) w.opener = null; else window.location.href = gmailUrl(subject, bodyText);
-    });
-    function formDraft() {
-      var name = str($('#cfName').value), from = str($('#cfEmail').value), msg = str($('#cfMessage').value);
-      return { subject: subjectStart + ' ' + (name || 'a visitor'), body: msg + (name || from ? '\n\n— ' + name + (from ? ' (' + from + ')' : '') : '') };
-    }
-    var mailApp = $('#cfMailApp');
-    if (mailApp) mailApp.addEventListener('click', function (e) {
-      e.preventDefault();
-      var d = formDraft();
-      window.location.href = mailtoUrl(d.subject, d.body);
-    });
 
     renderResults(site);
     renderGuests(site);
@@ -733,6 +691,60 @@
   }
 
   /* ---------- start ---------- */
+
+  // The HTML POST remains functional without scripts or CMS data.
+  function setupContact() {
+    var form = $('#contactForm');
+    if (!form || !window.fetch || !window.URLSearchParams || !window.AbortController) return;
+    var button = $('button[type="submit"]', form);
+    var status = $('#contactStatus');
+    var pending = false;
+    function show(state, text) {
+      status.dataset.state = state;
+      status.textContent = text;
+    }
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      if (pending) return;
+      var data = new URLSearchParams(new FormData(form));
+      if (!data.get('name').trim() || !data.get('message').trim()) {
+        show('error', 'Please enter your name and message.');
+        return;
+      }
+      pending = true;
+      button.disabled = true;
+      button.setAttribute('aria-busy', 'true');
+      var fields = $all('input,textarea', form);
+      fields.forEach(function (field) { field.readOnly = true; });
+      show('pending', 'Sending your message…');
+      var controller = new AbortController();
+      var timeout = setTimeout(function () { controller.abort(); }, 20000);
+      try {
+        var response = await fetch('/api/contact', {
+          method: 'POST', body: data, headers: { Accept: 'application/json' },
+          mode: 'same-origin', redirect: 'error', cache: 'no-store',
+          referrerPolicy: 'strict-origin', signal: controller.signal
+        });
+        var result = await response.json();
+        if (!response.ok || result.ok !== true) {
+          show('error', result.message || 'Please try again or email ryan@podwithryan.ca.');
+          return;
+        }
+        form.reset();
+        show('success', 'Thanks! Your message was sent.');
+        document.dispatchEvent(new Event('contact-sent'));
+      } catch {
+        show('error', 'We couldn’t confirm delivery. Your message is still here. Please try again later or email ryan@podwithryan.ca.');
+      } finally {
+        clearTimeout(timeout);
+        pending = false;
+        fields.forEach(function (field) { field.readOnly = false; });
+        button.disabled = false;
+        button.removeAttribute('aria-busy');
+      }
+    });
+  }
+  setupContact();
 
   setupChrome();
 
