@@ -116,6 +116,23 @@ hint.className='lead'
 hint.style.cssText='text-align:center;margin:28px auto 0'
 hint.innerHTML='New to podcast production? Explore the <a class="text-link" href="/glossary">podcast glossary</a>.'
 home.querySelector('#servicesGrid').after(hint)
+// Long animated anchor jumps can stop before the form when media loads.
+const contactStyle=home.createElement('style')
+contactStyle.textContent='html:has(#contactForm:target){scroll-behavior:auto}'
+home.head.append(contactStyle)
+// Re-align after late font and badge layout, unless the visitor already interacted.
+const formLanding=home.createElement('script')
+formLanding.textContent=`if(location.hash==='#contactForm'){
+  let untouched=true
+  for(const event of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(event,()=>{untouched=false},{once:true,passive:true})
+  window.addEventListener('load',async()=>{
+    await document.fonts.ready
+    requestAnimationFrame(()=>{
+      if(untouched&&location.hash==='#contactForm')document.getElementById('contactForm').scrollIntoView({behavior:'instant',block:'start'})
+    })
+  },{once:true})
+}`
+home.body.append(formLanding)
 write('index.html',home.toString())
 const links=Array.from(home.querySelectorAll('a.podcast-tile'),a=>a.getAttribute('href'))
 assert.equal(links.length,shows.filter(s=>s.name && s.show!==false).length)
