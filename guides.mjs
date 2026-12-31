@@ -44,7 +44,7 @@ export function guides({host,pages,redirects,write}){
  <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(summary)}"><meta property="og:url" content="${canonical}">
  <link rel="icon" href="/assets/images/favicon.svg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Inter:wght@400;550;650;750&amp;display=swap"><link rel="stylesheet" href="/glossary.css"><style>${css}</style>
  <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><script defer src="/assets/js/analytics.js"></script></head>
- <body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">Ryan Thompson<span>.</span></a><a class="mail" href="/#contact">Contact Ryan</a></header>
+ <body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">Ryan Thompson<span>.</span></a><a class="mail" href="/#contactForm">Contact Ryan</a></header>
  <main id="main">${main}</main><footer><a href="/">podwithryan</a><a href="/glossary">Podcast glossary</a></footer><script>${js}</script></body></html>`
  const {document}=parseHTML(html)
  assert.equal(document.querySelectorAll('h1').length,1)
@@ -54,6 +54,6 @@ export function guides({host,pages,redirects,write}){
  page(path,'Podcast guides','Practical editing, recording and production advice for independent podcast hosts and teams.',`<div class="intro"><p class="eyebrow">From the edit room</p><h1>Podcast guides</h1><p class="lead">Recording your own interviews or handing them off to an editor? Start with the part that’s slowing you down.</p></div>${all.length>1?'<div class="filters" hidden><input id="find" type="search" aria-label="Search guides" placeholder="Search guides"><select id="topic" aria-label="Filter by topic"><option value="">All topics</option>'+[...new Set(all.map(g=>g.category))].map(x=>'<option>'+esc(x)+'</option>').join('')+'</select></div><p id="empty" hidden>No matching guides. Try another topic.</p>':''}${all.map(card).join('')}`)
  for(const g of all){
  const more=all.filter(x=>x!==g).sort((a,b)=>Number(b.category===g.category)-Number(a.category===g.category)).slice(0,2)
- page(g.url,g.title,g.summary,`<article><p class="crumb"><a href="/guides">Podcast guides</a> / ${esc(g.category)}</p><div class="intro"><h1>${esc(g.title)}</h1>${meta(g)}</div>${g.body.replace('<!--art-->',art(g))}${more.length?'<div class="related"><strong>Keep reading</strong>'+more.map(x=>'<p><a href="'+x.url+'">'+esc(x.title)+'</a></p>').join('')+'</div>':''}</article>`,g)
+ page(g.url,g.title,g.summary,`<article><p class="crumb"><a href="/guides">Podcast guides</a> / ${esc(g.category)}</p><div class="intro">${g.publicationLabel?'<p class="eyebrow">'+esc(g.publicationLabel)+'</p>':''}<h1>${esc(g.title)}</h1>${meta(g)}</div>${g.body.replaceAll('href="/#contact"','href="/#contactForm"').replace('<!--art-->',art(g))}${more.length?'<div class="related"><strong>Keep reading</strong>'+more.map(x=>'<p><a href="'+x.url+'">'+esc(x.title)+'</a></p>').join('')+'</div>':''}</article>`,g)
  }
 }
