@@ -139,10 +139,13 @@ for (const [path,html] of Object.entries(glossary)) {
   assert(html.includes('<link rel="canonical" href="'+host+path+'">'),path)
   assert(!html.includes('/podcast-editing'))
   assert(!html.includes('analytics.js'))
-  write(path.slice(1)+'.html',html.replace('</head>','<script defer src="/assets/js/analytics.js"></script></head>'))
+  const linked=path==='/glossary'?html.replace('</main>','<p>Putting these terms into practice? Browse the <a href="/guides">podcast guides</a>.</p></main>'):html
+  write(path.slice(1)+'.html',linked.replace('</head>','<script defer src="/assets/js/analytics.js"></script></head>'))
   pages.push(path)
   redirects.push(path+'/ '+path+' 301',path+'.html '+path+' 301')
 }
+import {guides} from './guides.mjs'
+guides({host,pages,redirects,write})
 const key='2cd649021de784d7dbf674fe135cee76'
 assert.equal(read(key+'.txt').trim(),key)
 write(key+'.txt',key)
