@@ -40,12 +40,12 @@ export function guides({host,pages,redirects,write}){
  const canonical=host+url
  const schema={'@context':'https://schema.org','@type':g?'Article':'CollectionPage',name:title,url:canonical,description:summary,...(g?{headline:title,datePublished:g.date,author:{'@type':'Person',name:'Ryan Thompson',url:host+'/'},mainEntityOfPage:canonical}:{})}
  const html=`<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <title>${esc(title)} | podwithryan</title><meta name="description" content="${esc(summary)}"><link rel="canonical" href="${canonical}">
+ <title>${esc(title)} | PODWITHRYAN</title><meta name="description" content="${esc(summary)}"><link rel="canonical" href="${canonical}">
  <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(summary)}"><meta property="og:url" content="${canonical}">
  <link rel="icon" href="/assets/images/favicon.svg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Inter:wght@400;550;650;750&amp;display=swap"><link rel="stylesheet" href="/glossary.css"><style>${css}</style>
  <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><script defer src="/assets/js/analytics.js"></script></head>
  <body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">Ryan Thompson<span>.</span></a><a class="mail" href="/#contactForm">Contact Ryan</a></header>
- <main id="main">${main}</main><footer><a href="/">podwithryan</a><a href="/glossary">Podcast glossary</a></footer><script>${js}</script></body></html>`
+ <main id="main">${main}</main><footer><a href="/">PODWITHRYAN</a><a href="/glossary">Podcast glossary</a></footer><script>${js}</script></body></html>`
  const {document}=parseHTML(html)
  assert.equal(document.querySelectorAll('h1').length,1)
  for(const a of document.querySelectorAll('a[href^="/"]')){const href=a.getAttribute('href').split('#')[0];assert(pages.includes(href)||href===path||all.some(x=>x.url===href),href)}
